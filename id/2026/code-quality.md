@@ -13,7 +13,7 @@ lang: id
 permalink: /id/2026/code-quality/
 ---
 
-Ada berbagai tool dan teknik yang mendukung pengembang dalam menulis kode berkualitas tinggi. Pada kuliah ini, kami akan membahas:
+Ada berbagai tool dan teknik yang membantu developer menulis kode berkualitas tinggi. Di kuliah ini, kita akan membahas:
 
 - [Formatting](#formatting)
 - [Linting](#linting)
@@ -22,31 +22,31 @@ Ada berbagai tool dan teknik yang mendukung pengembang dalam menulis kode berkua
 - [Continuous integration](#continuous-integration)
 - [Command runners](#command-runners)
 
-Sebagai topik bonus, kami juga akan membahas [regular expression](#regular-expressions), topik lintas bidang yang memiliki aplikasi dalam kualitas kode (misalnya, untuk menjalankan sebagian test yang cocok dengan suatu pola) serta domain lain seperti IDE (misalnya, untuk search and replace).
+Sebagai topik bonus, kita juga akan membahas [regular expression](#regular-expressions), topik lintas bidang yang berguna untuk kualitas kode (misalnya menjalankan sebagian test yang cocok dengan suatu pola) maupun bidang lain seperti IDE (misalnya untuk search and replace).
 
-Banyak dari tool ini akan khas bahasa tertentu (misalnya, linter/formatter [Ruff](https://docs.astral.sh/ruff/) untuk Python). Dalam beberapa kasus, tool akan mendukung beberapa bahasa (misalnya, code formatter [Prettier](https://prettier.io/)). Namun konsepnya hampir universal --- Anda dapat menemukan code formatter, linter, library testing, dan sebagainya untuk bahasa pemrograman apa pun.
+Banyak dari tool ini khusus untuk bahasa tertentu (misalnya linter/formatter [Ruff](https://docs.astral.sh/ruff/) untuk Python). Beberapa tool mendukung banyak bahasa (misalnya code formatter [Prettier](https://prettier.io/)). Namun, konsepnya hampir universal --- code formatter, linter, library testing, dan sebagainya tersedia untuk bahasa pemrograman apa pun.
 
 <a id="formatting"></a>
 # Formatting
 
-Code auto-formatter secara otomatis merapikan surface syntax. Dengan begitu, Anda dapat fokus pada masalah yang lebih dalam dan menantang, sementara tool auto-formatting menangani detail membosankan seperti konsistensi sintaks `'` versus `"` untuk string, adanya spasi di sekitar operator biner (`x + y` alih-alih `x+y`), pernyataan `import` dalam urutan terurut, dan menghindari baris yang terlalu panjang. Salah satu manfaat utama code formatter adalah formatter menstandarkan gaya kode di antara semua pengembang yang bekerja pada sebuah codebase.
+Auto-formatter kode merapikan sintaks permukaan secara otomatis. Dengan begitu, Anda bisa berfokus pada masalah yang lebih dalam dan menantang, sementara tool ini mengurus detail remeh seperti konsistensi `'` dan `"` untuk string, spasi di sekitar operator biner (`x + y`, bukan `x+y`), pengurutan statement `import`, dan menghindari baris yang terlalu panjang. Salah satu manfaat terbesar code formatter adalah menyeragamkan gaya kode semua developer yang mengerjakan sebuah codebase.
 
-Sebagian tool seperti Prettier [sangat dapat dikonfigurasi](https://prettier.io/docs/configuration); Anda sebaiknya memasukkan berkas konfigurasinya ke [version control](/2026/version-control/) untuk proyek Anda. Tool lain, seperti [Black](https://github.com/psf/black) dan [gofmt](https://pkg.go.dev/cmd/gofmt) memiliki kemampuan konfigurasi terbatas atau tidak sama sekali, untuk mengurangi [bikeshedding](https://en.wikipedia.org/wiki/Law_of_triviality).
+Beberapa tool seperti Prettier [sangat bisa dikonfigurasi](https://prettier.io/docs/configuration); masukkan berkas konfigurasinya ke [version control](/2026/version-control/) proyek Anda. Tool lain, seperti [Black](https://github.com/psf/black) dan [gofmt](https://pkg.go.dev/cmd/gofmt), hanya punya sedikit konfigurasi atau tidak sama sekali, untuk mengurangi [bikeshedding](https://en.wikipedia.org/wiki/Law_of_triviality).
 
-Anda dapat menyiapkan [integrasi IDE](/2026/development-environment/#code-intelligence-and-language-servers) dengan code formatter Anda, sehingga kode Anda akan otomatis diformat saat Anda mengetik atau saat Anda menyimpan berkas. Anda juga dapat menambahkan berkas [EditorConfig](https://editorconfig.org/) ke proyek Anda, yang mengomunikasikan ke IDE Anda pengaturan tingkat proyek tertentu seperti ukuran indentasi untuk setiap jenis berkas.
+Anda bisa menyiapkan [integrasi IDE](/2026/development-environment/#code-intelligence-and-language-servers) dengan code formatter supaya kode diformat otomatis saat Anda mengetik atau menyimpan berkas. Anda juga bisa menambahkan berkas [EditorConfig](https://editorconfig.org/) ke proyek, yang memberi tahu IDE beberapa pengaturan tingkat proyek seperti ukuran indentasi untuk setiap jenis berkas.
 
 <a id="linting"></a>
 # Linting
 
-Linter menjalankan static analysis (menganalisis kode Anda tanpa menjalankannya) untuk menemukan antipattern dan masalah potensial dalam kode Anda. Tool ini berjalan lebih dalam daripada autoformatter, melihat melampaui surface syntax. Kedalaman analisisnya berbeda-beda per tool.
+Linter melakukan analisis statis (menganalisis kode tanpa menjalankannya) untuk menemukan antipattern dan potensi masalah di kode. Tool ini bekerja lebih dalam daripada autoformatter, melampaui sintaks permukaan. Kedalaman analisisnya berbeda-beda.
 
-Linter dilengkapi dengan daftar _rule_, dengan preset yang dapat dikonfigurasi pada tingkat proyek. Sebagian rule linter menghasilkan false positive, sehingga Anda dapat menonaktifkannya pada tingkat per-berkas atau per-baris.
+Linter dilengkapi daftar _rule_, dengan preset yang bisa dikonfigurasi di tingkat proyek. Beberapa rule linter menghasilkan false positive, jadi Anda bisa menonaktifkannya per berkas atau per baris.
 
-Linter yang baik memiliki bantuan atau dokumentasi bawaan yang menjelaskan setiap rule linter --- apa yang dicari rule tersebut, mengapa hal itu buruk, dan apa alternatif yang lebih baik untuk pola kode tersebut. Misalnya, lihat dokumentasi untuk rule [SIM102](https://docs.astral.sh/ruff/rules/collapsible-if/) di [Ruff](https://docs.astral.sh/ruff/) yang menangkap pernyataan `if` bersarang yang tidak perlu dalam kode Python.
+Linter yang baik punya bantuan bawaan atau dokumentasi yang menjelaskan setiap rule --- apa yang dicarinya, mengapa itu buruk, dan apa alternatif yang lebih baik. Sebagai contoh, lihat dokumentasi rule [SIM102](https://docs.astral.sh/ruff/rules/collapsible-if/) di [Ruff](https://docs.astral.sh/ruff/), yang menangkap statement `if` bersarang yang tidak perlu di kode Python.
 
-Sebagian linter tidak hanya dapat menandai masalah tetapi juga secara otomatis memperbaiki masalah tertentu untuk Anda.
+Beberapa linter tidak hanya menandai masalah, tetapi juga bisa memperbaiki masalah tertentu secara otomatis.
 
-Selain linter khas bahasa, tool lain yang mungkin berguna adalah [semgrep](https://github.com/semgrep/semgrep), sebuah tool "semantic grep" yang bekerja pada tingkat AST (bukan tingkat karakter, seperti grep) dan mendukung banyak bahasa. Anda dapat menggunakan semgrep untuk menulis rule linter kustom dengan mudah bagi proyek Anda. Misalnya, jika Anda ingin mencegah `subprocess.Popen(..., shell=True)` yang berbahaya di Python, Anda dapat menemukan pola kode tersebut dengan:
+Selain linter khusus bahasa, tool lain yang mungkin berguna adalah [semgrep](https://github.com/semgrep/semgrep), sebuah "semantic grep" yang bekerja di tingkat AST (bukan tingkat karakter seperti grep) dan mendukung banyak bahasa. Dengan semgrep, Anda bisa menulis rule linter sendiri dengan mudah. Misalnya, jika ingin mencegah `subprocess.Popen(..., shell=True)` yang berbahaya di Python, Anda bisa mencari pola kode itu dengan:
 
 ```bash
 semgrep -l python -e "subprocess.Popen(..., shell=True, ...)"
@@ -55,89 +55,89 @@ semgrep -l python -e "subprocess.Popen(..., shell=True, ...)"
 <a id="testing"></a>
 # Testing
 
-Software testing adalah teknik standar untuk meningkatkan keyakinan Anda pada kebenaran kode. Anda menulis kode, lalu Anda menulis kode yang menjalankan kode yang Anda tulis dan memunculkan error jika kode tersebut tidak bekerja seperti yang diharapkan.
+Software testing adalah teknik standar untuk meningkatkan keyakinan bahwa kode Anda benar. Anda menulis kode, lalu menulis kode lain yang menjalankan kode tadi dan memunculkan error jika hasilnya tidak sesuai harapan.
 
-Anda dapat menulis test untuk potongan kode pada tingkat granularitas berbeda: _unit test_ untuk fungsi individual, _integration test_ untuk interaksi antara module atau layanan, dan _functional test_ untuk skenario end-to-end. Anda dapat melakukan _test-driven development_, di mana Anda menulis test sebelum menulis kode implementasi apa pun. Ketika Anda menemukan bug dalam kode Anda, Anda dapat menulis _regression test_, sehingga Anda akan menangkapnya jika fungsionalitas itu pernah rusak di masa depan. Anda dapat menulis _property-based test_, yang dipelopori di [QuickCheck](https://hackage.haskell.org/package/QuickCheck) pada Haskell, dan diimplementasikan di banyak library, seperti [Hypothesis](https://hypothesis.readthedocs.io/) untuk Python. Pendekatan testing mana yang tepat bergantung pada proyek Anda; kemungkinan besar Anda akan mengadopsi kombinasi dari beberapa pendekatan.
+Anda bisa menulis test untuk potongan kode dengan tingkat kerincian berbeda: _unit test_ untuk fungsi individual, _integration test_ untuk interaksi antar-module atau layanan, dan _functional test_ untuk skenario end-to-end. Anda bisa menerapkan _test-driven development_, yaitu menulis test sebelum menulis kode implementasi apa pun. Saat menemukan bug di kode, Anda bisa menulis _regression test_ supaya ketahuan jika fungsinya rusak lagi di masa depan. Anda bisa menulis _property-based test_, yang dipelopori oleh [QuickCheck](https://hackage.haskell.org/package/QuickCheck) di Haskell dan diimplementasikan di banyak library seperti [Hypothesis](https://hypothesis.readthedocs.io/) untuk Python. Pendekatan mana yang tepat bergantung pada proyek Anda; kemungkinan besar Anda akan memakai kombinasinya.
 
-Jika program Anda memiliki dependency eksternal seperti database atau web API, mungkin berguna untuk melakukan _mock_ pada dependency tersebut dalam test Anda, alih-alih membiarkan kode Anda berinteraksi dengan dependency pihak ketiga pada saat test.
+Jika program Anda punya dependensi eksternal seperti database atau web API, mungkin ada baiknya me-_mock_ dependensi itu dalam test, daripada membuat kode berinteraksi dengan dependensi pihak ketiga saat pengujian.
 
 ## Code coverage
 
-Code coverage adalah metrik yang dapat Anda gunakan untuk mengukur seberapa baik test Anda. Code coverage melihat baris kode mana yang dieksekusi ketika test Anda dijalankan, sehingga Anda dapat memastikan Anda mencakup semua jalur kode. Tool code coverage dapat menunjukkan coverage baris demi baris untuk memandu Anda menulis test. Layanan seperti [Codecov](https://app.codecov.io) menyediakan antarmuka web untuk melacak dan melihat code coverage sepanjang riwayat sebuah proyek.
+Code coverage adalah metrik untuk mengukur seberapa baik test Anda. Code coverage melihat baris kode mana yang dieksekusi saat test berjalan, sehingga Anda bisa memastikan semua jalur kode tercakup. Tool code coverage bisa menunjukkan cakupan baris demi baris untuk memandu Anda menulis test. Layanan seperti [Codecov](https://app.codecov.io) menyediakan antarmuka web untuk melacak dan melihat code coverage sepanjang riwayat proyek.
 
-Seperti metrik apa pun, code coverage tidak sempurna; jangan terlalu berpatokan pada coverage, fokuslah menulis test berkualitas tinggi.
+Seperti metrik apa pun, code coverage tidak sempurna; jangan terlalu terpaku pada coverage, fokuslah menulis test yang berkualitas tinggi.
 
 <a id="pre-commit-hooks"></a>
 # Pre-commit hooks
 
-[hook](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) pre-commit Git, yang dipermudah oleh framework [pre-commit](https://pre-commit.com/), secara otomatis menjalankan kode yang ditentukan pengguna sebelum setiap commit Git. Proyek umumnya menggunakan pre-commit hook untuk menjalankan formatter dan linter, dan kadang test, secara otomatis sebelum setiap commit, untuk memastikan kode yang di-commit sesuai dengan gaya kode proyek dan bebas dari masalah tertentu.
+[Hook](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) pre-commit Git, yang dipermudah oleh framework [pre-commit](https://pre-commit.com/), otomatis menjalankan kode yang ditentukan pengguna sebelum setiap Git commit. Proyek umumnya memakai hook pre-commit untuk menjalankan formatter dan linter, dan kadang test, secara otomatis sebelum setiap commit, untuk memastikan kode yang di-commit sesuai dengan gaya kode proyek dan bebas dari masalah tertentu.
 
 <a id="continuous-integration"></a>
 # Continuous integration
 
-Layanan continuous integration (CI) seperti [GitHub Actions](https://github.com/features/actions) dapat menjalankan skrip untuk Anda setiap kali Anda push kode (atau pada setiap pull request, atau sesuai jadwal). Pengembang umumnya menggunakan layanan CI untuk menjalankan tool kualitas kode termasuk formatter, linter, dan test. Untuk bahasa terkompilasi, Anda dapat memastikan kode dapat dikompilasi; untuk bahasa bertipe statis, Anda dapat memastikan kode lolos type check. Menjalankan CI setiap push commit baru dapat menangkap error yang masuk ke versi utama kode; menjalankan pada pull request dapat menangkap masalah pada kiriman kontributor; menjalankan sesuai jadwal dapat menangkap masalah dengan dependency eksternal (misalnya, seorang pengembang tanpa sengaja merilis perubahan yang merusak sebagai [kompatibel semver](/2026/shipping-code/#releases--versioning)).
+Layanan continuous integration (CI) seperti [GitHub Actions](https://github.com/features/actions) bisa menjalankan skrip setiap kali Anda melakukan push (atau pada setiap pull request, atau menurut jadwal). Developer umumnya memakai CI untuk menjalankan tool kualitas kode, termasuk formatter, linter, dan test. Untuk bahasa terkompilasi, Anda bisa memastikan kodenya bisa dikompilasi; untuk bahasa bertipe statis, Anda bisa memastikan kodenya lulus type checking. Menjalankan CI pada setiap push commit baru bisa menangkap error yang masuk ke versi utama kode; menjalankannya pada pull request bisa menangkap masalah pada kiriman kontributor; menjalankannya menurut jadwal bisa menangkap masalah pada dependensi eksternal (misalnya, developer tidak sengaja merilis breaking change sebagai versi yang [kompatibel menurut semver](/2026/shipping-code/#releases--versioning)).
 
-Karena skrip CI berjalan terpisah dari mesin pengembang, Anda dapat dengan mudah menjalankan job berjalan lama di sana. Ini dapat dimanfaatkan, misalnya, untuk menjalankan _matrix_ test di berbagai sistem operasi dan versi bahasa pemrograman untuk memastikan perangkat lunak bekerja dengan baik di semuanya.
+Karena skrip CI berjalan terpisah dari mesin developer, job yang berjalan lama mudah dijalankan di sana. Ini bisa dimanfaatkan, misalnya, untuk menjalankan _matrix_ test di berbagai sistem operasi dan versi bahasa pemrograman guna memastikan software berjalan dengan baik di semuanya.
 
-Umumnya, skrip yang berjalan di CI tidak akan langsung membuat perubahan pada kode Anda: skrip akan menjalankan tool dalam mode "check-only" alih-alih mode "fix", sehingga misalnya, auto-formatter akan memunculkan error ketika kode tidak sesuai format.
+Umumnya, skrip yang berjalan di CI tidak langsung mengubah kode Anda: tool dijalankan dalam mode "check-only", bukan "fix". Jadi, misalnya, auto-formatter akan memunculkan error ketika kode tidak sesuai format.
 
-Repository sering menyertakan [status badge](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) di README mereka, yang menampilkan status CI dan informasi lain seperti code coverage. Misalnya, berikut adalah status build Missing Semester saat ini.
+Repository sering mencantumkan [status badge](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge) di README, yang menunjukkan status CI dan informasi lain seperti code coverage. Misalnya, di bawah ini status build Missing Semester saat ini.
 
 [![Build Status](https://github.com/missing-semester/missing-semester/actions/workflows/build.yml/badge.svg)](https://github.com/missing-semester/missing-semester/actions/workflows/build.yml) [![Links Status](https://github.com/missing-semester/missing-semester/actions/workflows/links.yml/badge.svg)](https://github.com/missing-semester/missing-semester/actions/workflows/links.yml)
 
-> [Pemeriksa tautan](https://github.com/missing-semester/missing-semester/blob/master/.github/workflows/links.yml) kami, yang menggunakan GitHub Action [proof-html](https://github.com/anishathalye/proof-html) sering gagal, biasanya karena masalah dengan situs web pihak ketiga. Meskipun demikian, tool ini telah membantu kami menangkap dan memperbaiki banyak tautan rusak (kadang karena typo, sebagian besar karena situs web memindahkan konten tanpa menambahkan redirect atau situs web yang menghilang).
+> [Pemeriksa tautan](https://github.com/missing-semester/missing-semester/blob/master/.github/workflows/links.yml) kami, yang memakai GitHub Action [proof-html](https://github.com/anishathalye/proof-html), sering gagal, biasanya karena masalah di situs web pihak ketiga. Meski begitu, pemeriksa ini sudah membantu kami menemukan dan memperbaiki banyak tautan rusak (kadang karena salah ketik, sering kali karena situs web memindahkan konten tanpa menambahkan redirect atau situsnya hilang).
 
-Cara yang baik untuk mempelajari seluk-beluk layanan CI, formatter, linter, dan library testing adalah dengan contoh. Temukan proyek open-source berkualitas tinggi di GitHub---semakin mirip dengan proyek Anda dalam hal bahasa pemrograman, domain, ukuran dan cakupan, dan sebagainya, semakin baik---dan pelajari `pyproject.toml`, `.github/workflows/`, `DEVELOPMENT.md`, dan berkas relevan lainnya.
+Cara yang baik untuk mempelajari seluk-beluk layanan CI, formatter, linter, dan library testing adalah lewat contoh. Temukan proyek open-source berkualitas tinggi di GitHub---makin mirip dengan proyek Anda dalam hal bahasa pemrograman, bidang, ukuran, cakupan, dan sebagainya, makin baik---lalu pelajari `pyproject.toml`, `.github/workflows/`, `DEVELOPMENT.md`, dan berkas relevan lainnya.
 
 ## Continuous deployment
 
-Continuous deployment memanfaatkan infrastruktur CI untuk benar-benar _men-deploy_ perubahan. Misalnya, repository Missing Semester menggunakan continuous deployment ke GitHub pages sehingga setiap kali kami `git push` catatan kuliah yang diperbarui, situs dibangun dan di-deploy secara otomatis. Anda dapat membangun jenis [artifact](/2026/shipping-code/) lain di CI, seperti binary untuk aplikasi atau Docker image untuk layanan.
+Continuous deployment memanfaatkan infrastruktur CI untuk benar-benar _men-deploy_ perubahan. Misalnya, repository Missing Semester memakai continuous deployment ke GitHub Pages, sehingga setiap kali kami melakukan `git push` catatan kuliah yang diperbarui, situsnya otomatis di-build dan di-deploy. Anda bisa mem-build jenis [artifact](/2026/shipping-code/) lain di CI, seperti binary untuk aplikasi atau Docker image untuk layanan.
 
 <a id="command-runners"></a>
 # Command runners
 
-Command runner seperti [just](https://github.com/casey/just) menyederhanakan tugas menjalankan perintah dalam konteks sebuah proyek. Saat Anda membangun infrastruktur kualitas kode untuk proyek Anda, Anda tidak ingin membuat pengembang Anda menghafal perintah seperti `uv run ruff check --fix`. Dengan command runner, itu bisa berubah menjadi `just lint`, dan Anda dapat memiliki pemanggilan serupa seperti `just format`, `just typecheck`, dsb., untuk semua tool berbeda yang mungkin ingin dijalankan pengembang untuk proyek Anda.
+Command runner seperti [just](https://github.com/casey/just) menyederhanakan cara menjalankan perintah dalam konteks sebuah proyek. Saat membangun infrastruktur kualitas kode, Anda tentu tidak ingin developer harus menghafal perintah seperti `uv run ruff check --fix`. Dengan command runner, perintah itu bisa menjadi `just lint`, dan Anda bisa punya perintah serupa seperti `just format`, `just typecheck`, dan sebagainya untuk semua tool yang mungkin ingin dijalankan developer di proyek Anda.
 
-Sebagian project atau package manager khas bahasa memiliki dukungan bawaan untuk fungsionalitas semacam itu, yang berarti Anda tidak perlu menggunakan tool yang language-agnostic seperti `just`. Misalnya, bagian `scripts` pada `package.json` untuk [npm](https://nodejs.org/en/learn/getting-started/an-introduction-to-the-npm-package-manager) (Node.js) dan bagian `tool.hatch.envs.*.scripts` pada `pyproject.toml` untuk [Hatch](https://hatch.pypa.io/) (Python) mendukung fungsionalitas ini.
+Beberapa project manager atau package manager khusus bahasa sudah mendukung fungsi seperti ini, jadi Anda tidak memerlukan tool yang tidak terikat bahasa seperti `just`. Misalnya, fungsi ini didukung oleh bagian `scripts` di `package.json` untuk [npm](https://nodejs.org/en/learn/getting-started/an-introduction-to-the-npm-package-manager) (Node.js) dan bagian `tool.hatch.envs.*.scripts` di `pyproject.toml` untuk [Hatch](https://hatch.pypa.io/) (Python).
 
 <a id="regular-expressions"></a>
 # Regular expressions
 
-_Regular expression_, yang umumnya disingkat "regex", adalah bahasa yang digunakan untuk merepresentasikan kumpulan string. Pola regex umumnya digunakan untuk pattern matching dalam berbagai konteks seperti tool command-line dan IDE. Misalnya, [ag](https://github.com/ggreer/the_silver_searcher) mendukung pola regex untuk pencarian di seluruh codebase (misalnya, `ag "import .* as .*"` akan menemukan semua import yang diganti namanya di Python), dan [go test](https://pkg.go.dev/cmd/go#hdr-Test_packages) mendukung opsi `-run [regexp]` untuk memilih sebagian test. Lebih jauh lagi, bahasa pemrograman memiliki dukungan bawaan atau library pihak ketiga untuk regex matching, sehingga Anda dapat menggunakan regex untuk fungsionalitas seperti pattern matching, validasi, dan parsing.
+_Regular expression_, umumnya disingkat "regex", adalah bahasa untuk merepresentasikan himpunan string. Pola regex umum dipakai untuk pencocokan pola di berbagai konteks, seperti tool command-line dan IDE. Misalnya, [ag](https://github.com/ggreer/the_silver_searcher) mendukung pola regex untuk pencarian di seluruh codebase (contohnya, `ag "import .* as .*"` menemukan semua import yang diganti namanya di Python), dan [go test](https://pkg.go.dev/cmd/go#hdr-Test_packages) mendukung opsi `-run [regexp]` untuk memilih sebagian test. Selain itu, bahasa pemrograman punya dukungan bawaan atau library pihak ketiga untuk pencocokan regular expression, sehingga Anda bisa memakai regex untuk pencocokan pola, validasi, dan parsing.
 
-Untuk membantu membangun intuisi, berikut beberapa contoh pola regex. Pada kuliah ini, kami menggunakan [sintaks regex Python](https://docs.python.org/3/library/re.html). Ada banyak ragam regex, dengan variasi kecil di antaranya, terutama pada fungsionalitas yang lebih canggih. Anda dapat menggunakan penguji regex daring seperti [regex101](https://regex101.com/) untuk mengembangkan dan men-debug regular expression.
+Untuk membangun intuisi, berikut beberapa contoh pola regex. Di kuliah ini, kita memakai [sintaks regex Python](https://docs.python.org/3/library/re.html). Ada banyak ragam regex dengan sedikit perbedaan di antaranya, terutama pada fungsi yang lebih canggih. Anda bisa memakai penguji regex daring seperti [regex101](https://regex101.com/) untuk mengembangkan dan men-debug regular expression.
 
-- `abc` --- cocok dengan literal "abc".
+- `abc` --- cocok dengan "abc" secara literal.
 - `missing|semester` --- cocok dengan string "missing" atau string "semester".
-- `\d{4}-\d{2}-\d{2}` --- cocok dengan tanggal dalam format YYYY-MM-DD, seperti "2026-01-14". Selain memastikan bahwa string terdiri dari empat digit, tanda dash, dua digit, tanda dash, dan dua digit, pola ini tidak memvalidasi tanggal, sehingga "2026-01-99" juga cocok dengan pola regex ini.
-- `.+@.+` --- cocok dengan alamat email, string yang memuat beberapa teks, lalu "@", lalu beberapa teks lagi. Ini hanya melakukan validasi paling dasar dan cocok dengan string seperti "nonsense@@@email". Regex yang cocok dengan alamat email tanpa false positive atau false negative [ada](https://pdw.ex-parrot.com/Mail-RFC822-Address.html) tetapi tidak praktis.
+- `\d{4}-\d{2}-\d{2}` --- cocok dengan tanggal dalam format YYYY-MM-DD, seperti "2026-01-14". Pola ini hanya memastikan string terdiri dari empat digit, tanda hubung, dua digit, tanda hubung, dan dua digit, tanpa memvalidasi tanggalnya, jadi "2026-01-99" juga cocok.
+- `.+@.+` --- cocok dengan alamat email, yaitu string yang memuat teks, lalu "@", lalu teks lagi. Validasinya sangat dasar dan cocok juga dengan string seperti "nonsense@@@email". Regex yang cocok dengan alamat email tanpa false positive atau false negative [memang ada](https://pdw.ex-parrot.com/Mail-RFC822-Address.html), tetapi tidak praktis.
 
 ## Sintaks regex
 
-Anda dapat menemukan panduan komprehensif tentang sintaks regex di [dokumentasi ini](https://docs.python.org/3/library/re.html#regular-expression-syntax) (atau salah satu dari banyak sumber lain yang tersedia daring). Berikut beberapa blok penyusun dasar:
+Panduan lengkap sintaks regex ada di [dokumentasi ini](https://docs.python.org/3/library/re.html#regular-expression-syntax) (atau di banyak sumber lain di internet). Berikut beberapa unsur dasarnya:
 
-- `abc` cocok dengan string literal, ketika karakternya tidak memiliki makna khusus (dalam contoh ini, "abc")
+- `abc` cocok dengan string literal itu, jika karakternya tidak punya makna khusus (dalam contoh ini, "abc")
 - `.` cocok dengan satu karakter apa pun
-- `[abc]` cocok dengan satu karakter yang termuat dalam kurung siku (dalam contoh ini, "a", "b", atau "c")
-- `[^abc]` cocok dengan satu karakter kecuali yang termuat dalam kurung siku (misalnya, "d")
-- `[a-f]` cocok dengan satu karakter yang termuat dalam rentang yang ditunjukkan dalam kurung siku (misalnya, "c", tetapi bukan "q")
-- `a|b` cocok dengan salah satu pola (misalnya, "a" atau "b")
-- `\d` cocok dengan karakter digit apa pun (misalnya, "3")
-- `\w` cocok dengan karakter word apa pun (misalnya, "x")
-- `\b` cocok dengan _boundary_ word apa pun (misalnya, pada string "missing semester", cocok tepat sebelum "m", tepat setelah "g", tepat sebelum "s", dan tepat setelah "r")
-- `(...)` cocok dengan grup sebuah pola
-- `...?` cocok dengan nol atau satu dari sebuah pola, seperti `words?` untuk mencocokkan "word" atau "words"
-- `...*` cocok dengan berapa pun jumlah dari sebuah pola, seperti `.*` untuk mencocokkan berapa pun jumlah karakter apa pun
-- `...+` cocok dengan satu atau lebih dari sebuah pola, seperti `\d+` untuk mencocokkan jumlah digit bukan nol
-- `...{N}` cocok dengan tepat N dari sebuah pola, seperti `\d{4}` untuk 4 digit
-- `\.` cocok dengan literal "."
-- `\\` cocok dengan literal "\\"
+- `[abc]` cocok dengan satu karakter yang ada di dalam kurung siku (dalam contoh ini, "a", "b", atau "c")
+- `[^abc]` cocok dengan satu karakter selain yang ada di dalam kurung siku (misalnya "d")
+- `[a-f]` cocok dengan satu karakter dalam rentang yang ditunjukkan di kurung siku (misalnya "c", tetapi bukan "q")
+- `a|b` cocok dengan salah satu pola (misalnya "a" atau "b")
+- `\d` cocok dengan karakter digit apa pun (misalnya "3")
+- `\w` cocok dengan karakter kata apa pun (misalnya "x")
+- `\b` cocok dengan _batas_ kata apa pun (misalnya, dalam string "missing semester", cocok tepat sebelum "m", tepat setelah "g", tepat sebelum "s", dan tepat setelah "r")
+- `(...)` cocok dengan grup dari sebuah pola
+- `...?` cocok dengan nol atau satu kemunculan pola, misalnya `words?` cocok dengan "word" atau "words"
+- `...*` cocok dengan berapa pun kemunculan pola, misalnya `.*` cocok dengan berapa pun karakter apa pun
+- `...+` cocok dengan satu atau lebih kemunculan pola, misalnya `\d+` cocok dengan satu digit atau lebih
+- `...{N}` cocok dengan tepat N kemunculan pola, misalnya `\d{4}` untuk 4 digit
+- `\.` cocok dengan "." secara literal
+- `\\` cocok dengan "\\" secara literal
 - `^` cocok dengan awal baris
 - `$` cocok dengan akhir baris
 
 ## Capture group dan reference
 
-Jika Anda menggunakan grup regex `(...)`, Anda dapat merujuk sub-bagian dari kecocokan untuk keperluan ekstraksi atau search-and-replace. Misalnya, untuk mengekstrak hanya bulan dari tanggal bergaya YYYY-MM-DD, Anda dapat menggunakan kode Python berikut:
+Jika memakai grup regex `(...)`, Anda bisa merujuk ke bagian tertentu dari hasil pencocokan untuk ekstraksi atau search-and-replace. Misalnya, untuk mengambil bulannya saja dari tanggal bergaya YYYY-MM-DD, Anda bisa memakai kode Python berikut:
 
 ```python
 >>> import re
@@ -145,17 +145,17 @@ Jika Anda menggunakan grup regex `(...)`, Anda dapat merujuk sub-bagian dari kec
 '01'
 ```
 
-Di text editor Anda, Anda dapat menggunakan reference capture group dalam pola penggantian. Sintaksnya mungkin berbeda antar IDE. Misalnya, di VS Code, Anda dapat menggunakan variabel seperti `$1`, `$2`, dsb., dan di Vim, Anda dapat menggunakan `\1`, `\2`, dsb., untuk merujuk grup.
+Di text editor, Anda bisa merujuk capture group dalam pola pengganti. Sintaksnya mungkin berbeda antar-IDE. Misalnya, di VS Code Anda bisa memakai variabel seperti `$1`, `$2`, dan seterusnya, sedangkan di Vim Anda bisa memakai `\1`, `\2`, dan seterusnya untuk merujuk grup.
 
 ## Keterbatasan
 
-[Regular language](https://en.wikipedia.org/wiki/Regular_language) itu kuat tetapi terbatas; ada kelas string yang tidak dapat dinyatakan sebagai regex standar (misalnya, [tidak mungkin](https://en.wikipedia.org/wiki/Pumping_lemma_for_regular_languages) menulis regular expression yang cocok dengan himpunan string {a^n b^n \| n &ge; 0}, yaitu himpunan string sejumlah "a" diikuti dengan jumlah "b" yang sama; lebih praktisnya, bahasa seperti HTML bukanlah regular language). Dalam praktiknya, mesin regex modern mendukung fitur seperti lookahead dan backreference yang memperluas dukungan melampaui regular language, dan fitur tersebut praktis sangat berguna, tetapi penting untuk mengetahui bahwa kemampuan ekspresifnya tetap terbatas. Untuk bahasa yang lebih canggih, Anda mungkin perlu menggunakan jenis parser yang lebih mumpuni (untuk satu contoh, lihat [pyparsing](https://github.com/pyparsing/pyparsing), sebuah parser [PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar)).
+[Regular language](https://en.wikipedia.org/wiki/Regular_language) punya kemampuan besar, tetapi terbatas; ada kelas string yang tidak bisa dinyatakan dengan regex standar (misalnya, [tidak mungkin](https://en.wikipedia.org/wiki/Pumping_lemma_for_regular_languages) menulis regular expression yang cocok dengan himpunan string {a^n b^n \| n &ge; 0}, yaitu string berisi sejumlah "a" diikuti "b" dengan jumlah yang sama; contoh yang lebih praktis, bahasa seperti HTML bukan regular language). Dalam praktiknya, mesin regex modern mendukung fitur seperti lookahead dan backreference yang memperluas dukungan melampaui regular language dan sangat berguna, tetapi perlu diketahui bahwa daya ungkapnya tetap terbatas. Untuk bahasa yang lebih rumit, Anda mungkin memerlukan jenis parser yang lebih mampu (salah satu contohnya [pyparsing](https://github.com/pyparsing/pyparsing), sebuah parser [PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar)).
 
 ## Mempelajari regex
 
-Kami menyarankan mempelajari dasar-dasarnya (apa yang telah kami bahas pada kuliah ini), lalu melihat referensi regex saat Anda membutuhkannya, alih-alih menghafal seluruh bahasanya.
+Kami menyarankan mempelajari dasarnya (yang sudah kita bahas di kuliah ini), lalu melihat referensi regex saat diperlukan, daripada menghafal seluruh bahasanya.
 
-Tool AI percakapan dapat efektif membantu Anda menghasilkan pola regex. Misalnya, coba beri prompt ke LLM favorit Anda dengan kueri berikut:
+Tool AI percakapan bisa efektif membantu Anda membuat pola regex. Misalnya, coba beri LLM favorit Anda prompt berikut:
 
 ```
 Write a Python-style regex pattern that matches the requested path from log lines from Nginx. Here is an example log line:
@@ -165,11 +165,11 @@ Write a Python-style regex pattern that matches the requested path from log line
 
 # Latihan
 
-1. Konfigurasikan formatter, linter, dan pre-commit hook untuk proyek yang sedang Anda kerjakan. Jika Anda memiliki banyak error: autoformatting seharusnya menangani error format. Untuk error linter, coba gunakan [AI agent](/2026/agentic-coding/) untuk memperbaiki semua error linter tersebut. Pastikan AI agent dapat menjalankan linter dan mengamati hasilnya, sehingga agent dapat berjalan dalam loop iteratif untuk memperbaiki semua masalah. Periksa hasilnya dengan cermat untuk memastikan AI tidak merusak kode Anda!
-1. Pelajari library testing untuk bahasa yang Anda kuasai dan tulis unit test untuk proyek yang sedang Anda kerjakan. Jalankan tool code coverage, hasilkan laporan coverage berformat HTML, dan amati hasilnya. Dapatkah Anda menemukan baris-baris yang tercakup? Code coverage Anda kemungkinan akan sangat rendah. Coba tulis beberapa test secara manual untuk meningkatkannya. Coba gunakan [AI agent](/2026/agentic-coding/) untuk meningkatkan coverage; pastikan coding agent dapat menjalankan test dengan coverage dan menghasilkan laporan coverage baris demi baris, sehingga agent mengetahui di mana harus fokus. Apakah test yang dihasilkan AI benar-benar bagus?
-1. Siapkan continuous integration untuk berjalan pada setiap push bagi proyek yang sedang Anda kerjakan. Buat CI menjalankan formatting, linting, dan test. Rusak kode Anda dengan sengaja (misalnya, masukkan pelanggaran linter), dan pastikan CI menangkapnya.
-1. Coba tulis [pola regex](#regular-expressions) dan gunakan [tool command-line](/2026/course-shell/) `grep` untuk menemukan kemunculan `subprocess.Popen(..., shell=True)` di kode Anda. Sekarang, coba "rusak" pola regex tersebut. Apakah [semgrep](#linting) tetap berhasil mencocokkan kode berbahaya yang membuat pemanggilan grep Anda gagal?
-1. Berlatihlah regex search-and-replace di IDE atau text editor Anda dengan mengganti [penanda bullet Markdown](https://spec.commonmark.org/0.31.2/#bullet-list-marker) `-` dengan penanda bullet `*` pada [catatan kuliah ini](https://raw.githubusercontent.com/missing-semester/missing-semester/refs/heads/master/_2026/code-quality.md). Perhatikan bahwa hanya mengganti semua karakter "-" di berkas itu akan salah, karena ada banyak penggunaan karakter tersebut yang bukan penanda bullet.
-1. Tulis regex untuk menangkap nama dari struktur JSON berbentuk `{"name": "Alyssa P. Hacker", "college": "MIT"}` (misalnya, `Alyssa P. Hacker`, dalam contoh ini). Petunjuk: pada percobaan pertama Anda, Anda mungkin akhirnya menulis regex yang mengekstrak `Alyssa P. Hacker", "college": "MIT`; baca tentang greedy quantifier di [dokumentasi regex Python](https://docs.python.org/3/library/re.html) untuk mencari tahu cara memperbaikinya.
-    1. Buat pola regex tetap bekerja bahkan dalam situasi di mana nama memuat karakter `"` (tanda kutip ganda dapat di-escape dalam JSON dengan `\"`).
-    1. Kami **tidak** menyarankan menggunakan regular expression untuk masalah parsing yang canggih dalam praktik. Cari tahu cara menggunakan parser JSON bahasa pemrograman Anda untuk tugas ini. Tulis program command-line yang menerima sebagai input, pada stdin, struktur JSON berbentuk seperti dijelaskan di atas, dan mengeluarkan, pada stdout, nama tersebut. Anda seharusnya hanya membutuhkan beberapa baris kode untuk melakukan ini. Di Python, Anda dapat melakukannya dengan mudah dalam satu baris kode selain `import json`.
+1. Konfigurasikan formatter, linter, dan hook pre-commit untuk proyek yang sedang Anda kerjakan. Jika error-nya banyak: autoformatting seharusnya membereskan error format. Untuk error linter, coba gunakan [AI agent](/2026/agentic-coding/) untuk memperbaiki semuanya. Pastikan AI agent bisa menjalankan linter dan melihat hasilnya, sehingga bisa mengulang sampai semua masalah beres. Periksa hasilnya dengan saksama untuk memastikan AI tidak merusak kode Anda!
+1. Pelajari library testing untuk bahasa yang Anda kuasai dan tulis unit test untuk proyek yang sedang Anda kerjakan. Jalankan tool code coverage, buat laporan coverage berformat HTML, dan amati hasilnya. Bisakah Anda menemukan baris yang tercakup? Code coverage Anda kemungkinan sangat rendah. Coba tulis beberapa test secara manual untuk meningkatkannya. Coba juga gunakan [AI agent](/2026/agentic-coding/) untuk meningkatkan coverage; pastikan coding agent bisa menjalankan test dengan coverage dan membuat laporan coverage baris demi baris, supaya tahu harus fokus di mana. Apakah test buatan AI benar-benar bagus?
+1. Siapkan continuous integration yang berjalan pada setiap push untuk proyek yang sedang Anda kerjakan. Buat CI menjalankan formatting, linting, dan test. Rusak kode Anda dengan sengaja (misalnya dengan pelanggaran linter), lalu pastikan CI menangkapnya.
+1. Coba tulis [pola regex](#regular-expressions) dan gunakan [tool command-line](/2026/course-shell/) `grep` untuk menemukan kemunculan `subprocess.Popen(..., shell=True)` di kode Anda. Sekarang, coba "patahkan" pola regex itu. Apakah [semgrep](#linting) masih berhasil mencocokkan kode berbahaya yang lolos dari grep Anda?
+1. Latih search-and-replace dengan regex di IDE atau text editor dengan mengganti [penanda butir daftar Markdown](https://spec.commonmark.org/0.31.2/#bullet-list-marker) `-` menjadi penanda `*` di [catatan kuliah ini](https://raw.githubusercontent.com/missing-semester/missing-semester/refs/heads/master/_2026/code-quality.md). Perhatikan bahwa mengganti semua karakter "-" di berkas itu akan keliru, karena karakter itu banyak dipakai bukan sebagai penanda butir.
+1. Tulis regex untuk mengambil nama dari struktur JSON berbentuk `{"name": "Alyssa P. Hacker", "college": "MIT"}` (dalam contoh ini, `Alyssa P. Hacker`). Petunjuk: pada percobaan pertama, regex Anda mungkin malah mengambil `Alyssa P. Hacker", "college": "MIT`; baca tentang greedy quantifier di [dokumentasi regex Python](https://docs.python.org/3/library/re.html) untuk mengetahui cara memperbaikinya.
+    1. Buat pola regex itu tetap berfungsi meskipun namanya memuat karakter `"` (tanda kutip ganda bisa di-escape di JSON dengan `\"`).
+    1. Dalam praktiknya, kami **tidak** menyarankan regular expression untuk masalah parsing yang rumit. Cari tahu cara memakai parser JSON di bahasa pemrograman Anda untuk tugas ini. Tulis program command-line yang menerima struktur JSON seperti di atas dari stdin dan menampilkan namanya ke stdout. Beberapa baris kode saja seharusnya cukup. Di Python, Anda bisa melakukannya dengan mudah dalam satu baris kode selain `import json`.

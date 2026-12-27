@@ -2,7 +2,7 @@
 layout: page
 title: The Missing Semester of Your CS Education
 description: >
-  Kuasai tool andal yang membantu Anda menjadi computer scientist dan programmer yang lebih produktif.
+  Kuasai berbagai tool ampuh yang akan membuat Anda menjadi ilmuwan komputer dan programmer yang lebih produktif.
 # subtitle: IAP 2026
 subtitle: "2026"
 nositetitle: true
@@ -10,29 +10,13 @@ lang: id
 permalink: /id/
 ---
 
-Kelas mengajarkan kepada Anda semua topik lanjutan dalam CS, dari sistem operasi
-hingga machine learning, tetapi ada satu subjek kritis yang jarang dibahas,
-dan sebagai gantinya diserahkan kepada mahasiswa untuk mengetahuinya sendiri: kemahiran dengan
-tool mereka. Kami akan mengajarkan cara menguasai command-line, menggunakan text editor
-yang kuat, menggunakan fitur mewah version control system, dan banyak lagi!
+Kuliah mengajarkan segala macam topik lanjutan dalam CS, dari sistem operasi hingga machine learning. Namun, ada satu hal penting yang jarang dibahas dan akhirnya harus dipelajari sendiri oleh mahasiswa: kemahiran memakai tool. Kami akan mengajarkan cara menguasai command-line, memakai text editor yang canggih, memanfaatkan fitur-fitur keren version control system, dan banyak lagi!
 
-Mahasiswa menghabiskan ratusan jam menggunakan tool ini sepanjang
-pendidikan mereka (dan ribuan sepanjang karier), sehingga masuk akal membuat
-pengalamannya semulus dan sehalus mungkin. Menguasai tool ini tidak
-hanya memungkinkan Anda menghabiskan lebih sedikit waktu untuk mencari cara mengatur tool agar bekerja
-sesuai keinginan Anda, tetapi juga memungkinkan Anda menyelesaikan masalah yang sebelumnya tampak
-mustahil diselesaikan.
+Mahasiswa memakai tool ini selama ratusan jam sepanjang masa kuliah (dan ribuan jam sepanjang karier), jadi wajar jika pengalaman itu dibuat selancar mungkin. Dengan menguasainya, Anda tidak hanya lebih cepat membuat tool bekerja sesuai keinginan, tetapi juga bisa menyelesaikan masalah yang sebelumnya tampak terlalu rumit.
 
-Saat ini, banyak aspek software engineering juga sedang berubah
-melalui masuknya tool dan alur kerja yang diaktifkan serta diperkaya AI.
-Ketika digunakan dengan tepat dan dengan kesadaran akan
-kekurangannya, tool tersebut sering dapat memberikan manfaat signifikan bagi
-praktisi CS dan karena itu layak untuk dikembangkan pengetahuan praktisnya.
-Karena AI adalah teknologi pengaktif lintas fungsi, tidak ada
-kuliah AI tersendiri; kami justru telah mengintegrasikan penggunaan tool dan teknik AI
-terbaru yang relevan langsung ke setiap kuliah.
+Saat ini, banyak aspek software engineering juga sedang berubah karena hadirnya tool dan alur kerja berbasis AI. Jika dipakai dengan tepat dan dengan memahami kekurangannya, semua itu sering kali memberi manfaat besar bagi praktisi CS, sehingga layak dipelajari sampai bisa dipakai dalam praktik. Karena AI adalah teknologi pendukung lintas bidang, tidak ada kuliah AI tersendiri; penggunaan tool dan teknik AI terbaru yang relevan kami masukkan langsung ke setiap kuliah.
 
-Baca tentang [motivasi di balik kelas ini](/about/).
+Baca [alasan kami membuat kelas ini](/about/).
 
 {% comment %}
 # Registration
@@ -55,23 +39,23 @@ Sign up for the IAP 2026 class by filling out this [registration form](https://f
   <li><strong>1/16/26</strong>: <a href="/id/2026/version-control/">Version Control dan Git</a></li>
   <li><strong>1/20/26</strong>: <a href="/id/2026/shipping-code/">Packaging dan Shipping Code</a></li>
   <li><strong>1/21/26</strong>: <a href="/id/2026/agentic-coding/">Agentic Coding</a></li>
-  <li><strong>1/22/26</strong>: <a href="/id/2026/beyond-code/">Beyond the Code</a></li>
+  <li><strong>1/22/26</strong>: <a href="/id/2026/beyond-code/">Di Luar Kode</a></li>
   <li><strong>1/23/26</strong>: <a href="/id/2026/code-quality/">Code Quality</a></li>
 </ul>
 
 ## Topik khusus dari tahun-tahun sebelumnya
 
-Topik yang kami bahas bervariasi dari tahun ke tahun. Bagi mahasiswa yang tertarik pada rangkaian topik lengkap yang telah kami bahas selama bertahun-tahun, kami menyoroti topik yang dibahas pada tahun-tahun sebelumnya yang tidak kami bahas pada 2026.
+Topik yang kami bahas berbeda dari tahun ke tahun. Bagi mahasiswa yang ingin mengetahui semua topik yang pernah kami bahas, berikut topik dari tahun-tahun sebelumnya yang tidak kami bahas pada 2026.
 
 <ul>
   <li><strong>1/24/19</strong>: <a href="/id/2019/backups/">Backup</a></li>
-  <li><strong>1/24/19</strong>: <a href="/id/2019/automation/">Automation</a></li>
-  <li><strong>1/24/19</strong>: <a href="/id/2019/machine-introspection/">Machine Introspection</a></li>
-  <li><strong>1/29/19</strong>: <a href="/id/2019/os-customization/">OS Customization</a></li>
+  <li><strong>1/24/19</strong>: <a href="/id/2019/automation/">Otomatisasi</a></li>
+  <li><strong>1/24/19</strong>: <a href="/id/2019/machine-introspection/">Introspeksi Mesin</a></li>
+  <li><strong>1/29/19</strong>: <a href="/id/2019/os-customization/">Kustomisasi OS</a></li>
   <li><strong>1/31/19</strong>: <a href="/id/2019/web/">Web dan Browser</a></li>
-  <li><strong>1/31/19</strong>: <a href="/id/2019/security/">Security dan Privacy</a></li>
+  <li><strong>1/31/19</strong>: <a href="/id/2019/security/">Keamanan dan Privasi</a></li>
   <li><strong>1/16/20</strong>: <a href="/id/2020/data-wrangling/">Data Wrangling</a></li>
-  <li><strong>1/28/20</strong>: <a href="/id/2020/security/">Security dan Cryptography</a></li>
+  <li><strong>1/28/20</strong>: <a href="/id/2020/security/">Keamanan dan Kriptografi</a></li>
   <li><strong>1/29/20</strong>: <a href="/id/2020/potpourri/">Potpourri</a></li>
   <li><strong>1/30/20</strong>: <a href="/id/2020/qa/">Q&amp;A</a></li>
 </ul>
@@ -86,14 +70,11 @@ same topics.
 
 # Informasi umum
 
-**Staff**: Kelas ini diajar bersama oleh [Anish](https://anish.io/), [Jon](https://thesquareplanet.com/), dan [Jose](https://josejg.com/).<br>
-**Pertanyaan**: Kirim email ke kami di [missing-semester@mit.edu](mailto:missing-semester@mit.edu).<br>
-**Diskusi**: [OSSU Discord](https://ossu.dev/#community) (gunakan `#missing-semester-forum` seperti Anda menggunakan Piazza, dan `#missing-semester` untuk mengobrol dengan kelas/pengajar).
+**Staf**: Kelas ini diajar bersama oleh [Anish](https://anish.io/), [Jon](https://thesquareplanet.com/), dan [Jose](https://josejg.com/).<br> **Pertanyaan**: Kirim email ke [missing-semester@mit.edu](mailto:missing-semester@mit.edu).<br> **Diskusi**: [OSSU Discord](https://ossu.dev/#community) (gunakan `#missing-semester-forum` seperti Anda memakai Piazza, dan `#missing-semester` untuk mengobrol dengan peserta kelas/pengajar).
 
 # Di Luar MIT
 
-Kami juga membagikan kelas ini di luar MIT dengan harapan orang lain dapat
-memanfaatkan sumber daya ini. Anda dapat menemukan tulisan dan diskusi di
+Kami juga membagikan kelas ini ke luar MIT dengan harapan orang lain ikut merasakan manfaatnya. Tulisan dan diskusinya bisa Anda temukan di
 
  - Hacker News ([2026](https://news.ycombinator.com/item?id=47124171), [2020](https://news.ycombinator.com/item?id=22226380), [2019](https://news.ycombinator.com/item?id=19078281))
  - Lobsters ([2026](https://lobste.rs/s/q4ykw7/missing_semester_your_cs_education_2026), [2020](https://lobste.rs/s/ti1k98/missing_semester_your_cs_education_mit), [2019](https://lobste.rs/s/h6157x/mit_hacker_tools_lecture_series_on))
@@ -130,11 +111,9 @@ memanfaatkan sumber daya ini. Anda dapat menemukan tulisan dan diskusi di
 - [Turkish](https://missing-semester-tr.github.io/)
 - [Vietnamese](https://missing-semester-vn.github.io/)
 
-Catatan: ini adalah tautan eksternal ke terjemahan komunitas. Kami belum meninjaunya.
+Catatan: ini tautan eksternal ke terjemahan buatan komunitas. Kami belum memeriksa isinya.
 
-Apakah Anda telah membuat terjemahan catatan kuliah dari kelas ini? Ajukan
-[pull request](https://github.com/missing-semester/missing-semester/pulls) agar
-kami dapat menambahkannya ke daftar!
+Apakah Anda membuat terjemahan catatan kuliah kelas ini? Kirimkan [pull request](https://github.com/missing-semester/missing-semester/pulls) supaya kami bisa menambahkannya ke daftar!
 
 ## Ucapan terima kasih
 
@@ -142,15 +121,11 @@ kami dapat menambahkannya ke daftar!
 2026 acks; previous years' acks are on their respective pages
 {% endcomment %}
 
-Kami berterima kasih kepada Elaine Mello dan [MIT Open Learning](https://openlearning.mit.edu/) yang memungkinkan kami merekam video kuliah. Kami berterima kasih kepada Luis Turino / [SIPB](https://sipb.mit.edu/) atas dukungannya terhadap kelas ini sebagai bagian dari [SIPB IAP 2026](https://sipb.mit.edu/iap/).
+Terima kasih kepada Elaine Mello dan [MIT Open Learning](https://openlearning.mit.edu/) yang memungkinkan kami merekam video kuliah. Terima kasih juga kepada Luis Turino / [SIPB](https://sipb.mit.edu/) yang mendukung kelas ini sebagai bagian dari [SIPB IAP 2026](https://sipb.mit.edu/iap/).
 
 ---
 
-<div class="small center">
-<p><a href="https://github.com/missing-semester/missing-semester">Kode sumber</a>.</p>
-<p>Dilisensikan di bawah CC BY-NC-SA.</p>
-<p>Lihat <a href="/license/">di sini</a> untuk panduan kontribusi &amp; terjemahan.</p>
-</div>
+<div class="small center"> <p><a href="https://github.com/missing-semester/missing-semester">Kode sumber</a>.</p> <p>Dilisensikan di bawah CC BY-NC-SA.</p> <p>Lihat <a href="/license/">panduan kontribusi &amp; terjemahan</a>.</p> </div>
 
 
 > **Tambahan terjemahan:** [Subtitle Indonesia untuk empat video edisi 2020](/id/subtitles/2020/) tersedia sebagai unduhan SBV. Audio asli tetap berbahasa Inggris.

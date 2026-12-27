@@ -1,8 +1,8 @@
 ---
 layout: lecture-id
-title: "Packaging and Shipping Code"
+title: "Packaging dan Shipping Code"
 description: >
-  Pelajari packaging project, environment, versioning, dan deployment library, aplikasi, serta service.
+  Pelajari packaging proyek, environment, versioning, serta cara men-deploy library, aplikasi, dan layanan.
 thumbnail: /static/assets/thumbnails/2026/lec6.png
 date: 2026-01-20
 ready: true
@@ -13,14 +13,11 @@ lang: id
 permalink: /id/2026/shipping-code/
 ---
 
-Membuat kode bekerja sesuai harapan itu sulit; membuat kode yang sama berjalan di mesin yang berbeda dari mesin Anda sering kali lebih sulit.
+Membuat kode berjalan sesuai harapan itu sulit; membuat kode yang sama berjalan di mesin lain sering kali lebih sulit lagi.
 
-Shipping code berarti mengambil kode yang Anda tulis dan mengubahnya menjadi bentuk yang dapat digunakan sehingga orang lain dapat menjalankannya tanpa pengaturan komputer Anda yang persis sama.
-Shipping code mengambil banyak bentuk dan bergantung pada pilihan bahasa pemrograman, system library, dan sistem operasi, di antara banyak faktor lain.
-Hal ini juga bergantung pada apa yang Anda bangun: software library, tool command line, dan web service semuanya memiliki kebutuhan dan langkah deployment yang berbeda.
-Terlepas dari itu, ada pola umum di antara semua skenario ini: kita perlu mendefinisikan apa hasil akhirnya --- alias _artifact_ --- dan asumsi apa yang dibuatnya tentang environment di sekitarnya.
+Shipping code berarti mengambil kode yang Anda tulis dan mengubahnya ke bentuk siap pakai yang bisa dijalankan orang lain tanpa pengaturan komputer yang persis sama. Bentuknya beragam dan bergantung pada pilihan bahasa pemrograman, library sistem, sistem operasi, dan banyak faktor lain. Yang Anda bangun juga berpengaruh: library software, tool command-line, dan layanan web punya kebutuhan dan langkah deployment yang berbeda. Meski begitu, ada pola yang sama di semua skenario ini: kita perlu menentukan apa yang akan diserahkan --- disebut juga _artifact_ --- dan asumsi apa yang dibuatnya tentang lingkungan di sekitarnya.
 
-Pada kuliah ini, kami akan membahas:
+Di kuliah ini, kita akan membahas:
 
 - [Dependencies & Environments](#dependencies--environments)
 - [Artifacts & Packaging](#artifacts--packaging)
@@ -31,15 +28,12 @@ Pada kuliah ini, kami akan membahas:
 - [Services & Orchestration](#services--orchestration)
 - [Publishing](#publishing)
 
-Kami akan menjelaskan konsep-konsep ini melalui contoh dari ekosistem Python, karena contoh konkret membantu pemahaman. Meskipun tool-nya berbeda untuk ekosistem bahasa pemrograman lain, konsepnya sebagian besar akan sama.
+Kami akan menjelaskan konsep-konsep ini lewat contoh dari ekosistem Python, karena contoh konkret membantu pemahaman. Meskipun ekosistem bahasa pemrograman lain memakai tool yang berbeda, konsepnya sebagian besar sama.
 
 <a id="dependencies--environments"></a>
-# Dependency dan Environment
+# Dependensi dan Environment
 
-Dalam pengembangan perangkat lunak modern, lapisan abstraksi ada di mana-mana.
-Program secara alami menyerahkan logika ke library atau layanan lain.
-Namun, ini memperkenalkan hubungan _dependency_ antara program Anda dan library yang dibutuhkannya untuk berfungsi.
-Misalnya, di Python, untuk mengambil isi sebuah situs web kita sering melakukan:
+Dalam pengembangan software modern, lapisan abstraksi ada di mana-mana. Wajar jika program menyerahkan sebagian logikanya ke library atau layanan lain. Namun, ini menimbulkan hubungan _dependensi_ antara program Anda dan library yang diperlukannya untuk berfungsi. Misalnya, untuk mengambil isi sebuah situs web di Python, kita sering menulis:
 
 ```python
 import requests
@@ -47,7 +41,7 @@ import requests
 response = requests.get("https://missing.csail.mit.edu")
 ```
 
-Namun library `requests` tidak disertakan bersama runtime Python, jadi jika kita mencoba menjalankan kode ini tanpa `requests` terpasang, Python akan memunculkan error:
+Namun, library `requests` tidak disertakan bersama runtime Python. Jadi, jika kita menjalankan kode ini tanpa memasang `requests`, Python akan memunculkan error:
 
 ```console
 $ python fetch.py
@@ -57,14 +51,12 @@ Traceback (most recent call last):
 ModuleNotFoundError: No module named 'requests'
 ```
 
-Untuk membuat library ini tersedia kita perlu menjalankan `pip install requests` terlebih dahulu untuk memasangnya.
-`pip` adalah tool command line yang disediakan bahasa pemrograman Python untuk memasang paket.
-Mengeksekusi `pip install requests` menghasilkan rangkaian tindakan berikut:
+Supaya library ini tersedia, kita perlu menjalankan `pip install requests` terlebih dahulu untuk memasangnya. `pip` adalah tool command-line yang disediakan bahasa pemrograman Python untuk memasang paket. Menjalankan `pip install requests` memicu rangkaian tindakan berikut:
 
 1. Mencari requests di Python Package Index ([PyPI](https://pypi.org/))
-1. Mencari artifact yang sesuai untuk platform tempat kita berjalan
-1. Menyelesaikan dependency --- library `requests` itu sendiri bergantung pada paket lain, sehingga installer harus menemukan versi yang kompatibel dari semua dependency transitif dan memasangnya terlebih dahulu
-1. Mengunduh artifact, lalu membongkar dan menyalin berkas ke tempat yang tepat di file system kita
+1. Mencari artifact yang sesuai dengan platform yang sedang dipakai
+1. Me-resolve dependensi --- library `requests` sendiri bergantung pada paket lain, jadi installer harus menemukan versi yang kompatibel untuk semua dependensi transitif dan memasangnya terlebih dahulu
+1. Mengunduh artifact, lalu membongkarnya dan menyalin berkas-berkasnya ke tempat yang tepat di filesystem kita
 
 ```console
 $ pip install requests
@@ -82,8 +74,7 @@ Installing collected packages: urllib3, idna, charset-normalizer, certifi, reque
 Successfully installed certifi-2024.8.30 charset-normalizer-3.4.0 idna-3.10 requests-2.32.3 urllib3-2.2.3
 ```
 
-Di sini kita dapat melihat bahwa `requests` memiliki dependency sendiri seperti `certifi` atau `charset-normalizer` dan bahwa dependency tersebut harus dipasang sebelum `requests` dapat dipasang.
-Setelah terpasang, runtime Python dapat menemukan library ini saat mengimpornya.
+Di sini terlihat bahwa `requests` punya dependensinya sendiri, seperti `certifi` atau `charset-normalizer`, dan semuanya harus dipasang sebelum `requests` bisa dipasang. Setelah terpasang, runtime Python bisa menemukan library ini saat meng-import-nya.
 
 ```console
 $ python -c 'import requests; print(requests.__path__)'
@@ -93,19 +84,11 @@ $ pip list | grep requests
 requests        2.32.3
 ```
 
-Bahasa pemrograman memiliki tool, konvensi, dan praktik berbeda untuk memasang dan mempublikasikan library.
-Pada sebagian bahasa seperti Rust, toolchain-nya terpadu --- `cargo` menangani building, testing, dependency management, dan publishing.
-Pada bahasa lain seperti Python, penyatuannya terjadi di tingkat spesifikasi --- alih-alih satu tool, ada spesifikasi terstandar yang mendefinisikan cara packaging bekerja, memungkinkan beberapa tool yang bersaing untuk setiap tugas (`pip` vs [`uv`](https://docs.astral.sh/uv/), `setuptools` vs [`hatch`](https://hatch.pypa.io/) vs [`poetry`](https://python-poetry.org/)).
-Dan pada sebagian ekosistem seperti LaTeX, distribusi seperti TeX Live atau MacTeX hadir dengan ribuan paket yang sudah terpasang.
+Setiap bahasa pemrograman punya tool, konvensi, dan praktik yang berbeda untuk memasang dan memublikasikan library. Di beberapa bahasa seperti Rust, toolchain-nya terpadu --- `cargo` menangani build, pengujian, pengelolaan dependensi, dan publikasi. Di bahasa lain seperti Python, penyatuan terjadi di tingkat spesifikasi --- alih-alih satu tool, ada spesifikasi standar yang menentukan cara kerja packaging, sehingga beberapa tool bisa bersaing untuk setiap tugas (`pip` vs [`uv`](https://docs.astral.sh/uv/), `setuptools` vs [`hatch`](https://hatch.pypa.io/) vs [`poetry`](https://python-poetry.org/)). Di beberapa ekosistem seperti LaTeX, distribusi seperti TeX Live atau MacTeX sudah dilengkapi ribuan paket yang terpasang.
 
-Memperkenalkan dependency juga memperkenalkan konflik dependency.
-Konflik terjadi ketika program membutuhkan versi yang tidak kompatibel dari dependency yang sama.
-Misalnya, jika `tensorflow==2.3.0` membutuhkan `numpy>=1.16.0,<1.19.0` dan `pandas==1.2.0`  membutuhkan `numpy>=1.16.5`, maka versi apa pun yang memenuhi `numpy>=1.16.5,<1.19.0` akan valid.
-Tetapi jika paket lain di proyek Anda membutuhkan `numpy>=1.19`, Anda memiliki konflik tanpa versi valid yang memenuhi semua constraint.
+Menambahkan dependensi juga membuka peluang konflik dependensi. Konflik terjadi ketika program memerlukan versi yang tidak kompatibel dari dependensi yang sama. Misalnya, jika `tensorflow==2.3.0` memerlukan `numpy>=1.16.0,<1.19.0` dan `pandas==1.2.0` memerlukan `numpy>=1.16.5`, versi apa pun yang memenuhi `numpy>=1.16.5,<1.19.0` akan valid. Namun, jika paket lain di proyek Anda memerlukan `numpy>=1.19`, terjadilah konflik: tidak ada versi valid yang memenuhi semua batasan.
 
-Situasi ini --- di mana beberapa paket membutuhkan versi yang saling tidak kompatibel dari dependency bersama --- umumnya disebut _dependency hell_.
-Salah satu cara menangani konflik adalah mengisolasi dependency setiap program ke dalam _environment_-nya sendiri.
-Di Python kita membuat virtual environment dengan menjalankan:
+Situasi ini --- ketika beberapa paket memerlukan versi dependensi bersama yang saling tidak kompatibel --- umum disebut _dependency hell_. Salah satu cara mengatasi konflik adalah mengisolasi dependensi setiap program ke _environment_ tersendiri. Di Python, kita membuat virtual environment dengan menjalankan:
 
 ```console
 $ which python
@@ -127,17 +110,13 @@ Package Version
 pip     24.0
 ```
 
-Anda dapat memandang environment sebagai versi standalone utuh dari runtime bahasa dengan rangkaian paket terpasangnya sendiri.
-Virtual environment atau venv ini mengisolasi dependency yang terpasang dari instalasi Python global.
-Praktik yang baik adalah memiliki virtual environment untuk setiap proyek, yang memuat dependency yang dibutuhkannya.
+Environment bisa Anda bayangkan sebagai satu versi runtime bahasa yang berdiri sendiri, lengkap dengan kumpulan paketnya sendiri. Virtual environment atau venv ini mengisolasi dependensi yang terpasang dari instalasi Python global. Praktik yang baik adalah punya satu virtual environment untuk setiap proyek, berisi dependensi yang diperlukannya.
 
-> Meskipun banyak sistem operasi modern hadir dengan instalasi runtime bahasa pemrograman seperti Python, tidak bijaksana memodifikasi instalasi tersebut karena OS mungkin bergantung padanya untuk fungsionalitasnya sendiri. Lebih baik gunakan environment terpisah.
+> Meskipun banyak sistem operasi modern menyertakan runtime bahasa pemrograman seperti Python, mengubah instalasi bawaan ini tidak bijak karena OS mungkin bergantung padanya untuk fungsinya sendiri. Sebaiknya gunakan environment terpisah.
 
-Pada sebagian bahasa, protokol instalasi tidak didefinisikan oleh sebuah tool tetapi sebagai spesifikasi.
-Di Python [PEP 517](https://peps.python.org/pep-0517/) mendefinisikan antarmuka build system dan [PEP 621](https://peps.python.org/pep-0621/) menentukan bagaimana metadata proyek disimpan di `pyproject.toml`.
-Ini memungkinkan pengembang memperbaiki `pip` dan menghasilkan tool yang lebih teroptimasi seperti `uv`. Untuk memasang `uv` cukup lakukan `pip install uv`.
+Di beberapa bahasa, protokol pemasangan tidak ditentukan oleh sebuah tool, tetapi oleh spesifikasi. Di Python, [PEP 517](https://peps.python.org/pep-0517/) menentukan antarmuka build system dan [PEP 621](https://peps.python.org/pep-0621/) menetapkan cara metadata proyek disimpan di `pyproject.toml`. Ini memungkinkan developer menyempurnakan `pip` dan menghasilkan tool yang lebih optimal seperti `uv`. Untuk memasang `uv`, cukup jalankan `pip install uv`.
 
-Menggunakan `uv` alih-alih `pip` mengikuti antarmuka yang sama tetapi jauh lebih cepat:
+`uv` memakai antarmuka yang sama dengan `pip`, tetapi jauh lebih cepat:
 
 ```console
 $ uv pip install requests
@@ -151,9 +130,9 @@ Installed 5 packages in 8ms
  + urllib3==2.2.3
 ```
 
-> Kami sangat menyarankan menggunakan `uv pip` alih-alih `pip` bila memungkinkan karena tool ini secara drastis mengurangi waktu pemasangan.
+> Kami sangat menyarankan `uv pip` daripada `pip` kapan pun memungkinkan, karena waktu pemasangannya jauh lebih singkat.
 
-Selain isolasi dependency, environment juga memungkinkan Anda memiliki versi runtime bahasa pemrograman yang berbeda.
+Selain mengisolasi dependensi, environment juga memungkinkan Anda punya beberapa versi runtime bahasa pemrograman.
 
 ```console
 $ uv venv --python 3.12 venv312
@@ -171,16 +150,14 @@ $ source venv311/bin/activate && python --version
 Python 3.11.10
 ```
 
-Ini membantu ketika Anda perlu menguji kode Anda di beberapa versi Python atau ketika sebuah proyek membutuhkan versi tertentu.
+Ini membantu ketika Anda perlu menguji kode di beberapa versi Python atau ketika sebuah proyek memerlukan versi tertentu.
 
-> Pada sebagian bahasa pemrograman, setiap proyek otomatis mendapatkan environment sendiri untuk dependency-nya alih-alih Anda membuatnya secara manual, tetapi prinsipnya sama. Sebagian besar bahasa saat ini juga memiliki mekanisme untuk mengelola beberapa versi bahasa pada satu sistem, lalu menentukan versi mana yang digunakan untuk masing-masing proyek.
+> Di beberapa bahasa pemrograman, setiap proyek otomatis mendapat environment sendiri untuk dependensinya tanpa perlu dibuat manual, tetapi prinsipnya sama. Sebagian besar bahasa saat ini juga punya mekanisme untuk mengelola beberapa versi bahasa di satu sistem, lalu menentukan versi mana yang dipakai untuk masing-masing proyek.
 
 <a id="artifacts--packaging"></a>
 # Artifact dan Packaging
 
-Dalam pengembangan perangkat lunak kita membedakan antara kode sumber dan artifact. Pengembang menulis dan membaca kode sumber, sedangkan artifact adalah output terpaket dan dapat didistribusikan yang dihasilkan dari kode sumber tersebut --- siap dipasang atau di-deploy.
-Sebuah artifact bisa sesederhana berkas kode yang kita jalankan, dan sekompleks seluruh Virtual Machine yang memuat semua bagian yang diperlukan sebuah aplikasi.
-Perhatikan contoh ini di mana kita memiliki berkas Python `greet.py` di direktori saat ini:
+Dalam pengembangan software, kita membedakan kode sumber dan artifact. Developer menulis dan membaca kode sumber, sedangkan artifact adalah output siap distribusi yang dikemas dari kode sumber itu --- siap dipasang atau di-deploy. Artifact bisa sesederhana satu berkas kode yang kita jalankan, atau serumit sebuah mesin virtual utuh yang memuat semua perlengkapan suatu aplikasi. Perhatikan contoh berikut, dengan berkas Python `greet.py` di direktori saat ini:
 
 ```console
 $ cat greet.py
@@ -195,13 +172,11 @@ $ python -c "from greet import greet; greet('World')"
 ModuleNotFoundError: No module named 'greet'
 ```
 
-Import gagal setelah kita pindah ke direktori lain karena Python hanya mencari module di lokasi tertentu (direktori saat ini, paket yang terpasang, dan path di `PYTHONPATH`). Packaging menyelesaikan ini dengan memasang kode ke lokasi yang diketahui.
+Import gagal begitu kita berpindah ke direktori lain, karena Python hanya mencari module di lokasi tertentu (direktori saat ini, paket yang terpasang, dan path di `PYTHONPATH`). Packaging menyelesaikan masalah ini dengan memasang kode ke lokasi yang sudah dikenal.
 
-Di Python, packaging sebuah library melibatkan pembuatan artifact yang dapat digunakan installer paket seperti `pip` atau `uv` untuk memasang berkas yang relevan.
-Artifact Python disebut _wheel_ dan memuat semua informasi yang diperlukan untuk memasang sebuah paket: berkas kode, metadata tentang paket (nama, versi, dependency), dan instruksi tentang di mana menempatkan berkas di environment.
-Membangun artifact mengharuskan kita menulis berkas proyek (juga sering dikenal sebagai manifest) yang merinci spesifikasi proyek, dependency yang diperlukan, versi paket, dan informasi lain. Di Python, kita menggunakan `pyproject.toml` untuk tujuan ini.
+Di Python, mengemas library berarti menghasilkan artifact yang bisa dipakai installer paket seperti `pip` atau `uv` untuk memasang berkas yang relevan. Artifact Python disebut _wheel_ dan memuat semua informasi yang diperlukan untuk memasang paket: berkas kode, metadata paket (nama, versi, dependensi), dan petunjuk tempat meletakkan berkas di environment. Untuk membuat artifact, kita perlu menulis berkas proyek (sering disebut juga manifest) yang merinci spesifikasi proyek, dependensi yang diperlukan, versi paket, dan informasi lain. Di Python, kita memakai `pyproject.toml` untuk keperluan ini.
 
-> `pyproject.toml` adalah cara modern dan direkomendasikan. Meskipun metode packaging sebelumnya seperti `requirements.txt` atau `setup.py` masih didukung, Anda sebaiknya mengutamakan `pyproject.toml` bila memungkinkan.
+> `pyproject.toml` adalah cara modern yang disarankan. Metode packaging lama seperti `requirements.txt` atau `setup.py` masih didukung, tetapi sebaiknya pilih `pyproject.toml` kapan pun memungkinkan.
 
 Berikut `pyproject.toml` minimal untuk library yang juga menyediakan tool command-line:
 
@@ -220,9 +195,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 ```
 
-Library `typer` adalah paket Python populer untuk membuat command-line interface dengan boilerplate minimal.
+Library `typer` adalah paket Python populer untuk membuat antarmuka command-line dengan boilerplate minimal.
 
-Dan `greeting.py` yang bersesuaian:
+Berikut `greeting.py` yang bersesuaian:
 
 ```python
 import typer
@@ -240,7 +215,7 @@ if __name__ == "__main__":
     cli()
 ```
 
-Dengan berkas ini, sekarang kita dapat membangun wheel:
+Dengan berkas ini, kita sekarang bisa mem-build wheel:
 
 ```console
 $ uv build
@@ -254,9 +229,9 @@ greeting-0.1.0-py3-none-any.whl
 greeting-0.1.0.tar.gz
 ```
 
-Berkas `.whl` adalah wheel (arsip zip dengan struktur tertentu), dan `.tar.gz` adalah source distribution untuk sistem yang perlu membangun dari source.
+Berkas `.whl` adalah wheel (arsip zip dengan struktur tertentu), sedangkan `.tar.gz` adalah source distribution untuk sistem yang perlu mem-build dari kode sumber.
 
-Anda dapat memeriksa isi wheel untuk melihat apa yang dipaketkan:
+Anda bisa memeriksa isi wheel untuk melihat apa saja yang dikemas:
 
 ```console
 $ unzip -l dist/greeting-0.1.0-py3-none-any.whl
@@ -272,7 +247,7 @@ Archive:  dist/greeting-0.1.0-py3-none-any.whl
       998                     5 files
 ```
 
-Sekarang jika kita memberikan wheel ini kepada orang lain, mereka dapat memasangnya dengan menjalankan:
+Jika wheel ini kita berikan kepada orang lain, mereka bisa memasangnya dengan menjalankan:
 
 ```console
 $ uv pip install ./greeting-0.1.0-py3-none-any.whl
@@ -280,46 +255,38 @@ $ greet Alice
 Hello, Alice!
 ```
 
-Ini akan memasang library yang kita bangun tadi ke environment mereka, termasuk tool cli `greet`.
+Perintah ini memasang library yang tadi kita build ke environment mereka, termasuk tool cli `greet`.
 
-Ada keterbatasan pada pendekatan ini. Secara khusus jika library kita bergantung pada library khas platform, misalnya CUDA untuk akselerasi GPU, maka artifact kita hanya bekerja pada sistem dengan library khusus tersebut terpasang, dan kita mungkin perlu membangun wheel terpisah untuk platform berbeda (Linux, macOS, Windows) dan arsitektur berbeda (x86, ARM).
+Pendekatan ini punya keterbatasan. Khususnya, jika library kita bergantung pada library khusus platform, misalnya CUDA untuk akselerasi GPU, artifact kita hanya berfungsi di sistem yang sudah memasang library itu. Kita mungkin perlu mem-build wheel terpisah untuk berbagai platform (Linux, macOS, Windows) dan arsitektur (x86, ARM).
 
 
-Saat memasang perangkat lunak, ada perbedaan penting antara memasang dari source dan memasang binary yang sudah dibangun. Memasang dari source berarti mengunduh kode asli dan mengompilasinya di mesin Anda --- ini memerlukan compiler dan build tool terpasang, dan bisa memakan waktu signifikan untuk proyek besar.
+Saat memasang software, ada perbedaan penting antara memasang dari kode sumber dan memasang binary prebuilt. Memasang dari kode sumber berarti mengunduh kode aslinya dan mengompilasinya di mesin Anda --- ini mengharuskan compiler dan build tool terpasang, dan bisa memakan waktu lama untuk proyek besar.
 
-Memasang binary yang sudah dibangun berarti mengunduh artifact yang sudah dikompilasi oleh orang lain --- lebih cepat dan sederhana, tetapi binary harus sesuai dengan platform dan arsitektur Anda.
-Misalnya, [halaman rilis ripgrep](https://github.com/BurntSushi/ripgrep/releases) menampilkan binary yang sudah dibangun untuk Linux (x86_64, ARM), macOS (Intel, Apple Silicon), dan Windows.
+Memasang binary prebuilt berarti mengunduh artifact yang sudah dikompilasi orang lain --- lebih cepat dan sederhana, tetapi binary-nya harus cocok dengan platform dan arsitektur Anda. Misalnya, [halaman rilis ripgrep](https://github.com/BurntSushi/ripgrep/releases) menampilkan binary prebuilt untuk Linux (x86_64, ARM), macOS (Intel, Apple Silicon), dan Windows.
 
 
 <a id="releases--versioning"></a>
 # Release dan Versioning
 
-Kode dibangun dalam proses yang berkelanjutan tetapi dirilis secara diskret.
-Dalam pengembangan perangkat lunak ada perbedaan jelas antara environment pengembangan dan produksi.
-Kode perlu dibuktikan berfungsi di environment dev sebelum di-_ship_ ke prod.
-Proses rilis melibatkan banyak langkah, termasuk testing, dependency management, versioning, konfigurasi, deployment dan publishing.
+Kode di-build dalam proses yang berkelanjutan, tetapi dirilis secara diskret. Dalam pengembangan software, ada perbedaan tegas antara environment development dan production. Kode perlu terbukti berfungsi di environment dev sebelum _dikirim (shipped)_ ke prod. Proses rilis melibatkan banyak langkah, termasuk pengujian, pengelolaan dependensi, versioning, konfigurasi, deployment, dan publikasi.
 
 
-Software library tidak statis dan berevolusi seiring waktu dengan perbaikan dan fitur baru.
-Kita melacak evolusi ini melalui identifier versi diskret yang bersesuaian dengan keadaan library pada titik waktu tertentu.
-Perubahan perilaku sebuah library dapat berkisar dari patch yang memperbaiki fungsionalitas non-kritis, fitur baru yang memperluas fungsionalitasnya, hingga perubahan yang merusak kompatibilitas ke belakang.
-Changelog mendokumentasikan perubahan apa yang diperkenalkan sebuah versi --- ini adalah dokumen yang digunakan pengembang perangkat lunak untuk mengomunikasikan perubahan yang terkait dengan sebuah rilis baru.
+Library software tidak statis; seiring waktu, library berkembang dan mendapat perbaikan serta fitur baru. Kita melacak perkembangan ini dengan penanda versi diskret yang menunjukkan keadaan library pada waktu tertentu. Perubahan perilaku library bisa berupa patch yang memperbaiki fungsi nonkritis, fitur baru yang memperluas fungsinya, hingga perubahan yang merusak kompatibilitas mundur. Changelog mendokumentasikan perubahan yang dibawa suatu versi --- dokumen ini dipakai developer software untuk menyampaikan perubahan dalam rilis baru.
 
-Namun, melacak perubahan yang berlangsung pada setiap dependency sangat tidak praktis, terlebih lagi ketika kita mempertimbangkan dependency transitif --- yaitu dependency dari dependency kita.
+Namun, mengikuti perubahan yang terus terjadi di setiap dependensi tidaklah praktis, apalagi jika dependensi transitif ikut dihitung --- yaitu dependensi dari dependensi kita.
 
-> Anda dapat memvisualisasikan seluruh pohon dependency proyek Anda dengan `uv tree`, yang menampilkan semua paket dan dependency transitifnya dalam format tree.
+> Anda bisa memvisualisasikan seluruh pohon dependensi proyek dengan `uv tree`, yang menampilkan semua paket dan dependensi transitifnya dalam bentuk pohon.
 
-Untuk menyederhanakan masalah ini ada konvensi tentang cara memberi versi perangkat lunak, dan salah satu yang paling lazim adalah [Semantic Versioning](https://semver.org/) atau SemVer.
-Di bawah Semantic Versioning sebuah versi memiliki identifier berbentuk MAJOR.MINOR.PATCH di mana masing-masing nilai berupa bilangan bulat. Versi singkatnya adalah bahwa melakukan upgrade:
+Untuk menyederhanakan masalah ini, ada konvensi pemberian versi software. Salah satu yang paling umum adalah [Semantic Versioning](https://semver.org/) atau SemVer. Dalam Semantic Versioning, versi punya penanda berbentuk MAJOR.MINOR.PATCH, dan setiap nilainya berupa bilangan bulat. Singkatnya, menaikkan:
 
-- PATCH (misalnya, 1.2.3 → 1.2.4) seharusnya hanya berisi perbaikan bug dan sepenuhnya kompatibel ke belakang
-- MINOR (misalnya, 1.2.3 → 1.3.0) menambahkan fungsionalitas baru dengan cara yang kompatibel ke belakang
-- MAJOR (misalnya, 1.2.3 → 2.0.0) menunjukkan perubahan yang merusak yang mungkin memerlukan modifikasi kode
+- PATCH (misalnya 1.2.3 → 1.2.4) seharusnya hanya memuat perbaikan bug dan sepenuhnya kompatibel mundur
+- MINOR (misalnya 1.2.3 → 1.3.0) menambahkan fungsi baru dengan tetap kompatibel mundur
+- MAJOR (misalnya 1.2.3 → 2.0.0) menandakan breaking change yang mungkin mengharuskan perubahan kode
 
-> Ini adalah penyederhanaan dan kami mendorong membaca spesifikasi SemVer lengkap untuk memahami misalnya mengapa beralih dari 0.1.3 ke 0.2.0 mungkin menyebabkan perubahan yang merusak atau apa arti 1.0.0-rc.1.
-Packaging Python mendukung version specifier terstandar yang didefinisikan oleh [PEP 440](https://peps.python.org/pep-0440/), sehingga ketika kita menentukan versi dependency kita dapat menggunakan berbagai constraint:
+> Ini penyederhanaan. Kami menganjurkan Anda membaca spesifikasi SemVer lengkap untuk memahami, misalnya, mengapa beralih dari 0.1.3 ke 0.2.0 bisa menyebabkan breaking change atau apa arti 1.0.0-rc.1.
+Packaging Python mendukung penentu versi standar yang didefinisikan oleh [PEP 440](https://peps.python.org/pep-0440/), jadi saat menentukan versi dependensi, kita bisa memakai berbagai batasan:
 
-Di `pyproject.toml` kita memiliki cara berbeda untuk membatasi rentang versi kompatibel dari dependency kita:
+Di `pyproject.toml`, ada beberapa cara untuk membatasi rentang versi dependensi yang kompatibel:
 
 ```toml
 [project]
@@ -331,23 +298,19 @@ dependencies = [
 ]
 ```
 
-Version specifier ada di banyak package manager (npm, cargo, dsb.) dengan semantik yang sedikit berbeda-beda. Operator `~=` adalah operator "compatible release" Python --- `~=2.1.0` berarti "versi apa pun yang kompatibel dengan 2.1.0", yang berarti `>=2.1.0` dan `<2.2.0`. Ini kurang lebih setara dengan operator caret (`^`) di npm dan cargo, yang mengikuti gagasan kompatibilitas SemVer.
+Penentu versi ada di banyak package manager (npm, cargo, dan sebagainya) dengan semantik persis yang berbeda-beda. Operator `~=` adalah operator "compatible release" di Python --- `~=2.1.0` berarti "versi apa pun yang kompatibel dengan 2.1.0", yaitu `>=2.1.0` dan `<2.2.0`. Ini kurang lebih setara dengan operator caret (`^`) di npm dan cargo, yang mengikuti pengertian kompatibilitas menurut SemVer.
 
-Tidak semua perangkat lunak menggunakan semantic versioning. Alternatif yang umum adalah Calendar Versioning (CalVer), di mana versi didasarkan pada tanggal rilis alih-alih makna semantik. Misalnya, Ubuntu menggunakan versi seperti `24.04` (April 2024) dan `24.10` (Oktober 2024). CalVer memudahkan melihat berapa umur sebuah rilis, meskipun tidak mengomunikasikan apa pun tentang kompatibilitas. Terakhir, semantic versioning tidak luput dari kesalahan, dan kadang maintainer tanpa sengaja memperkenalkan perubahan yang merusak pada rilis minor atau patch.
+Tidak semua software memakai semantic versioning. Alternatif yang umum adalah Calendar Versioning (CalVer), dengan versi yang didasarkan pada tanggal rilis, bukan makna semantik. Misalnya, Ubuntu memakai versi seperti `24.04` (April 2024) dan `24.10` (Oktober 2024). CalVer memudahkan kita melihat usia sebuah rilis, tetapi tidak menyampaikan apa pun tentang kompatibilitas. Terakhir, semantic versioning tidak sempurna, dan kadang maintainer tidak sengaja memasukkan breaking change ke rilis minor atau patch.
 
 
 <a id="reproducibility"></a>
 # Reproducibility
 
-Dalam pengembangan perangkat lunak modern kode yang Anda tulis berada di atas lapisan abstraksi yang signifikan jumlahnya.
-Ini mencakup hal-hal seperti runtime bahasa pemrograman Anda, library pihak ketiga, sistem operasi, atau bahkan perangkat keras itu sendiri.
-Perbedaan apa pun pada salah satu lapisan ini mungkin mengubah perilaku kode Anda atau bahkan mencegahnya bekerja sesuai harapan.
-Lebih jauh lagi, bahkan perbedaan pada perangkat keras yang mendasarinya memengaruhi kemampuan Anda mengirim perangkat lunak.
+Dalam pengembangan software modern, kode yang Anda tulis berada di atas banyak lapisan abstraksi: runtime bahasa pemrograman, library pihak ketiga, sistem operasi, bahkan hardware-nya sendiri. Perbedaan di lapisan mana pun bisa mengubah perilaku kode Anda atau bahkan membuatnya tidak berjalan semestinya. Bahkan perbedaan hardware di baliknya pun memengaruhi kemampuan Anda mengirimkan software.
 
-Pinning sebuah library berarti menentukan versi yang persis, bukan rentang, misalnya `requests==2.32.3` alih-alih `requests>=2.0`.
+Melakukan pinning library berarti menentukan versi yang persis, bukan rentang, misalnya `requests==2.32.3` alih-alih `requests>=2.0`.
 
-Sebagian tugas package manager adalah mempertimbangkan semua constraint yang diberikan oleh dependency --- dan dependency transitif --- lalu menghasilkan daftar versi valid yang memenuhi semua constraint.
-Daftar versi spesifik tersebut kemudian dapat disimpan ke berkas untuk keperluan reproducibility; berkas ini disebut _lock file_.
+Salah satu tugas package manager adalah mempertimbangkan semua batasan dari dependensi --- dan dependensi transitif --- lalu menghasilkan daftar versi valid yang memenuhi semuanya. Daftar versi yang spesifik itu kemudian bisa disimpan ke berkas demi reproducibility; berkas ini disebut _lock file_.
 
 ```console
 $ uv lock
@@ -368,38 +331,27 @@ wheels = [
 ...
 ```
 
-Satu perbedaan kritis saat menangani dependency versioning dan reproducibility adalah perbedaan antara library dan aplikasi/layanan.
-Sebuah library dimaksudkan untuk diimpor dan digunakan kode lain yang mungkin memiliki dependency sendiri, sehingga menentukan constraint versi yang terlalu ketat dapat menyebabkan konflik dengan dependency lain pengguna.
-Sebaliknya, aplikasi atau layanan adalah konsumen akhir perangkat lunak dan biasanya mengekspos fungsionalitasnya melalui antarmuka pengguna atau API, bukan melalui programming interface.
-Untuk library, praktik yang baik adalah menentukan rentang versi untuk memaksimalkan kompatibilitas dengan ekosistem paket yang lebih luas. Untuk aplikasi, pinning versi persis memastikan reproducibility --- semua orang yang menjalankan aplikasi menggunakan dependency yang persis sama.
+Satu perbedaan penting dalam urusan versi dependensi dan reproducibility adalah perbedaan antara library dan aplikasi/layanan. Library dimaksudkan untuk di-import dan dipakai kode lain yang mungkin punya dependensinya sendiri, sehingga batasan versi yang terlalu ketat bisa menimbulkan konflik dengan dependensi lain milik pengguna. Sebaliknya, aplikasi atau layanan adalah konsumen akhir software dan biasanya mengekspos fungsinya lewat antarmuka pengguna atau API, bukan antarmuka pemrograman. Untuk library, praktik yang baik adalah menentukan rentang versi supaya kompatibilitas dengan ekosistem paket yang lebih luas maksimal. Untuk aplikasi, pinning versi yang persis menjamin reproducibility --- semua orang yang menjalankan aplikasi memakai dependensi yang sama persis.
 
 
-Untuk proyek yang menuntut reproducibility maksimal, tool seperti [Nix](https://nixos.org/) dan [Bazel](https://bazel.build/) menyediakan build yang _hermetic_ --- di mana setiap input termasuk compiler, system library, dan bahkan build environment itu sendiri di-pin dan dialamatkan berdasarkan konten. Ini menjamin output identik bit-per-bit terlepas dari kapan atau di mana build berjalan.
+Untuk proyek yang memerlukan reproducibility maksimum, tool seperti [Nix](https://nixos.org/) dan [Bazel](https://bazel.build/) menyediakan build _hermetic_ --- setiap input, termasuk compiler, library sistem, bahkan environment build-nya sendiri, di-pin dan content-addressed. Ini menjamin output yang identik bit demi bit, kapan pun dan di mana pun build dijalankan.
 
-> Anda bahkan dapat menggunakan NixOS untuk mengelola seluruh instalasi komputer Anda sehingga Anda dapat dengan mudah membuat salinan baru pengaturan komputer Anda dan mengelola konfigurasi lengkapnya melalui berkas konfigurasi di bawah version control.
+> Anda bahkan bisa memakai NixOS untuk mengelola seluruh instalasi komputer, sehingga salinan baru dari pengaturan komputer Anda mudah dibuat dan konfigurasi lengkapnya bisa dikelola lewat berkas konfigurasi dalam version control.
 
-Ketegangan tanpa akhir dalam pengembangan perangkat lunak adalah versi perangkat lunak baru memperkenalkan kerusakan entah secara sengaja atau tidak, sementara di sisi lain, versi perangkat lunak lama menjadi terkompromi dengan kerentanan keamanan seiring waktu.
-Kita dapat mengatasi ini dengan menggunakan pipeline continuous integration (kita akan melihat lebih banyak pada kuliah [Code Quality and CI](/2026/code-quality/)) yang menguji aplikasi kita terhadap versi perangkat lunak baru dan memiliki otomatisasi untuk mendeteksi kapan versi baru dependency kita dirilis, seperti [Dependabot](https://github.com/dependabot).
+Tarik-menarik yang tak pernah selesai dalam pengembangan software: versi baru membawa kerusakan, baik disengaja maupun tidak, sementara versi lama seiring waktu menjadi rentan karena celah keamanan. Kita bisa mengatasinya dengan pipeline continuous integration (dibahas lebih lanjut di kuliah [Code Quality dan CI](/2026/code-quality/)) yang menguji aplikasi terhadap versi software baru, serta otomatisasi yang mendeteksi rilis baru dependensi kita, seperti [Dependabot](https://github.com/dependabot).
 
-Bahkan dengan CI testing, masalah tetap terjadi saat melakukan upgrade versi perangkat lunak, sering karena ketidaksesuaian yang tak terhindarkan antara environment dev dan prod.
-Dalam keadaan seperti itu tindakan terbaik adalah memiliki rencana _rollback_, di mana upgrade versi dibatalkan dan versi yang diketahui baik di-deploy ulang.
+Meskipun sudah ada pengujian CI, masalah tetap terjadi saat menaikkan versi software, sering kali karena perbedaan yang tak terhindarkan antara environment dev dan prod. Dalam keadaan itu, langkah terbaik adalah punya rencana _rollback_: kenaikan versi dibatalkan dan versi yang diketahui berfungsi baik di-deploy kembali.
 
 <a id="vms--containers"></a>
 # VM dan Container
 
-Saat Anda mulai bergantung pada dependency yang lebih kompleks, kemungkinan besar dependency kode Anda akan melampaui batas yang dapat ditangani package manager.
-Salah satu alasan umum adalah keharusan berinteraksi dengan system library atau driver perangkat keras tertentu.
-Misalnya, dalam scientific computing dan AI, program sering membutuhkan library dan driver khusus untuk memanfaatkan perangkat keras GPU.
-Banyak dependency tingkat sistem (driver GPU, versi compiler tertentu, shared library seperti OpenSSL) masih memerlukan pemasangan system-wide.
+Ketika Anda mulai mengandalkan dependensi yang lebih kompleks, dependensi kode Anda kemungkinan akan melampaui batas yang bisa ditangani package manager. Salah satu alasan umum adalah perlunya berinteraksi dengan library sistem atau driver hardware tertentu. Misalnya, dalam komputasi ilmiah dan AI, program sering memerlukan library dan driver khusus untuk memanfaatkan GPU. Banyak dependensi tingkat sistem (driver GPU, versi compiler tertentu, shared library seperti OpenSSL) masih harus dipasang di seluruh sistem.
 
-Secara tradisional masalah dependency yang lebih luas ini diselesaikan dengan Virtual Machine (VM).
-VM mengabstraksi seluruh komputer dan menyediakan environment yang sepenuhnya terisolasi dengan sistem operasi khusus miliknya.
-Pendekatan yang lebih modern adalah container, yang memaketkan aplikasi beserta dependency, library, dan file system-nya, tetapi berbagi kernel sistem operasi host alih-alih memvirtualkan seluruh komputer.
-Container lebih ringan daripada VM karena berbagi kernel, sehingga lebih cepat dimulai dan lebih efisien dijalankan.
+Secara tradisional, masalah dependensi yang lebih luas ini diselesaikan dengan mesin virtual (VM). VM mengabstraksi seluruh komputer dan menyediakan lingkungan yang sepenuhnya terisolasi dengan sistem operasi sendiri. Pendekatan yang lebih modern adalah container, yang mengemas aplikasi beserta dependensi, library, dan filesystem-nya, tetapi berbagi kernel sistem operasi host, bukan memvirtualisasikan seluruh komputer. Container lebih ringan daripada VM karena berbagi kernel, sehingga lebih cepat dimulai dan lebih efisien dijalankan.
 
-Platform container paling populer adalah [Docker](https://www.docker.com/). Docker memperkenalkan cara terstandar untuk membangun, mendistribusikan, dan menjalankan container. Di balik layar, Docker menggunakan containerd sebagai container runtime-nya --- standar industri yang juga digunakan tool lain seperti Kubernetes.
+Platform container paling populer adalah [Docker](https://www.docker.com/). Docker memperkenalkan cara standar untuk mem-build, mendistribusikan, dan menjalankan container. Di balik layar, Docker memakai containerd sebagai container runtime --- standar industri yang juga dipakai tool lain seperti Kubernetes.
 
-Menjalankan container sangatlah mudah. Misalnya, untuk menjalankan interpreter Python di dalam container kita menggunakan `docker run` (flag `-it` membuat container interaktif dengan terminal. Ketika Anda keluar, container berhenti.).
+Menjalankan container itu mudah. Misalnya, untuk menjalankan interpreter Python di dalam container, kita memakai `docker run` (Flag `-it` membuat container interaktif dengan terminal. Saat Anda keluar, container berhenti.).
 
 ```console
 $ docker run -it python:3.12 python
@@ -408,9 +360,7 @@ Python 3.12.7 (main, Nov  5 2024, 02:53:25) [GCC 12.2.0] on linux
 Hello from inside a container!
 ```
 
-Dalam praktiknya program Anda mungkin bergantung pada seluruh file system.
-Untuk mengatasi ini, kita dapat menggunakan container image yang mengirimkan seluruh file system aplikasi sebagai artifact.
-Container image dibuat secara programatik. Dengan docker kita menentukan persis dependency, system library, dan konfigurasi image menggunakan sintaks Dockerfile:
+Dalam praktiknya, program Anda mungkin bergantung pada seluruh filesystem. Untuk mengatasinya, kita bisa memakai container image yang mengirimkan seluruh filesystem aplikasi sebagai artifact. Container image dibuat secara terprogram. Dengan docker, kita menentukan secara persis dependensi, library sistem, dan konfigurasi image memakai sintaks Dockerfile:
 
 ```dockerfile
 FROM python:3.12
@@ -424,11 +374,11 @@ WORKDIR /app
 RUN pip install .
 ```
 
-Perbedaan penting: Docker **image** adalah artifact terpaket (seperti template), sedangkan **container** adalah instans yang berjalan dari image tersebut. Anda dapat menjalankan beberapa container dari image yang sama. Image dibangun dalam layer, di mana setiap instruksi (`FROM`, `RUN`, `COPY`, dsb.) dalam Dockerfile membuat layer baru. Docker menyimpan layer ini di cache, sehingga jika Anda mengubah satu baris di Dockerfile, hanya layer itu dan layer berikutnya yang perlu dibangun ulang.
+Perbedaan penting: **image** Docker adalah artifact yang sudah dikemas (seperti templat), sedangkan **container** adalah instance image itu yang sedang berjalan. Anda bisa menjalankan beberapa container dari image yang sama. Image di-build berlapis-lapis; setiap instruksi (`FROM`, `RUN`, `COPY`, dan sebagainya) di Dockerfile membuat layer baru. Docker menyimpan layer ini di cache, jadi jika Anda mengubah satu baris di Dockerfile, hanya layer itu dan layer sesudahnya yang perlu di-build ulang.
 
-Dockerfile sebelumnya memiliki beberapa masalah: ia menggunakan image Python penuh alih-alih varian slim, menjalankan perintah `RUN` terpisah yang membuat layer tidak perlu, versi tidak di-pin, dan tidak membersihkan cache package manager, sehingga mengirim berkas yang tidak perlu. Kesalahan lain yang sering terjadi termasuk menjalankan container sebagai root secara tidak aman dan tanpa sengaja menyematkan secret di layer.
+Dockerfile di atas punya beberapa masalah: memakai image Python penuh, bukan varian slim; menjalankan perintah `RUN` terpisah sehingga membuat layer yang tidak perlu; versinya tidak di-pin; dan cache package manager tidak dibersihkan sehingga berkas yang tidak perlu ikut terkirim. Kesalahan lain yang sering terjadi adalah menjalankan container sebagai root secara tidak aman dan tidak sengaja menanamkan secret di layer.
 
-Berikut versi yang diperbaiki
+Berikut versi yang lebih baik
 
 ```dockerfile
 FROM python:3.12-slim
@@ -444,20 +394,18 @@ COPY . .
 RUN uv sync --locked --no-dev
 ```
 
-Pada contoh sebelumnya kita melihat bahwa alih-alih memasang `uv` dari source, kita menyalin binary yang sudah dibangun dari image `ghcr.io/astral-sh/uv:latest`. Ini dikenal sebagai pola _builder_. Dengan pola ini kita tidak perlu mengirim semua tool yang dibutuhkan untuk mengompilasi kode kita, hanya binary akhir yang diperlukan untuk menjalankan aplikasi (`uv` dalam kasus ini).
+Dalam contoh di atas, alih-alih memasang `uv` dari kode sumber, kita menyalin binary prebuilt dari image `ghcr.io/astral-sh/uv:latest`. Ini dikenal sebagai pola _builder_. Dengan pola ini, kita tidak perlu mengirimkan semua tool untuk mengompilasi kode, cukup binary akhir yang diperlukan untuk menjalankan aplikasi (dalam hal ini `uv`).
 
-Docker memiliki keterbatasan penting yang perlu diketahui. Pertama, container image sering khas platform --- image yang dibangun untuk `linux/amd64` tidak akan berjalan secara native di `linux/arm64` (Mac Apple Silicon) tanpa emulasi, yang lambat. Kedua, container Docker memerlukan kernel Linux, sehingga di macOS dan Windows, Docker sebenarnya menjalankan Linux VM ringan di balik layar, menambah overhead. Ketiga, isolasi Docker lebih lemah daripada VM --- container berbagi kernel host, yang menjadi kekhawatiran keamanan di lingkungan multi-tenant.
+Docker punya keterbatasan penting yang perlu diketahui. Pertama, container image sering kali khusus untuk platform tertentu --- image yang di-build untuk `linux/amd64` tidak akan berjalan secara native di `linux/arm64` (Mac Apple Silicon) tanpa emulasi, yang lambat. Kedua, container Docker memerlukan kernel Linux, jadi di macOS dan Windows, Docker sebenarnya menjalankan VM Linux ringan di balik layar, yang menambah overhead. Ketiga, isolasi Docker lebih lemah daripada VM --- container berbagi kernel host, yang menjadi masalah keamanan di lingkungan multi-tenant.
 
-> Saat ini, lebih banyak proyek juga memanfaatkan nix untuk mengelola bahkan library dan aplikasi "system-wide" per proyek melalui [nix flake](https://serokell.io/blog/practical-nix-flakes).
+> Belakangan ini, makin banyak proyek yang juga memanfaatkan nix untuk mengelola library dan aplikasi "tingkat sistem" sekalipun per proyek lewat [nix flakes](https://serokell.io/blog/practical-nix-flakes).
 
 <a id="configuration"></a>
-# Configuration
+# Konfigurasi
 
-Perangkat lunak secara inheren dapat dikonfigurasi. Pada kuliah [command line environment](/2026/command-line-environment/) kita melihat program menerima opsi melalui flag, environment variable atau bahkan berkas konfigurasi alias dotfiles. Ini berlaku bahkan untuk aplikasi yang lebih kompleks, dan ada pola mapan untuk mengelola konfigurasi dalam skala besar.
-Konfigurasi perangkat lunak sebaiknya tidak disematkan dalam kode tetapi disediakan saat runtime.
-Beberapa yang umum adalah environment variable dan berkas config.
+Software pada dasarnya bisa dikonfigurasi. Di kuliah [lingkungan command-line](/2026/command-line-environment/), kita melihat program menerima opsi lewat flag, environment variable, atau bahkan berkas konfigurasi alias dotfile. Ini juga berlaku untuk aplikasi yang lebih kompleks, dan ada pola yang sudah mapan untuk mengelola konfigurasi dalam skala besar. Konfigurasi software sebaiknya tidak ditanam di kode, tetapi diberikan saat runtime. Dua cara yang umum adalah environment variable dan berkas konfigurasi.
 
-Berikut contoh aplikasi yang dikonfigurasi melalui environment variable:
+Berikut contoh aplikasi yang dikonfigurasi lewat environment variable:
 
 ```python
 import os
@@ -467,7 +415,7 @@ DEBUG = os.environ.get("DEBUG", "false").lower() == "true"
 API_KEY = os.environ["API_KEY"]  # Required - will raise if not set
 ```
 
-Aplikasi juga dapat dikonfigurasi melalui berkas konfigurasi (misalnya, program Python yang memuat config melalui `yaml.load`), `config.yaml`:
+Aplikasi juga bisa dikonfigurasi lewat berkas konfigurasi (misalnya program Python yang memuat konfigurasi lewat `yaml.load`), `config.yaml`:
 
 ```yaml
 database:
@@ -479,23 +427,19 @@ server:
   debug: false
 ```
 
-Aturan praktis yang baik untuk memikirkan konfigurasi adalah bahwa codebase yang sama harus dapat di-deploy ke environment berbeda (development, staging, production) hanya dengan perubahan konfigurasi, bukan pernah dengan perubahan kode.
+Pedoman praktis tentang konfigurasi: codebase yang sama seharusnya bisa di-deploy ke berbagai environment (development, staging, production) hanya dengan mengubah konfigurasi, tidak pernah dengan mengubah kode.
 
-Di antara banyak opsi konfigurasi sering terdapat data sensitif seperti API key.
-Secret perlu ditangani dengan hati-hati agar tidak terekspos secara tidak sengaja, dan tidak boleh disertakan dalam version control.
+Di antara banyak opsi konfigurasi, sering ada data sensitif seperti API key. Secret perlu ditangani dengan hati-hati supaya tidak terekspos tanpa sengaja, dan tidak boleh dimasukkan ke version control.
 
 
 <a id="services--orchestration"></a>
-# Service dan Orchestration
+# Layanan dan Orkestrasi
 
-Aplikasi modern jarang berdiri sendiri. Aplikasi web tipikal mungkin membutuhkan database untuk penyimpanan persisten, cache untuk performa, message queue untuk tugas background, dan berbagai layanan pendukung lainnya. Alih-alih membundel semuanya menjadi satu aplikasi monolitik, arsitektur modern sering mendekomposisi fungsionalitas menjadi layanan terpisah yang dapat dikembangkan, di-deploy, dan diskalakan secara independen.
+Aplikasi modern jarang berdiri sendiri. Aplikasi web pada umumnya mungkin memerlukan database untuk penyimpanan persisten, cache untuk performa, message queue untuk tugas latar belakang, dan berbagai layanan pendukung lain. Alih-alih menggabungkan semuanya menjadi satu aplikasi monolitik, arsitektur modern sering memecah fungsi ke layanan terpisah yang bisa dikembangkan, di-deploy, dan diskalakan secara independen.
 
-Sebagai contoh, jika kita menentukan bahwa aplikasi kita mungkin mendapat manfaat dari menggunakan cache, alih-alih membuat sendiri kita dapat memanfaatkan solusi yang sudah terbukti seperti [Redis](https://redis.io/) atau [Memcached](https://memcached.org/).
-Kita dapat menyematkan Redis dalam dependency aplikasi kita dengan membangunnya sebagai bagian dari container, tetapi itu berarti menyelaraskan semua dependency antara Redis dan aplikasi kita yang bisa jadi menantang atau bahkan tidak mungkin.
-Sebagai gantinya yang dapat kita lakukan adalah men-deploy setiap aplikasi secara terpisah dalam container-nya sendiri.
-Ini umumnya disebut arsitektur microservice di mana setiap komponen berjalan sebagai layanan independen yang berkomunikasi melalui jaringan, biasanya melalui HTTP API.
+Sebagai contoh, jika aplikasi kita mungkin diuntungkan oleh cache, alih-alih membuatnya sendiri, kita bisa memanfaatkan solusi yang sudah teruji seperti [Redis](https://redis.io/) atau [Memcached](https://memcached.org/). Kita bisa menanamkan Redis ke dependensi aplikasi dengan mem-build-nya sebagai bagian dari container, tetapi itu berarti menyelaraskan semua dependensi Redis dan aplikasi kita, yang bisa sulit atau bahkan mustahil. Sebagai gantinya, kita bisa men-deploy setiap aplikasi di container masing-masing. Ini umum disebut arsitektur microservice: setiap komponen berjalan sebagai layanan independen yang berkomunikasi lewat jaringan, biasanya lewat HTTP API.
 
-[Docker Compose](https://docs.docker.com/compose/) adalah tool untuk mendefinisikan dan menjalankan aplikasi multi-container. Alih-alih mengelola container satu per satu, Anda mendeklarasikan semua layanan dalam satu berkas YAML dan mengorkestrasinya bersama. Sekarang aplikasi lengkap kita mencakup lebih dari satu container:
+[Docker Compose](https://docs.docker.com/compose/) adalah tool untuk mendefinisikan dan menjalankan aplikasi yang terdiri dari beberapa container. Alih-alih mengelola container satu per satu, Anda mendeklarasikan semua layanan di satu berkas YAML dan mengorkestrasinya bersama. Sekarang aplikasi lengkap kita mencakup lebih dari satu container:
 
 ```yaml
 # docker-compose.yml
@@ -518,10 +462,9 @@ volumes:
   redis_data:
 ```
 
-Dengan `docker compose up`, kedua layanan mulai bersama, dan aplikasi web dapat terhubung ke Redis menggunakan hostname `cache` (DNS internal Docker menyelesaikan nama layanan secara otomatis).
-Docker Compose memungkinkan kita mendeklarasikan bagaimana kita ingin men-deploy satu atau lebih layanan, dan menangani orkestrasi memulainya bersama, menyiapkan jaringan di antaranya, dan mengelola volume bersama untuk persistensi data.
+Dengan `docker compose up`, kedua layanan dimulai bersama, dan aplikasi web bisa terhubung ke Redis dengan hostname `cache` (DNS internal Docker me-resolve nama layanan secara otomatis). Docker Compose memungkinkan kita mendeklarasikan cara men-deploy satu atau beberapa layanan, lalu menangani orkestrasinya: memulai semuanya bersama, menyiapkan jaringan di antaranya, dan mengelola shared volume untuk persistensi data.
 
-Untuk deployment produksi, Anda sering ingin layanan docker compose Anda mulai otomatis saat boot dan restart ketika gagal. Pendekatan umum adalah menggunakan systemd untuk mengelola deployment docker compose:
+Untuk deployment production, Anda sering ingin layanan docker compose dimulai otomatis saat boot dan di-restart jika gagal. Pendekatan yang umum adalah memakai systemd untuk mengelola deployment docker compose:
 
 ```ini
 # /etc/systemd/system/myapp.service
@@ -541,11 +484,11 @@ ExecStop=/usr/bin/docker compose down
 WantedBy=multi-user.target
 ```
 
-Berkas unit systemd ini memastikan aplikasi Anda mulai ketika sistem boot (setelah Docker siap), dan menyediakan kontrol standar seperti `systemctl start myapp`, `systemctl stop myapp`, dan `systemctl status myapp`.
+Berkas unit systemd ini memastikan aplikasi Anda dimulai saat sistem boot (setelah Docker siap), dan menyediakan kontrol standar seperti `systemctl start myapp`, `systemctl stop myapp`, dan `systemctl status myapp`.
 
-Seiring kebutuhan deployment tumbuh lebih kompleks --- membutuhkan scalability di banyak mesin, fault tolerance ketika layanan crash, dan jaminan high availability --- organisasi beralih ke platform orkestrasi container canggih seperti Kubernetes (k8s), yang dapat mengelola ribuan container di kluster mesin. Meskipun demikian, Kubernetes memiliki kurva belajar yang curam dan overhead operasional yang signifikan, sehingga sering berlebihan untuk proyek yang lebih kecil.
+Ketika kebutuhan deployment makin kompleks --- skalabilitas di banyak mesin, toleransi kegagalan saat layanan crash, dan jaminan ketersediaan tinggi --- organisasi beralih ke platform orkestrasi container yang canggih seperti Kubernetes (k8s), yang bisa mengelola ribuan container di sejumlah cluster mesin. Meski begitu, Kubernetes sulit dipelajari dan punya overhead operasional yang besar, sehingga sering kali berlebihan untuk proyek kecil.
 
-Pengaturan multi-container ini sebagian dapat diwujudkan karena layanan modern berkomunikasi satu sama lain melalui API terstandar, dengan HTTP REST API. Misalnya, setiap kali sebuah program berinteraksi dengan penyedia LLM seperti OpenAI atau Anthropic, di balik layar program tersebut mengirim permintaan HTTP ke server mereka dan mengurai responsnya:
+Pengaturan multi-container ini sebagian dimungkinkan karena layanan modern berkomunikasi satu sama lain lewat API standar, yaitu HTTP REST API. Misalnya, setiap kali program berinteraksi dengan penyedia LLM seperti OpenAI atau Anthropic, di balik layar program itu mengirim HTTP request ke server mereka dan mem-parse responsnya:
 
 ```console
 $ curl https://api.anthropic.com/v1/messages \
@@ -559,17 +502,14 @@ $ curl https://api.anthropic.com/v1/messages \
 <a id="publishing"></a>
 # Publikasi
 
-Setelah Anda menunjukkan kode Anda berfungsi, Anda mungkin tertarik mendistribusikannya agar orang lain dapat mengunduh dan memasangnya.
-Distribusi mengambil banyak bentuk dan secara intrinsik terkait dengan bahasa pemrograman dan environment tempat Anda beroperasi.
+Setelah kode Anda terbukti berfungsi, Anda mungkin ingin mendistribusikannya supaya orang lain bisa mengunduh dan memasangnya. Bentuk distribusi beragam dan terkait erat dengan bahasa pemrograman serta environment yang Anda pakai.
 
-Bentuk distribusi paling sederhana adalah mengunggah artifact agar orang dapat mengunduh dan memasangnya secara lokal.
-Ini masih umum dan Anda dapat menemukannya di tempat seperti [arsip paket Ubuntu](http://archive.ubuntu.com/ubuntu/pool/main/), yang pada dasarnya adalah daftar direktori HTTP berisi berkas `.deb`.
+Bentuk distribusi paling sederhana adalah mengunggah artifact untuk diunduh dan dipasang secara lokal. Cara ini masih umum dan bisa Anda temukan di tempat seperti [arsip paket Ubuntu](http://archive.ubuntu.com/ubuntu/pool/main/), yang pada dasarnya adalah daftar direktori HTTP berisi berkas `.deb`.
 
-Saat ini, GitHub telah menjadi platform de facto untuk mempublikasikan kode sumber dan artifact.
-Meskipun kode sumber sering tersedia publik, GitHub Releases memungkinkan maintainer melampirkan binary yang sudah dibangun dan artifact lain ke versi yang diberi tag.
+Saat ini, GitHub sudah menjadi platform de facto untuk memublikasikan kode sumber dan artifact. Kode sumbernya sering tersedia untuk umum, sedangkan GitHub Releases memungkinkan maintainer melampirkan binary prebuilt dan artifact lain ke versi yang diberi tag.
 
 
-Package manager kadang mendukung pemasangan langsung dari GitHub, baik dari source maupun dari wheel yang sudah dibangun:
+Package manager kadang mendukung pemasangan langsung dari GitHub, baik dari kode sumber maupun dari wheel yang sudah di-build:
 
 ```console
 # Install from source (will clone and build)
@@ -582,8 +522,7 @@ $ pip install git+https://github.com/psf/requests.git@v2.32.3
 $ pip install https://github.com/user/repo/releases/download/v1.0/package-1.0-py3-none-any.whl
 ```
 
-Bahkan, sebagian bahasa seperti Go menggunakan model distribusi terdesentralisasi --- alih-alih repositori paket terpusat, modul Go didistribusikan langsung dari repositori kode sumbernya.
-Path module seperti `github.com/gorilla/mux` menunjukkan di mana kode berada, dan `go get` mengambil langsung dari sana. Namun, sebagian besar package manager seperti `pip`, `cargo`, atau `brew` memiliki indeks terpusat proyek yang sudah dipaketkan untuk memudahkan distribusi dan pemasangan. Jika kita menjalankan
+Bahkan, beberapa bahasa seperti Go memakai model distribusi terdesentralisasi --- alih-alih repository paket terpusat, module Go didistribusikan langsung dari repository kode sumbernya. Path module seperti `github.com/gorilla/mux` menunjukkan tempat kodenya berada, dan `go get` mengambil langsung dari sana. Namun, sebagian besar package manager seperti `pip`, `cargo`, atau `brew` punya indeks terpusat berisi proyek yang sudah dikemas supaya mudah didistribusikan dan dipasang. Jika kita menjalankan
 
 ```console
 $ uv pip install requests --verbose --no-cache 2>&1 | grep -F '.whl'
@@ -592,18 +531,16 @@ DEBUG No cache entry for: https://files.pythonhosted.org/packages/1e/db/4254e3ea
 DEBUG No cache entry for: https://files.pythonhosted.org/packages/1e/db/4254e3eabe8020b458f1a747140d32277ec7a271daf1d235b70dc0b4e6e3/requests-2.32.5-py3-none-any.whl
 ```
 
-kita melihat dari mana kita mengambil wheel `requests`. Perhatikan `py3-none-any` pada nama berkasnya --- ini berarti wheel tersebut bekerja dengan versi Python 3 mana pun, pada OS mana pun, pada arsitektur mana pun. Untuk paket dengan kode terkompilasi, wheel bersifat khas platform:
+kita melihat dari mana wheel `requests` diambil. Perhatikan `py3-none-any` di nama berkasnya --- artinya wheel ini berfungsi dengan versi Python 3 mana pun, di OS apa pun, di arsitektur apa pun. Untuk paket yang memuat kode terkompilasi, wheel-nya khusus untuk platform tertentu:
 
 ```console
 $ uv pip install numpy --verbose --no-cache 2>&1 | grep -F '.whl'
 DEBUG Selecting: numpy==2.2.1 [compatible] (numpy-2.2.1-cp312-cp312-macosx_14_0_arm64.whl)
 ```
 
-Di sini `cp312-cp312-macosx_14_0_arm64` menunjukkan wheel ini khusus untuk CPython 3.12 di macOS 14+ untuk ARM64 (Apple Silicon). Jika Anda berada di platform berbeda, `pip` akan mengunduh wheel berbeda atau membangun dari source.
+Di sini, `cp312-cp312-macosx_14_0_arm64` menunjukkan bahwa wheel ini khusus untuk CPython 3.12 di macOS 14+ untuk ARM64 (Apple Silicon). Jika Anda memakai platform lain, `pip` akan mengunduh wheel yang berbeda atau mem-build dari kode sumber.
 
-Sebaliknya, agar orang dapat menemukan paket yang kita buat, kita perlu mempublikasikannya ke salah satu registry tersebut.
-Di Python, registry utamanya adalah [Python Package Index (PyPI)](https://pypi.org).
-Seperti halnya pemasangan, ada beberapa cara mempublikasikan paket. Perintah `uv publish` menyediakan antarmuka modern untuk mengunggah paket ke PyPI:
+Sebaliknya, supaya orang bisa menemukan paket buatan kita, kita perlu memublikasikannya ke salah satu registry ini. Di Python, registry utamanya adalah [Python Package Index (PyPI)](https://pypi.org). Seperti pemasangan, ada beberapa cara memublikasikan paket. Perintah `uv publish` menyediakan antarmuka modern untuk mengunggah paket ke PyPI:
 
 ```console
 $ uv publish --publish-url https://test.pypi.org/legacy/
@@ -611,17 +548,17 @@ Publishing greeting-0.1.0.tar.gz
 Publishing greeting-0.1.0-py3-none-any.whl
 ```
 
-Di sini kita menggunakan [TestPyPI](https://test.pypi.org) --- registry paket terpisah yang dimaksudkan untuk menguji alur publishing Anda tanpa mengotori PyPI yang sebenarnya. Setelah diunggah, Anda dapat memasang dari TestPyPI:
+Di sini kita memakai [TestPyPI](https://test.pypi.org) --- registry paket terpisah untuk menguji alur publikasi tanpa mengotori PyPI yang sebenarnya. Setelah diunggah, Anda bisa memasangnya dari TestPyPI:
 
 ```console
 $ uv pip install --index-url https://test.pypi.org/simple/ greeting
 ```
 
-Pertimbangan kunci saat mempublikasikan perangkat lunak adalah trust. Bagaimana pengguna memverifikasi bahwa paket yang mereka unduh benar-benar berasal dari Anda dan belum dimanipulasi? Registry paket menggunakan checksum untuk memverifikasi integritas, dan sebagian ekosistem mendukung penandatanganan paket untuk memberikan bukti kriptografis atas kepengarangan.
+Pertimbangan utama saat memublikasikan software adalah kepercayaan. Bagaimana pengguna memverifikasi bahwa paket yang mereka unduh benar-benar berasal dari Anda dan tidak diubah pihak lain? Registry paket memakai checksum untuk memverifikasi integritas, dan beberapa ekosistem mendukung penandatanganan paket sebagai bukti kriptografis tentang pembuatnya.
 
-Bahasa yang berbeda memiliki registry paketnya sendiri: [crates.io](https://crates.io) untuk Rust, [npm](https://www.npmjs.com) untuk JavaScript, [RubyGems](https://rubygems.org) untuk Ruby, dan [Docker Hub](https://hub.docker.com) untuk container image. Sementara itu, untuk paket privat atau internal, organisasi sering men-deploy repositori paket mereka sendiri (seperti server PyPI privat atau registry Docker privat) atau menggunakan solusi terkelola dari penyedia cloud.
+Setiap bahasa punya registry paketnya sendiri: [crates.io](https://crates.io) untuk Rust, [npm](https://www.npmjs.com) untuk JavaScript, [RubyGems](https://rubygems.org) untuk Ruby, dan [Docker Hub](https://hub.docker.com) untuk container image. Sementara itu, untuk paket privat atau internal, organisasi sering men-deploy repository paketnya sendiri (seperti server PyPI privat atau Docker registry privat) atau memakai solusi terkelola dari penyedia cloud.
 
-Men-deploy web service ke internet melibatkan infrastruktur tambahan: pendaftaran nama domain, konfigurasi DNS untuk mengarahkan domain Anda ke server Anda, dan sering kali reverse proxy seperti nginx untuk menangani HTTPS dan merutekan lalu lintas. Untuk use case yang lebih sederhana seperti dokumentasi atau situs statis, [GitHub Pages](https://pages.github.com/) menyediakan hosting gratis langsung dari sebuah repository.
+Men-deploy layanan web ke internet memerlukan infrastruktur tambahan: pendaftaran nama domain, konfigurasi DNS untuk mengarahkan domain ke server Anda, dan sering kali reverse proxy seperti nginx untuk menangani HTTPS dan mengarahkan lalu lintas. Untuk kebutuhan yang lebih sederhana seperti dokumentasi atau situs statis, [GitHub Pages](https://pages.github.com/) menyediakan hosting gratis langsung dari repository.
 
 <!--
 ## Documentation
@@ -635,9 +572,9 @@ For HTTP-based APIs, the [OpenAPI specification](https://www.openapis.org/) (for
 
 # Latihan
 
-1. Simpan environment Anda dengan `printenv` ke sebuah berkas, buat venv, aktifkan, `printenv` ke berkas lain dan `diff before.txt after.txt`. Apa yang berubah di environment? Mengapa shell lebih memilih venv? (Petunjuk: lihat `$PATH` sebelum dan sesudah aktivasi.) Jalankan `which deactivate` dan nalar tentang apa yang dilakukan fungsi bash deactivate.
+1. Simpan environment Anda dengan `printenv` ke sebuah berkas, buat venv, aktifkan, jalankan `printenv` ke berkas lain, lalu `diff before.txt after.txt`. Apa yang berubah di environment? Mengapa shell lebih memilih venv? (Petunjuk: lihat `$PATH` sebelum dan sesudah aktivasi.) Jalankan `which deactivate` dan pikirkan apa yang dilakukan fungsi bash deactivate.
 1. Buat paket Python dengan `pyproject.toml` dan pasang di virtual environment. Buat lockfile dan periksa isinya.
-1. Pasang Docker dan gunakan untuk membangun situs kelas Missing Semester secara lokal menggunakan docker compose.
+1. Pasang Docker dan gunakan untuk mem-build situs kelas Missing Semester secara lokal dengan docker compose.
 1. Tulis Dockerfile untuk aplikasi Python sederhana. Lalu tulis `docker-compose.yml` yang menjalankan aplikasi Anda bersama cache Redis.
-1. Publikasikan paket Python ke TestPyPI (jangan publikasikan ke PyPI asli kecuali memang layak dibagikan!). Lalu bangun Docker image dengan paket tersebut dan push ke `ghcr.io`.
-1. Buat situs web menggunakan [GitHub Pages](https://docs.github.com/en/pages/quickstart). Kredit (non-)tambahan: konfigurasikan dengan domain kustom.
+1. Publikasikan paket Python ke TestPyPI (jangan publikasikan ke PyPI yang sebenarnya kecuali memang layak dibagikan!). Lalu build Docker image yang memuat paket itu dan push ke `ghcr.io`.
+1. Buat situs web dengan [GitHub Pages](https://docs.github.com/en/pages/quickstart). Nilai (non-)tambahan: konfigurasikan dengan domain kustom.

@@ -11,30 +11,27 @@ permalink: /id/repository/
 
 Situs web untuk [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/)!
 
-Kontribusi sangat diterima! Jika Anda memiliki suntingan atau konten baru untuk ditambahkan, silakan
-buka issue atau kirimkan pull request.
+Kontribusi sangat diterima! Jika Anda punya suntingan atau konten baru, silakan buka issue atau kirimkan pull request.
 
 ## Pengembangan
 
-Untuk membangun dan melihat situs secara lokal, jalankan:
+Untuk mem-build dan melihat situs secara lokal, jalankan:
 
 ```bash
 bundle exec jekyll serve -w
 ```
 
-Jika Anda lebih suka mengembangkan situs dalam container Docker (misalnya, untuk menghindari
-keharusan memasang Ruby dan dependensinya di mesin host Anda), jalankan:
+Jika Anda lebih suka mengembangkan situs di container Docker (misalnya supaya tidak perlu memasang Ruby dan dependensinya di mesin host), jalankan:
 
 ```bash
 docker compose up --build
 ```
 
-Lalu, bernavigasi ke <http://localhost:4000> di mesin host Anda untuk melihat
-situs web. Jekyll akan membangun ulang situs web saat Anda membuat perubahan pada berkas.
+Lalu buka <http://localhost:4000> di mesin host Anda untuk melihat situsnya. Jekyll akan mem-build ulang situs setiap kali Anda mengubah berkas.
 
 ## Lisensi
 
-Semua konten dalam kursus ini, termasuk kode sumber situs web, catatan kuliah, latihan, dan video kuliah, dilisensikan di bawah [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Lihat [di sini](https://missing.csail.mit.edu/license) untuk informasi lebih lanjut tentang kontribusi atau terjemahan.
+Semua konten kursus ini, termasuk kode sumber situs web, catatan kuliah, latihan, dan video kuliah, dilisensikan di bawah [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Informasi lebih lanjut tentang kontribusi dan terjemahan ada [di sini](https://missing.csail.mit.edu/license).
 
 ---
 

@@ -1,8 +1,8 @@
 ---
 layout: lecture-id
-title: "Editors (Vim)"
+title: "Editor (Vim)"
 description: >
-  Pelajari cara menggunakan Vim, text editor andal yang dirancang untuk menyunting kode secara efisien.
+  Pelajari cara memakai Vim, text editor canggih yang dirancang untuk mengedit kode secara efisien.
 thumbnail: /static/assets/thumbnails/2020/lec3.png
 date: 2020-01-15
 ready: true
@@ -13,227 +13,149 @@ lang: id
 permalink: /id/2020/editors/
 ---
 
-Menulis kata-kata bahasa Inggris dan menulis kode adalah aktivitas yang sangat berbeda. Saat
-memprogram, Anda lebih banyak menghabiskan waktu berpindah berkas, membaca, bernavigasi, dan
-mengedit kode dibandingkan menulis aliran panjang. Masuk akal bahwa ada
-jenis program berbeda untuk menulis kata-kata bahasa Inggris versus kode (misalnya
-Microsoft Word versus Visual Studio Code).
+Menulis teks biasa dan menulis kode adalah kegiatan yang sangat berbeda. Saat memprogram, Anda lebih banyak berpindah berkas, membaca, bernavigasi, dan mengedit kode daripada menulis teks panjang. Jadi, wajar jika ada jenis program yang berbeda untuk menulis teks biasa dan menulis kode (misalnya Microsoft Word dan Visual Studio Code).
 
-Sebagai programmer, kita menghabiskan sebagian besar waktu kita mengedit kode, jadi layak menginvestasikan
-waktu untuk menguasai editor yang sesuai kebutuhan Anda. Berikut cara Anda mempelajari editor
-baru:
+Sebagai programmer, kita menghabiskan sebagian besar waktu untuk mengedit kode, jadi meluangkan waktu untuk menguasai editor yang sesuai dengan kebutuhan Anda layak dilakukan. Berikut cara mempelajari editor baru:
 
-- Mulai dengan tutorial (yaitu kuliah ini, ditambah sumber daya yang kami tunjukkan)
-- Konsisten menggunakan editor tersebut untuk semua kebutuhan text editing Anda (bahkan jika itu memperlambat
-Anda pada awalnya)
-- Cari tahu seiring berjalan: jika tampaknya ada cara yang lebih baik untuk melakukan
-sesuatu, kemungkinan besar memang ada
+- Mulai dengan tutorial (yaitu kuliah ini, ditambah sumber yang kami tunjukkan)
+- Tetap gunakan editor itu untuk semua kebutuhan pengeditan teks (meskipun awalnya memperlambat Anda)
+- Cari tahu sambil jalan: jika rasanya ada cara yang lebih baik untuk melakukan sesuatu, kemungkinan memang ada
 
-Jika Anda mengikuti metode di atas, sepenuhnya berkomitmen menggunakan program baru untuk
-semua keperluan text editing, garis waktu untuk mempelajari text editor
-canggih terlihat seperti ini. Dalam satu atau dua jam, Anda akan mempelajari fungsi dasar editor
-seperti membuka dan mengedit berkas, save/quit, dan bernavigasi antar buffer. Setelah
-Anda mencapai 20 jam, Anda seharusnya sudah secepat dengan editor lama Anda.
-Setelah itu, manfaatnya mulai: Anda akan memiliki cukup pengetahuan dan muscle
-memory sehingga menggunakan editor baru menghemat waktu Anda. Text editor modern adalah tool
-yang canggih dan kuat, jadi pembelajaran tidak pernah berhenti: Anda akan menjadi bahkan lebih cepat saat Anda
-belajar lebih banyak.
+Jika Anda mengikuti cara di atas dan benar-benar berkomitmen memakai program baru itu untuk semua pengeditan teks, perkembangan belajar text editor yang canggih kira-kira seperti ini. Dalam satu atau dua jam, Anda akan mempelajari fungsi dasar editor seperti membuka dan mengedit berkas, menyimpan/keluar, dan berpindah antar-buffer. Setelah 20 jam, Anda seharusnya sudah secepat saat memakai editor lama. Setelah itu, manfaatnya mulai terasa: pengetahuan dan memori otot Anda sudah cukup sehingga editor baru itu menghemat waktu. Text editor modern adalah tool yang canggih dan ampuh, jadi proses belajarnya tidak pernah berhenti: Anda akan makin cepat seiring makin banyak yang dipelajari.
 
-# Editor mana yang harus dipelajari?
+# Editor mana yang sebaiknya dipelajari?
 
-Programmer memiliki [pendapat yang kuat](https://en.wikipedia.org/wiki/Editor_war)
-tentang text editor mereka.
+Programmer punya [pendapat yang kuat](https://en.wikipedia.org/wiki/Editor_war) tentang text editor mereka.
 
-Editor mana yang populer saat ini? Lihat [survei Stack Overflow
-ini](https://insights.stackoverflow.com/survey/2019/#development-environments-and-tools)
-(mungkin ada bias karena pengguna Stack Overflow mungkin tidak representatif
-bagi programmer secara keseluruhan). [Visual Studio
-Code](https://code.visualstudio.com/) adalah editor paling populer.
-[Vim](https://www.vim.org/) adalah editor berbasis command-line paling populer.
+Editor mana yang populer saat ini? Lihat [survei Stack Overflow](https://insights.stackoverflow.com/survey/2019/#development-environments-and-tools) ini (mungkin ada bias karena pengguna Stack Overflow belum tentu mewakili programmer secara keseluruhan). [Visual Studio Code](https://code.visualstudio.com/) adalah editor paling populer. [Vim](https://www.vim.org/) adalah editor berbasis command-line yang paling populer.
 
 ## Vim
 
-Semua pengajar kelas ini menggunakan Vim sebagai editor mereka. Vim memiliki
-sejarah yang kaya; ia berasal dari editor Vi (1976), dan masih
-dikembangkan hingga hari ini. Vim memiliki beberapa gagasan yang sangat rapi di baliknya, dan karena alasan ini,
-banyak tool mendukung mode emulasi Vim (misalnya, 1,4 juta orang
-telah memasang [emulasi Vim untuk VS code](https://github.com/VSCodeVim/Vim)).
-Vim mungkin layak dipelajari bahkan jika pada akhirnya Anda beralih ke text editor
-lain.
+Semua pengajar kelas ini memakai Vim sebagai editor. Vim punya sejarah panjang; berawal dari editor Vi (1976) dan masih terus dikembangkan sampai sekarang. Vim dibangun di atas beberapa gagasan yang sangat menarik, dan karena itu banyak tool mendukung mode emulasi Vim (misalnya, 1,4 juta orang sudah memasang [emulasi Vim untuk VS code](https://github.com/VSCodeVim/Vim)). Vim mungkin layak dipelajari meskipun pada akhirnya Anda beralih ke text editor lain.
 
-Tidak mungkin mengajarkan seluruh fungsionalitas Vim dalam 50 menit, jadi kami
-akan memfokuskan pada menjelaskan filosofi Vim, mengajarkan dasar-dasarnya,
-menunjukkan beberapa fungsionalitas yang lebih canggih, dan memberi Anda
-sumber daya untuk menguasai tool tersebut.
+Mengajarkan semua fungsi Vim dalam 50 menit tidak mungkin, jadi kita akan berfokus menjelaskan filosofi Vim, mengajarkan dasarnya, menunjukkan beberapa fungsi yang lebih lanjut, dan memberi Anda sumber untuk menguasainya.
 
 # Filosofi Vim
 
-Saat memprogram, Anda menghabiskan sebagian besar waktu membaca/mengedit, bukan menulis. Karena
-alasan ini, Vim adalah editor _modal_: ia memiliki mode berbeda untuk menyisipkan teks
-versus memanipulasi teks. Vim dapat diprogram (dengan Vimscript dan juga bahasa lain
-seperti Python), dan antarmuka Vim itu sendiri adalah bahasa pemrograman:
-ketukan tombol (dengan nama mnemonik) adalah perintah, dan perintah-perintah ini
-dapat dikomposisikan. Vim menghindari penggunaan mouse, karena terlalu lambat; Vim bahkan
-menghindari penggunaan tombol panah karena memerlukan terlalu banyak gerakan.
+Saat memprogram, sebagian besar waktu Anda dihabiskan untuk membaca/mengedit, bukan menulis. Karena itu, Vim adalah editor _modal_: Vim punya mode yang berbeda untuk menyisipkan teks dan memanipulasi teks. Vim bisa diprogram (dengan Vimscript dan juga bahasa lain seperti Python), dan antarmuka Vim sendiri adalah bahasa pemrograman: penekanan tombol (dengan nama yang mudah diingat) adalah perintah, dan perintah-perintah ini bisa dirangkai. Vim menghindari mouse karena terlalu lambat; tombol panah pun dihindari karena menuntut terlalu banyak gerakan.
 
-Hasil akhirnya adalah sebuah editor yang dapat menyamai kecepatan berpikir Anda.
+Hasilnya adalah editor yang bisa mengimbangi kecepatan berpikir Anda.
 
 # Modal editing
 
-Desain Vim didasarkan pada gagasan bahwa banyak waktu programmer dihabiskan untuk
-membaca, bernavigasi, dan membuat edit kecil, bukan menulis aliran panjang
-teks. Karena alasan ini, Vim memiliki beberapa mode operasi.
+Desain Vim didasarkan pada gagasan bahwa waktu programmer banyak dihabiskan untuk membaca, bernavigasi, dan melakukan pengeditan kecil, bukan menulis teks panjang. Karena itu, Vim punya beberapa mode operasi.
 
-- **Normal**: untuk bergerak di dalam berkas dan membuat edit
+- **Normal**: untuk berpindah-pindah di dalam berkas dan melakukan pengeditan
 - **Insert**: untuk menyisipkan teks
 - **Replace**: untuk mengganti teks
 - **Visual** (biasa, baris, atau blok): untuk memilih blok teks
-- **Command-line**: untuk menjalankan sebuah perintah
+- **Command-line**: untuk menjalankan perintah
 
-Ketukan tombol memiliki arti berbeda pada mode operasi berbeda. Misalnya,
-huruf `x` pada mode Insert hanya akan menyisipkan karakter literal 'x', tetapi pada
-mode Normal, huruf itu akan menghapus karakter di bawah kursor, dan pada mode Visual,
-huruf itu akan menghapus seleksi.
+Arti penekanan tombol berbeda di setiap mode operasi. Misalnya, huruf `x` di Insert mode menyisipkan karakter 'x', di Normal mode menghapus karakter di bawah kursor, dan di Visual mode menghapus teks yang dipilih.
 
-Dalam konfigurasi defaultnya, Vim menampilkan mode saat ini di kiri bawah.
-Mode awal/default adalah mode Normal. Anda umumnya akan menghabiskan sebagian besar waktu Anda
-antara mode Normal dan mode Insert.
+Dalam konfigurasi default-nya, Vim menampilkan mode saat ini di kiri bawah. Mode awal/default adalah Normal mode. Umumnya Anda akan lebih sering berada di Normal mode dan Insert mode.
 
-Anda mengubah mode dengan menekan `<ESC>` (tombol escape) untuk beralih dari mode apa pun
-kembali ke mode Normal. Dari mode Normal, masuk ke mode Insert dengan `i`, mode Replace
-dengan `R`, mode Visual dengan `v`, mode Visual Line dengan `V`, mode Visual Block
-dengan `<C-v>` (Ctrl-V, kadang juga ditulis `^V`), dan mode Command-line dengan
-`:`.
+Tekan `<ESC>` (tombol escape) untuk kembali ke Normal mode dari mode mana pun. Dari Normal mode, masuk ke Insert mode dengan `i`, Replace mode dengan `R`, Visual mode dengan `v`, Visual Line mode dengan `V`, Visual Block mode dengan `<C-v>` (Ctrl-V, kadang ditulis `^V`), dan Command-line mode dengan `:`.
 
-Anda menggunakan tombol `<ESC>` cukup sering saat menggunakan Vim: pertimbangkan memetakan ulang Caps Lock ke
-Escape ([instruksi
-macOS](https://vim.fandom.com/wiki/Map_caps_lock_to_escape_in_macOS))
-atau membuat [pemetaan
-alternatif](https://vim.fandom.com/wiki/Avoid_the_escape_key#Mappings) untuk `<ESC>`
-dengan rangkaian tombol yang sederhana.
+Tombol `<ESC>` sangat sering dipakai di Vim: pertimbangkan untuk memetakan Caps Lock ke Escape ([petunjuk macOS](https://vim.fandom.com/wiki/Map_caps_lock_to_escape_in_macOS)) atau membuat [pemetaan alternatif](https://vim.fandom.com/wiki/Avoid_the_escape_key#Mappings) untuk `<ESC>` dengan urutan tombol yang sederhana.
 
 # Dasar-dasar
 
 ## Menyisipkan teks
 
-Dari mode Normal, tekan `i` untuk masuk ke mode Insert. Sekarang, Vim berperilaku seperti
-text editor lain, sampai Anda menekan `<ESC>` untuk kembali ke mode Normal. Ini,
-beserta dasar-dasar yang dijelaskan di atas, adalah semua yang Anda butuhkan untuk mulai mengedit berkas
-menggunakan Vim (meskipun tidak terlalu efisien, jika Anda menghabiskan seluruh waktu Anda
-mengedit dari mode Insert).
+Dari Normal mode, tekan `i` untuk masuk ke Insert mode. Sekarang Vim berperilaku seperti text editor lain sampai Anda menekan `<ESC>` untuk kembali ke Normal mode. Ini, ditambah dasar-dasar tadi, sudah cukup untuk mulai mengedit berkas dengan Vim (meskipun tidak terlalu efisien jika Anda selalu mengedit dari Insert mode).
 
 ## Buffer, tab, dan window
 
-Vim memelihara sekumpulan berkas yang terbuka, yang disebut "buffer". Sebuah sesi Vim memiliki sejumlah
-tab, masing-masing memiliki sejumlah window (pane terbagi). Setiap window menampilkan
-satu buffer. Berbeda dengan program lain yang Anda kenal, seperti web
-browser, tidak ada korespondensi 1-ke-1 antara buffer dan window;
-window hanyalah tampilan. Buffer tertentu dapat terbuka di _beberapa_ window,
-bahkan dalam tab yang sama. Ini bisa sangat berguna, misalnya, untuk melihat dua
-bagian berbeda sebuah berkas pada saat yang sama.
+Vim mengelola sekumpulan berkas yang terbuka, disebut "buffer". Sebuah sesi Vim punya sejumlah tab, yang masing-masing punya sejumlah window (split pane). Setiap window menampilkan satu buffer. Berbeda dengan program lain yang Anda kenal, seperti browser web, buffer dan window tidak berpasangan satu lawan satu; window hanyalah tampilan. Sebuah buffer bisa terbuka di _beberapa_ window, bahkan di tab yang sama. Ini cukup praktis, misalnya, untuk melihat dua bagian berbeda dari sebuah berkas sekaligus.
 
-Secara default, Vim terbuka dengan satu tab, yang berisi satu window.
+Secara default, Vim terbuka dengan satu tab yang berisi satu window.
 
 ## Command-line
 
-Mode command dapat dimasuki dengan mengetik `:` pada mode Normal. Kursor Anda akan melompat
-ke command line di bagian bawah layar saat menekan `:`. Mode ini
-memiliki banyak fungsionalitas, termasuk membuka, menyimpan, dan menutup berkas, serta
-[keluar dari Vim](https://twitter.com/iamdevloper/status/435555976687923200).
+Command mode bisa dimasuki dengan mengetik `:` di Normal mode. Setelah Anda menekan `:`, kursor akan melompat ke command line di bagian bawah layar. Mode ini punya banyak fungsi, termasuk membuka, menyimpan, dan menutup berkas, serta [keluar dari Vim](https://twitter.com/iamdevloper/status/435555976687923200).
 
-- `:q` quit (tutup window)
+- `:q` keluar (menutup window)
 - `:w` save ("write")
-- `:wq` save dan quit
-- `:e {name of file}` buka berkas untuk diedit
-- `:ls` tampilkan buffer yang terbuka
-- `:help {topic}` buka bantuan
+- `:wq` menyimpan dan keluar
+- `:e {name of file}` membuka berkas untuk diedit
+- `:ls` menampilkan buffer yang terbuka
+- `:help {topic}` membuka bantuan
     - `:help :w` membuka bantuan untuk perintah `:w`
-    - `:help w` membuka bantuan untuk movement `w`
+    - `:help w` membuka bantuan untuk pergerakan `w`
 
 # Antarmuka Vim adalah sebuah bahasa pemrograman
 
-Gagasan terpenting dalam Vim adalah bahwa antarmuka Vim itu sendiri adalah bahasa
-pemrograman. Ketukan tombol (dengan nama mnemonik) adalah perintah, dan perintah-perintah ini
-_dapat dikomposisikan_. Ini memungkinkan pergerakan dan edit yang efisien, terutama setelah
-perintah-perintah tersebut menjadi muscle memory.
+Gagasan terpenting di Vim adalah bahwa antarmukanya sendiri adalah bahasa pemrograman. Penekanan tombol (dengan nama yang mudah diingat) adalah perintah, dan perintah-perintah ini bisa _dirangkai_. Ini membuat perpindahan dan pengeditan menjadi efisien, terutama setelah perintahnya menjadi memori otot.
 
 ## Berpindah Posisi
 
-Anda sebaiknya menghabiskan sebagian besar waktu Anda di mode Normal, menggunakan perintah movement untuk
-bernavagasi di buffer. Movement di Vim juga disebut "noun", karena movement
-merujuk pada potongan-potongan teks.
+Sebaiknya Anda lebih banyak berada di Normal mode dan memakai perintah pergerakan untuk menelusuri buffer. Pergerakan di Vim juga disebut "noun" (kata benda), karena merujuk ke potongan teks.
 
-- Movement dasar: `hjkl` (kiri, bawah, atas, kanan)
+- Pergerakan dasar: `hjkl` (kiri, bawah, atas, kanan)
 - Kata: `w` (kata berikutnya), `b` (awal kata), `e` (akhir kata)
-- Baris: `0` (awal baris), `^` (karakter pertama yang bukan whitespace), `$` (akhir baris)
-- Layar: `H` (bagian atas layar), `M` (bagian tengah layar), `L` (bagian bawah layar)
+- Baris: `0` (awal baris), `^` (karakter pertama yang bukan spasi), `$` (akhir baris)
+- Layar: `H` (atas layar), `M` (tengah layar), `L` (bawah layar)
 - Scroll: `Ctrl-u` (ke atas), `Ctrl-d` (ke bawah)
 - Berkas: `gg` (awal berkas), `G` (akhir berkas)
-- Line numbers: `:{number}<CR>` atau `{number}G` (baris {number})
-- Misc: `%` (item yang bersesuaian)
+- Nomor baris: `:{number}<CR>` atau `{number}G` (baris {number})
+- Lain-lain: `%` (pasangan yang cocok)
 - Find: `f{character}`, `t{character}`, `F{character}`, `T{character}`
-    - mencari/menuju {character} ke depan/ke belakang pada baris saat ini
-    - `,` / `;` untuk bernavigasi antar kecocokan
-- Search: `/{regex}`, `n` / `N` untuk bernavigasi antar kecocokan
+    - find/to maju/mundur ke {character} di baris saat ini
+    - `,` / `;` untuk berpindah antar-kecocokan
+- Pencarian: `/{regex}`, `n` / `N` untuk berpindah antar-kecocokan
 
 ## Memilih Teks
 
-Mode visual:
+Mode-mode visual:
 
 - Visual: `v`
 - Visual Line: `V`
 - Visual Block: `Ctrl-v`
 
-Anda dapat menggunakan tombol movement untuk membuat seleksi.
+Tombol pergerakan bisa dipakai untuk memilih teks.
 
-## Penyuntingan
+## Pengeditan
 
-Segala sesuatu yang dulu Anda lakukan dengan mouse, sekarang Anda lakukan dengan keyboard
-menggunakan perintah editing yang dapat dikomposisikan dengan perintah movement. Di sinilah antarmuka Vim
-mulai terlihat seperti bahasa pemrograman. Perintah editing Vim
-juga disebut "verb", karena verb bekerja pada noun.
+Semua yang biasa Anda lakukan dengan mouse kini dilakukan dengan keyboard, memakai perintah pengeditan yang dirangkai dengan perintah pergerakan. Di sinilah antarmuka Vim mulai tampak seperti bahasa pemrograman. Perintah pengeditan Vim juga disebut "verb" (kata kerja), karena kata kerja bekerja pada kata benda.
 
-- `i` masuk ke mode Insert
-    - tetapi untuk memanipulasi/menghapus teks, Anda ingin menggunakan sesuatu yang lebih dari
-    backspace
+- `i` masuk ke Insert mode
+    - tetapi untuk memanipulasi/menghapus teks, sebaiknya gunakan lebih dari sekadar backspace
 - `o` / `O` menyisipkan baris di bawah / di atas
 - `d{motion}` menghapus {motion}
-    - misalnya `dw` adalah menghapus kata, `d$` adalah menghapus hingga akhir baris, `d0` adalah menghapus
-    hingga awal baris
+    - misalnya `dw` menghapus kata, `d$` menghapus sampai akhir baris, `d0` menghapus sampai awal baris
 - `c{motion}` mengubah {motion}
-    - misalnya `cw` adalah mengubah kata
+    - misalnya `cw` mengubah kata
     - seperti `d{motion}` diikuti `i`
-- `x` menghapus karakter (sama dengan `dl`)
-- `s` mengganti karakter (sama dengan `cl`)
-- Mode Visual + manipulasi
-    - pilih teks, `d` untuk menghapusnya atau `c` untuk mengubahnya
+- `x` menghapus karakter (setara dengan `dl`)
+- `s` mengganti karakter (setara dengan `cl`)
+- Visual mode + manipulasi
+    - pilih teks, lalu `d` untuk menghapus atau `c` untuk mengubahnya
 - `u` untuk undo, `<C-r>` untuk redo
 - `y` untuk menyalin / "yank" (beberapa perintah lain seperti `d` juga menyalin)
-- `p` untuk paste
-- Masih banyak yang bisa dipelajari: misalnya `~` membalik kapitalisasi sebuah karakter
+- `p` untuk menempel
+- Masih banyak lagi yang bisa dipelajari: misalnya, `~` membalik huruf besar/kecil sebuah karakter
 
-## Count dan Jumlah Pengulangan
+## Jumlah Pengulangan (Count)
 
-Anda dapat menggabungkan noun dan verb dengan sebuah count, yang akan melakukan aksi tertentu
-sejumlah kali.
+Anda bisa menggabungkan kata benda dan kata kerja dengan sebuah angka, yang membuat suatu aksi dilakukan sebanyak angka itu.
 
-- `3w` bergerak maju 3 kata
-- `5j` bergerak turun 5 baris
+- `3w` maju 3 kata
+- `5j` turun 5 baris
 - `7dw` menghapus 7 kata
 
 ## Modifiers
 
-Anda dapat menggunakan modifier untuk mengubah makna sebuah noun. Beberapa modifier adalah `i`,
-yang berarti "inner" atau "inside", dan `a`, yang berarti "around".
+Anda bisa memakai modifier untuk mengubah makna kata benda. Contohnya `i`, yang berarti "inner" atau "inside" (bagian dalam), dan `a`, yang berarti "around" (termasuk pembatasnya).
 
-- `ci(` ubah isi di dalam pasangan tanda kurung saat ini
-- `ci[` ubah isi di dalam pasangan tanda kurung siku saat ini
-- `da'` hapus string berkutip tunggal, termasuk tanda kutip tunggal di sekelilingnya
+- `ci(` mengubah isi di dalam pasangan tanda kurung saat ini
+- `ci[` mengubah isi di dalam pasangan kurung siku saat ini
+- `da'` menghapus string berkutip tunggal, termasuk tanda kutipnya
 
 <a id="demo"></a>
 # Demo
 
-Berikut implementasi [fizz buzz](https://en.wikipedia.org/wiki/Fizz_buzz) yang rusak:
+Berikut implementasi [fizz buzz](https://en.wikipedia.org/wiki/Fizz_buzz) yang salah:
 
 ```python
 def fizz_buzz(limit):
@@ -249,13 +171,13 @@ def main():
     fizz_buzz(10)
 ```
 
-Kami akan memperbaiki masalah-masalah berikut:
+Kita akan memperbaiki masalah berikut:
 
-- Main tidak pernah dipanggil
-- Dimulai dari 0 alih-alih 1
-- Mencetak "fizz" dan "buzz" pada baris terpisah untuk kelipatan 15
-- Mencetak "fizz" untuk kelipatan 5
-- Menggunakan argumen hard-code 10 alih-alih menerima argumen command-line
+- main tidak pernah dipanggil
+- Dimulai dari 0, bukan 1
+- Menampilkan "fizz" dan "buzz" di baris terpisah untuk kelipatan 15
+- Menampilkan "fizz" untuk kelipatan 5
+- Memakai argumen 10 yang di-hard-code, bukan menerima argumen command-line
 
 {% comment %}
 - main is never called
@@ -282,37 +204,19 @@ Kami akan memperbaiki masalah-masalah berikut:
   - `ci(` to "int(sys.argv[1])"
 {% endcomment %}
 
-Lihat video kuliah untuk demonstrasinya. Bandingkan bagaimana perubahan di atas
-dilakukan menggunakan Vim dengan bagaimana Anda mungkin membuat edit yang sama menggunakan program lain.
-Perhatikan betapa sedikit ketukan tombol yang diperlukan di Vim, memungkinkan Anda mengedit secepat
-pikiran Anda.
+Lihat video kuliah untuk peragaannya. Bandingkan cara perubahan di atas dilakukan dengan Vim dan cara Anda mungkin melakukannya dengan program lain. Perhatikan betapa sedikit penekanan tombol yang diperlukan di Vim, sehingga Anda bisa mengedit secepat Anda berpikir.
 
-# Kustomisasi Vim
+# Menyesuaikan Vim
 
-Vim dikustomisasi melalui berkas konfigurasi teks biasa di `~/.vimrc`
-(memuat perintah Vimscript). Mungkin ada banyak pengaturan dasar yang
-ingin Anda aktifkan.
+Vim disesuaikan lewat berkas konfigurasi teks biasa di `~/.vimrc` (berisi perintah Vimscript). Mungkin ada banyak pengaturan dasar yang ingin Anda aktifkan.
 
-Kami menyediakan config dasar yang terdokumentasi dengan baik yang dapat Anda gunakan sebagai titik
-awal. Kami menyarankan menggunakan config ini karena ia memperbaiki beberapa perilaku default Vim yang aneh. **Unduh config kami [di sini](/2020/files/vimrc) dan simpan ke
-`~/.vimrc`.**
+Kami menyediakan konfigurasi dasar yang terdokumentasi dengan baik sebagai titik awal. Kami menyarankan memakainya karena konfigurasi ini memperbaiki beberapa perilaku default Vim yang aneh. **Unduh konfigurasi kami [di sini](/2020/files/vimrc) dan simpan ke `~/.vimrc`.**
 
-Vim sangat dapat dikustomisasi, dan ada baiknya meluangkan waktu menjelajahi
-opsi kustomisasi. Anda dapat melihat dotfiles orang lain di GitHub untuk
-inspirasi, misalnya config Vim pengajar Anda
-([Anish](https://github.com/anishathalye/dotfiles/blob/master/vimrc),
-[Jon](https://github.com/jonhoo/configs/blob/master/editor/.config/nvim/init.lua) (menggunakan [neovim](https://neovim.io/)),
-[Jose](https://github.com/JJGO/dotfiles/blob/master/vim/.vimrc)). Ada
-banyak posting blog yang bagus tentang topik ini juga. Usahakan untuk tidak menyalin-tempel
-konfigurasi lengkap orang, tetapi bacalah, pahami, dan ambil yang Anda butuhkan.
+Vim sangat bisa disesuaikan, dan layak meluangkan waktu untuk menjelajahi pilihannya. Anda bisa melihat dotfile orang lain di GitHub untuk inspirasi, misalnya konfigurasi Vim para pengajar ([Anish](https://github.com/anishathalye/dotfiles/blob/master/vimrc), [Jon](https://github.com/jonhoo/configs/blob/master/editor/.config/nvim/init.lua) (memakai [neovim](https://neovim.io/)), [Jose](https://github.com/JJGO/dotfiles/blob/master/vim/.vimrc)). Ada juga banyak tulisan blog bagus tentang topik ini. Usahakan tidak menyalin seluruh konfigurasi orang lain mentah-mentah; bacalah, pahami, dan ambil yang Anda perlukan.
 
 # Memperluas Vim
 
-Ada banyak sekali plugin untuk memperluas Vim. Berlawanan dengan nasihat usang yang
-mungkin Anda temukan di internet, Anda _tidak_ perlu menggunakan plugin manager untuk
-Vim (sejak Vim 8.0). Sebaliknya, Anda dapat menggunakan sistem package management
-bawaannya. Cukup buat direktori `~/.vim/pack/vendor/start/`, dan letakkan
-plugin di sana (misalnya melalui `git clone`).
+Ada banyak sekali plugin untuk memperluas Vim. Berbeda dengan saran usang yang mungkin Anda temukan di internet, Anda _tidak_ perlu memakai plugin manager untuk Vim (sejak Vim 8.0). Sebagai gantinya, Anda bisa memakai sistem pengelolaan paket bawaan. Cukup buat direktori `~/.vim/pack/vendor/start/` dan taruh plugin di sana (misalnya lewat `git clone`).
 
 Berikut beberapa plugin favorit kami:
 
@@ -321,35 +225,19 @@ Berikut beberapa plugin favorit kami:
 - [nerdtree](https://github.com/scrooloose/nerdtree): file explorer
 - [vim-easymotion](https://github.com/easymotion/vim-easymotion): magic motions
 
-Kami berusaha menghindari memberikan daftar plugin yang sangat panjang di sini. Anda
-dapat memeriksa dotfiles pengajar
-([Anish](https://github.com/anishathalye/dotfiles),
-[Jon](https://github.com/jonhoo/configs),
-[Jose](https://github.com/JJGO/dotfiles)) untuk melihat plugin lain yang kami gunakan.
-Lihat [Vim Awesome](https://vimawesome.com/) untuk plugin Vim yang lebih hebat.
-Ada juga banyak posting blog tentang topik ini: cukup cari "best Vim
-plugins".
+Kami berusaha tidak memberi daftar plugin yang terlalu panjang di sini. Anda bisa melihat dotfile para pengajar ([Anish](https://github.com/anishathalye/dotfiles), [Jon](https://github.com/jonhoo/configs), [Jose](https://github.com/JJGO/dotfiles)) untuk mengetahui plugin lain yang kami pakai. Lihat [Vim Awesome](https://vimawesome.com/) untuk plugin Vim keren lainnya. Ada juga banyak sekali tulisan blog tentang topik ini: cukup cari "best Vim plugins".
 
 # Vim-mode di program lain
 
-Banyak tool mendukung emulasi Vim. Kualitasnya bervariasi dari bagus hingga hebat;
-bergantung pada tool-nya, mungkin tidak mendukung fitur Vim yang lebih canggih, tetapi sebagian besar
-mencakup dasar-dasarnya dengan cukup baik.
+Banyak tool mendukung emulasi Vim. Kualitasnya bervariasi dari bagus hingga sangat bagus; tergantung tool-nya, fitur Vim yang lebih canggih mungkin tidak didukung, tetapi sebagian besar mencakup dasarnya dengan cukup baik.
 
 ## Shell
 
-Jika Anda pengguna Bash, gunakan `set -o vi`. Jika Anda menggunakan Zsh, `bindkey -v`. Untuk Fish,
-`fish_vi_key_bindings`. Selain itu, apa pun shell yang Anda gunakan, Anda dapat
-`export EDITOR=vim`. Ini adalah environment variable yang digunakan untuk menentukan editor
-mana yang diluncurkan ketika sebuah program ingin memulai editor. Misalnya, `git`
-akan menggunakan editor ini untuk pesan commit.
+Jika Anda pengguna Bash, gunakan `set -o vi`. Untuk Zsh, `bindkey -v`. Untuk Fish, `fish_vi_key_bindings`. Selain itu, apa pun shell-nya, Anda bisa menjalankan `export EDITOR=vim`. Environment variable ini dipakai untuk menentukan editor mana yang dijalankan ketika sebuah program ingin membuka editor. Misalnya, `git` akan memakai editor ini untuk pesan commit.
 
 ## Readline
 
-Banyak program menggunakan library [GNU
-Readline](https://tiswww.case.edu/php/chet/readline/rltop.html) untuk
-command-line interface mereka. Readline juga mendukung emulasi Vim (dasar),
-yang dapat diaktifkan dengan menambahkan baris berikut ke berkas `~/.inputrc`:
+Banyak program memakai library [GNU Readline](https://tiswww.case.edu/php/chet/readline/rltop.html) untuk antarmuka command-line-nya. Readline juga mendukung emulasi Vim (dasar), yang bisa diaktifkan dengan menambahkan baris berikut ke berkas `~/.inputrc`:
 
 ```
 set editing-mode vi
@@ -359,36 +247,26 @@ Dengan pengaturan ini, misalnya, REPL Python akan mendukung binding Vim.
 
 ## Lainnya
 
-Bahkan ada ekstensi keybinding vim untuk web
-[browser](https://vim.fandom.com/wiki/Vim_key_bindings_for_web_browsers) - beberapa
-yang populer adalah
-[Vimium](https://chrome.google.com/webstore/detail/vimium/dbepggeogbaibhgnhhndojpepiihcmeb?hl=en)
-untuk Google Chrome dan [Tridactyl](https://github.com/tridactyl/tridactyl) untuk
-Firefox. Anda bahkan dapat memperoleh binding Vim di [Jupyter
-notebook](https://github.com/jupyterlab-contrib/jupyterlab-vim).
-Berikut [daftar panjang](https://reversed.top/2016-08-13/big-list-of-vim-like-software) perangkat lunak dengan keybinding mirip vim.
+Bahkan ada ekstensi keybinding vim untuk [browser](https://vim.fandom.com/wiki/Vim_key_bindings_for_web_browsers) web - beberapa yang populer adalah [Vimium](https://chrome.google.com/webstore/detail/vimium/dbepggeogbaibhgnhhndojpepiihcmeb?hl=en) untuk Google Chrome dan [Tridactyl](https://github.com/tridactyl/tridactyl) untuk Firefox. Anda bahkan bisa memperoleh binding Vim di [Jupyter notebook](https://github.com/jupyterlab-contrib/jupyterlab-vim). Ini [daftar panjang](https://reversed.top/2016-08-13/big-list-of-vim-like-software) software dengan keybinding mirip vim.
 
 <a id="advanced-vim"></a>
 # Vim tingkat lanjut
 
-Berikut beberapa contoh untuk menunjukkan kekuatan editor ini. Kami tidak dapat mengajarkan
-semua hal semacam ini, tetapi Anda akan mempelajarinya seiring berjalan. Heuristik
-yang baik: setiap kali Anda menggunakan editor dan berpikir "pasti ada
-cara yang lebih baik untuk melakukan ini", kemungkinan besar memang ada: carilah daring.
+Berikut beberapa contoh yang menunjukkan keampuhan editor ini. Kami tidak bisa mengajarkan semuanya, tetapi Anda akan mempelajarinya sambil jalan. Pedoman yang baik: setiap kali memakai editor dan berpikir "pasti ada cara yang lebih baik", kemungkinan memang ada: cari di internet.
 
 ## Mencari dan Mengganti Teks
 
-Perintah `:s` (substitute) ([dokumentasi](https://vim.fandom.com/wiki/Search_and_replace)).
+perintah `:s` (substitute) ([dokumentasi](https://vim.fandom.com/wiki/Search_and_replace)).
 
 - `%s/foo/bar/g`
-    - ganti foo dengan bar secara global di berkas
+    - ganti foo dengan bar di seluruh berkas
 - `%s/\[.*\](\(.*\))/\1/g`
     - ganti tautan Markdown bernama dengan URL biasa
 
-## Banyak window
+## Beberapa window
 
 - `:sp` / `:vsp` untuk membagi window
-- Dapat memiliki beberapa tampilan dari buffer yang sama.
+- Buffer yang sama bisa punya beberapa tampilan.
 
 <a id="macros"></a>
 ## Macros
@@ -396,75 +274,58 @@ Perintah `:s` (substitute) ([dokumentasi](https://vim.fandom.com/wiki/Search_and
 - `q{character}` untuk mulai merekam macro di register `{character}`
 - `q` untuk berhenti merekam
 - `@{character}` memutar ulang macro
-- Eksekusi macro berhenti saat terjadi error
-- `{number}@{character}` mengeksekusi macro {number} kali
-- Macro dapat rekursif
-    - bersihkan macro terlebih dahulu dengan `q{character}q`
-    - rekam macro, dengan `@{character}` untuk memanggil macro secara rekursif
-    (akan menjadi no-op sampai perekaman selesai)
-- Contoh: konversi xml ke json ([berkas](/2020/files/example-data.xml))
-    - Array objek dengan key "name" / "email"
-    - Gunakan program Python?
-    - Gunakan sed / regex
+- Eksekusi macro berhenti jika terjadi error
+- `{number}@{character}` menjalankan macro sebanyak {number} kali
+- Macro bisa bersifat rekursif
+    - kosongkan dulu macro dengan `q{character}q`
+    - rekam macro, dengan `@{character}` untuk memanggil macro itu secara rekursif (tidak melakukan apa-apa sampai perekaman selesai)
+- Contoh: ubah xml menjadi json ([berkas](/2020/files/example-data.xml))
+    - Array berisi objek dengan key "name" / "email"
+    - Pakai program Python?
+    - Pakai sed / regex
         - `g/people/d`
         - `%s/<person>/{/g`
         - `%s/<name>\(.*\)<\/name>/"name": "\1",/g`
         - ...
     - Perintah / macro Vim
-        - `Gdd`, `ggdd` hapus baris pertama dan terakhir
+        - `Gdd`, `ggdd` menghapus baris terakhir dan pertama
         - Macro untuk memformat satu elemen (register `e`)
             - Pergi ke baris dengan `<name>`
             - `qe^r"f>s": "<ESC>f<C"<ESC>q`
-        - Macro untuk memformat satu person
+        - Macro untuk memformat satu orang
             - Pergi ke baris dengan `<person>`
             - `qpS{<ESC>j@eA,<ESC>j@ejS},<ESC>q`
-        - Macro untuk memformat satu person dan pergi ke person berikutnya
+        - Macro untuk memformat satu orang lalu pergi ke orang berikutnya
             - Pergi ke baris dengan `<person>`
             - `qq@pjq`
-        - Eksekusi macro sampai akhir berkas
+        - Jalankan macro sampai akhir berkas
             - `999@q`
         - Hapus `,` terakhir secara manual dan tambahkan pembatas `[` dan `]`
 
-# Sumber daya
+# Sumber belajar
 
-- `vimtutor` adalah tutorial yang terpasang bersama Vim - jika Vim terpasang, Anda seharusnya dapat menjalankan `vimtutor` dari shell Anda
+- `vimtutor` adalah tutorial yang terpasang bersama Vim - jika Vim sudah terpasang, Anda seharusnya bisa menjalankan `vimtutor` dari shell
 - [Vim Adventures](https://vim-adventures.com/) adalah game untuk mempelajari Vim
 - [Vim Tips Wiki](https://vim.fandom.com/wiki/Vim_Tips_Wiki)
-- [Vim Advent Calendar](https://vimways.org/2019/) memiliki berbagai tip Vim
-- [Vim Golf](https://www.vimgolf.com/) adalah [code golf](https://en.wikipedia.org/wiki/Code_golf), tetapi bahasa pemrogramannya adalah UI Vim
+- [Vim Advent Calendar](https://vimways.org/2019/) berisi berbagai tips Vim
+- [Vim Golf](https://www.vimgolf.com/) adalah [code golf](https://en.wikipedia.org/wiki/Code_golf) dengan UI Vim sebagai bahasa pemrogramannya
 - [Vi/Vim Stack Exchange](https://vi.stackexchange.com/)
 - [Vim Screencasts](http://vimcasts.org/)
 - [Practical Vim](https://pragprog.com/titles/dnvim2/) (buku)
 
 # Latihan
 
-1. Selesaikan `vimtutor`. Catatan: tutorial ini paling baik ditampilkan di
-   jendela terminal
-   [80x24](https://en.wikipedia.org/wiki/VT100) (80 kolom kali 24 baris).
-1. Unduh [vimrc dasar](/2020/files/vimrc) kami dan simpan ke `~/.vimrc`. Baca
-   berkas yang dikomentari dengan baik itu (menggunakan Vim!), dan amati bagaimana Vim terlihat dan
-   berperilaku sedikit berbeda dengan config baru.
+1. Selesaikan `vimtutor`. Catatan: tampilannya paling baik di jendela terminal [80x24](https://en.wikipedia.org/wiki/VT100) (80 kolom kali 24 baris).
+1. Unduh [vimrc dasar](/2020/files/vimrc) kami dan simpan ke `~/.vimrc`. Baca berkas yang diberi komentar lengkap ini (dengan Vim!), lalu amati bagaimana tampilan dan perilaku Vim sedikit berbeda dengan konfigurasi baru.
 1. Pasang dan konfigurasikan sebuah plugin:
    [ctrlp.vim](https://github.com/ctrlpvim/ctrlp.vim).
    1. Buat direktori plugin dengan `mkdir -p ~/.vim/pack/vendor/start`
-   1. Unduh plugin: `cd ~/.vim/pack/vendor/start; git clone
+   1. Unduh plugin-nya: `cd ~/.vim/pack/vendor/start; git clone
       https://github.com/ctrlpvim/ctrlp.vim`
-   1. Baca
-      [dokumentasi](https://github.com/ctrlpvim/ctrlp.vim/blob/master/readme.md)
-      untuk plugin tersebut. Coba gunakan CtrlP untuk menemukan berkas dengan bernavigasi ke
-      direktori proyek, membuka Vim, dan menggunakan command-line Vim untuk memulai
-      `:CtrlP`.
-    1. Kustomisasi CtrlP dengan menambahkan
-       [konfigurasi](https://github.com/ctrlpvim/ctrlp.vim/blob/master/readme.md#basic-options)
-       ke `~/.vimrc` Anda agar membuka CtrlP dengan menekan Ctrl-P.
-1. Untuk berlatih menggunakan Vim, kerjakan ulang [Demo](#demo) dari kuliah di mesin
-   Anda sendiri.
-1. Gunakan Vim untuk _semua_ text editing Anda selama bulan berikutnya. Setiap kali sesuatu
-   terasa tidak efisien, atau ketika Anda berpikir "pasti ada cara yang lebih baik", coba
-   cari di Google, kemungkinan besar memang ada. Jika Anda macet, datang ke office hours atau
-   kirim email kepada kami.
-1. Konfigurasikan tool lain Anda untuk menggunakan binding Vim (lihat instruksi di atas).
-1. Kustomisasi lebih lanjut `~/.vimrc` Anda dan pasang lebih banyak plugin.
-1. (Advanced) Konversi XML ke JSON ([contoh berkas](/2020/files/example-data.xml))
-   menggunakan macro Vim. Coba lakukan sendiri, tetapi Anda dapat melihat bagian
-   [macro](#macros) di atas jika Anda macet.
+   1. Baca [dokumentasi](https://github.com/ctrlpvim/ctrlp.vim/blob/master/readme.md) plugin itu. Coba gunakan CtrlP untuk menemukan berkas dengan masuk ke direktori proyek, membuka Vim, dan memakai command-line Vim untuk menjalankan `:CtrlP`.
+    1. Sesuaikan CtrlP dengan menambahkan [konfigurasi](https://github.com/ctrlpvim/ctrlp.vim/blob/master/readme.md#basic-options) ke `~/.vimrc` supaya CtrlP terbuka saat Anda menekan Ctrl-P.
+1. Untuk berlatih memakai Vim, ulangi [Demo](#demo) dari kuliah di mesin Anda sendiri.
+1. Gunakan Vim untuk _semua_ pengeditan teks selama sebulan ke depan. Setiap kali sesuatu terasa tidak efisien, atau Anda berpikir "pasti ada cara yang lebih baik", coba cari di Google; kemungkinan memang ada. Jika buntu, datanglah ke jam konsultasi atau kirim email kepada kami.
+1. Konfigurasikan tool lain supaya memakai binding Vim (lihat petunjuk di atas).
+1. Sesuaikan `~/.vimrc` Anda lebih jauh dan pasang lebih banyak plugin.
+1. (Lanjutan) Ubah XML menjadi JSON ([berkas contoh](/2020/files/example-data.xml)) dengan macro Vim. Coba lakukan sendiri, tetapi Anda bisa melihat bagian [macro](#macros) di atas jika buntu.

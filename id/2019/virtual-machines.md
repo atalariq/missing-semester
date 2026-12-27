@@ -1,6 +1,6 @@
 ---
 layout: lecture-id
-title: "Virtual Machine dan Container"
+title: "Mesin Virtual dan Container"
 presenter: Anish, Jon
 date: 2019-01-15
 order: 2
@@ -13,123 +13,90 @@ permalink: /id/2019/virtual-machines/
 
 # Virtual Machines
 
-Virtual machine adalah komputer yang disimulasikan. Anda dapat mengonfigurasi guest virtual
-machine dengan sistem operasi dan konfigurasi tertentu lalu menggunakannya tanpa
-memengaruhi environment host Anda.
+Mesin virtual adalah komputer yang disimulasikan. Anda bisa mengonfigurasi mesin virtual guest dengan sistem operasi dan konfigurasi tertentu, lalu memakainya tanpa memengaruhi lingkungan host.
 
-Untuk kelas ini, Anda dapat menggunakan VM untuk bereksperimen dengan sistem operasi, perangkat lunak,
-dan konfigurasi tanpa risiko: Anda tidak akan memengaruhi environment pengembangan utama
-Anda.
+Untuk kelas ini, Anda bisa memakai VM untuk mencoba sistem operasi, software, dan konfigurasi tanpa risiko: lingkungan pengembangan utama Anda tidak akan terpengaruh.
 
-Secara umum, VM memiliki banyak kegunaan. VM umumnya digunakan untuk menjalankan perangkat lunak
-yang hanya berjalan pada sistem operasi tertentu (misalnya menggunakan Windows VM di Linux
-untuk menjalankan perangkat lunak khas Windows). VM sering digunakan untuk bereksperimen dengan
-perangkat lunak yang berpotensi berbahaya.
+Secara umum, VM punya banyak kegunaan. VM umum dipakai untuk menjalankan software yang hanya berjalan di sistem operasi tertentu (misalnya memakai VM Windows di Linux untuk menjalankan software khusus Windows). VM juga sering dipakai untuk bereksperimen dengan software yang mungkin berbahaya.
 
-## Fitur berguna
+## Fitur yang berguna
 
-- **Isolasi**: hypervisor melakukan tugas yang cukup baik dalam mengisolasi guest dari
-host, sehingga Anda dapat menggunakan VM untuk menjalankan perangkat lunak buggy atau tidak tepercaya secara
-cukup aman.
+- **Isolasi**: hypervisor cukup baik dalam mengisolasi guest dari host, jadi Anda bisa memakai VM untuk menjalankan software yang penuh bug atau tidak tepercaya dengan cukup aman.
 
-- **Snapshot**: Anda dapat mengambil "snapshot" virtual machine Anda, menangkap
-seluruh keadaan mesin (disk, memori, dsb.), membuat perubahan pada mesin Anda,
-lalu memulihkan ke keadaan sebelumnya. Ini berguna untuk menguji
-tindakan yang berpotensi destruktif, antara lain.
+- **Snapshot**: Anda bisa mengambil "snapshot" mesin virtual yang menangkap seluruh state mesin (disk, memori, dan sebagainya), membuat perubahan, lalu memulihkannya ke state sebelumnya. Ini berguna antara lain untuk menguji tindakan yang mungkin merusak.
 
 ## Kekurangan
 
-Virtual machine umumnya lebih lambat daripada berjalan di bare metal, sehingga bisa
-tidak cocok untuk aplikasi tertentu.
+Mesin virtual umumnya lebih lambat daripada berjalan langsung di bare metal, jadi mungkin tidak cocok untuk aplikasi tertentu.
 
-## Persiapan
+## Penyiapan
 
-- **Sumber daya**: dibagi dengan mesin host; waspadai ini saat mengalokasikan
-sumber daya fisik.
+- **Resource**: dibagi dengan mesin host; perhatikan hal ini saat mengalokasikan resource fisik.
 
-- **Networking**: banyak opsi, NAT default seharusnya berfungsi baik untuk sebagian besar use
-case.
+- **Jaringan**: ada banyak opsi; default NAT seharusnya cukup untuk sebagian besar keperluan.
 
-- **Guest addon**: banyak hypervisor dapat memasang perangkat lunak di guest untuk
-memungkinkan integrasi yang lebih baik dengan sistem host. Anda sebaiknya menggunakan ini jika bisa.
+- **Guest addon**: banyak hypervisor bisa memasang software di guest supaya integrasinya dengan sistem host lebih baik. Sebaiknya gunakan ini jika bisa.
 
-## Sumber daya
+## Sumber belajar
 
 - Hypervisor
     - [VirtualBox](https://www.virtualbox.org/) (open-source)
-    - [Virt-manager](https://virt-manager.org/) (open-source, mengelola virtual machine KVM dan container LXC)
+    - [Virt-manager](https://virt-manager.org/) (open source, mengelola mesin virtual KVM dan container LXC)
     - [VMWare](https://www.vmware.com/) (komersial, tersedia dari IS&T [untuk
     mahasiswa MIT](https://ist.mit.edu/vmware-fusion))
 
-Jika Anda sudah familiar dengan hypervisor/VM populer Anda mungkin ingin mempelajari lebih lanjut cara melakukan ini dengan cara yang ramah command line. Salah satu opsi adalah toolkit [libvirt](https://wiki.libvirt.org/page/UbuntuKVMWalkthrough) yang memungkinkan Anda mengelola beberapa penyedia virtualisasi/hypervisor berbeda.
+Jika sudah mengenal hypervisor/VM populer, Anda mungkin ingin mempelajari cara melakukannya lewat command line. Salah satu pilihannya adalah toolkit [libvirt](https://wiki.libvirt.org/page/UbuntuKVMWalkthrough), yang memungkinkan Anda mengelola beberapa penyedia virtualisasi/hypervisor yang berbeda.
 
 ## Latihan
 
 1. Unduh dan pasang sebuah hypervisor.
 
-1. Buat virtual machine baru dan pasang distribusi Linux (misalnya
-[Debian](https://www.debian.org/)).
+1. Buat mesin virtual baru dan pasang distribusi Linux (misalnya [Debian](https://www.debian.org/)).
 
-1. Bereksperimenlah dengan snapshot. Coba hal yang selalu ingin Anda coba, seperti
-   menjalankan `sudo rm -rf --no-preserve-root /`, dan lihat apakah Anda dapat pulih
-   dengan mudah.
+1. Bereksperimenlah dengan snapshot. Coba hal yang selalu ingin Anda coba, seperti menjalankan `sudo rm -rf --no-preserve-root /`, dan lihat apakah Anda bisa memulihkannya dengan mudah.
 
-1. Baca apa itu [fork-bomb](https://en.wikipedia.org/wiki/Fork_bomb) (`:(){ :|:& };:`) dan jalankan di VM untuk melihat bahwa isolasi sumber daya (CPU, Memory, &c) bekerja.
+1. Baca apa itu [fork-bomb](https://en.wikipedia.org/wiki/Fork_bomb) (`:(){ :|:& };:`), lalu jalankan di VM untuk melihat bahwa isolasi resource (CPU, memori, dan sebagainya) berfungsi.
 
-1. Pasang guest addon dan bereksperimenlah dengan mode windowing berbeda, file
-   sharing, dan fitur lain.
+1. Pasang guest addon dan coba berbagai mode window, berbagi berkas, dan fitur lainnya.
 
 # Containers
 
-Virtual Machine relatif berat; bagaimana jika Anda ingin menjalankan
-mesin secara otomatis? Masuklah container!
+Mesin virtual relatif berat; bagaimana jika Anda ingin menyalakan mesin secara otomatis? Di sinilah container berperan!
 
  - Amazon Firecracker
  - Docker
  - rkt
  - lxc
 
-Container _sebagian besar_ hanyalah kumpulan berbagai fitur keamanan Linux,
-seperti virtual file system, virtual network interface, chroot,
-trik virtual memory, dan sejenisnya, yang bersama-sama memberikan kesan
-virtualisasi.
+Container _pada dasarnya_ hanyalah gabungan berbagai fitur keamanan Linux, seperti filesystem virtual, antarmuka jaringan virtual, chroot, trik memori virtual, dan semacamnya, yang bersama-sama memberi kesan virtualisasi.
 
-Tidak seaman atau seisolasi VM, tetapi cukup dekat dan semakin
-baik. Biasanya performa lebih tinggi, dan jauh lebih cepat dimulai, tetapi tidak
-selalu.
+Container tidak seaman atau seterisolasi VM, tetapi cukup mendekati dan terus membaik. Biasanya performanya lebih tinggi dan jauh lebih cepat dinyalakan, tetapi tidak selalu.
 
-Peningkatan performa berasal dari fakta bahwa berbeda dengan VM yang menjalankan seluruh salinan sistem operasi, container berbagi kernel linux dengan host. Namun perhatikan bahwa jika Anda menjalankan container linux di Windows/macOS sebuah Linux VM perlu aktif sebagai lapisan perantara di antara keduanya.
+Peningkatan performanya berasal dari kenyataan bahwa container berbagi kernel linux dengan host, sedangkan VM menjalankan salinan lengkap sistem operasi. Namun, perhatikan bahwa jika Anda menjalankan container linux di Windows/macOS, sebuah VM Linux harus aktif sebagai lapisan perantara di antara keduanya.
 
 ![Docker vs VM](/2019/files/containers-vs-vms.png)
 _Perbandingan antara container Docker dan Virtual Machine. Kredit: blog.docker.com_
 
-Container praktis ketika Anda ingin menjalankan tugas otomatis dalam
-setup terstandar:
+Container praktis saat Anda ingin menjalankan tugas otomatis di lingkungan yang terstandardisasi:
 
  - Build system
- - Environment pengembangan
- - Server terpaket
- - Menjalankan program tidak tepercaya
-   - Menilai kiriman mahasiswa
-   - (Sebagian) cloud computing
+ - Lingkungan pengembangan
+ - Server siap pakai
+ - Menjalankan program yang tidak tepercaya
+   - Menilai tugas mahasiswa
+   - (Sebagian) komputasi cloud
  - Continuous integration
    - Travis CI
    - GitHub Actions
 
-Lebih jauh lagi, perangkat lunak container seperti Docker juga telah digunakan secara ekstensif sebagai solusi untuk [dependency hell](https://en.wikipedia.org/wiki/Dependency_hell). Jika sebuah mesin perlu menjalankan banyak layanan dengan dependency yang saling bertentangan, layanan tersebut dapat diisolasi menggunakan container.
+Selain itu, software container seperti Docker juga banyak dipakai sebagai solusi untuk [dependency hell](https://en.wikipedia.org/wiki/Dependency_hell). Jika sebuah mesin perlu menjalankan banyak layanan dengan dependensi yang bertentangan, semuanya bisa diisolasi dengan container.
 
-Biasanya, Anda menulis berkas yang mendefinisikan cara membangun container Anda.
-Anda mulai dengan semacam _base image_ minimal (seperti Alpine Linux), lalu
-daftar perintah untuk dijalankan guna menyiapkan environment yang Anda inginkan (memasang
-paket, menyalin berkas, membangun sesuatu, menulis berkas config, dsb.). Biasanya,
-ada juga cara untuk menentukan port eksternal apa pun yang seharusnya
-tersedia, dan sebuah _entrypoint_ yang menentukan perintah apa yang harus dijalankan
-ketika container dimulai (seperti skrip penilaian).
+Biasanya Anda menulis berkas yang mendefinisikan cara menyusun container. Anda mulai dari _base image_ minimal (seperti Alpine Linux), lalu daftar perintah yang dijalankan untuk menyiapkan lingkungan yang Anda inginkan (memasang paket, menyalin berkas, mem-build sesuatu, menulis berkas konfigurasi, dan sebagainya). Biasanya ada juga cara untuk menentukan port eksternal yang harus tersedia, dan _entrypoint_ yang menentukan perintah yang dijalankan saat container dimulai (seperti skrip penilaian).
 
-Dengan cara yang serupa dengan situs web repositori kode (seperti [GitHub](https://github.com/)) ada beberapa situs web repositori container (seperti [DockerHub](https://hub.docker.com/)) di mana banyak layanan perangkat lunak memiliki image yang sudah dibangun dan dapat dengan mudah di-deploy.
+Seperti situs repository kode ([GitHub](https://github.com/), misalnya), ada situs repository container (seperti [DockerHub](https://hub.docker.com/)) tempat banyak layanan software menyediakan image siap pakai yang mudah di-deploy.
 
 ## Latihan
 
-1. Pilih perangkat lunak container (Docker, LXC, …) dan pasang image Linux sederhana. Coba SSH ke dalamnya.
+1. Pilih software container (Docker, LXC, …) dan pasang image Linux sederhana. Coba masuk ke dalamnya dengan SSH.
 
-1. Cari dan unduh image container yang sudah dibangun untuk web server populer (nginx, apache, …)
+1. Cari dan unduh image container siap pakai untuk server web populer (nginx, apache, …)

@@ -2,7 +2,7 @@
 layout: lecture-id
 title: "Metaprogramming"
 description: >
-  Pelajari build system, dependency management, testing, dan continuous integration.
+  Pelajari build system, pengelolaan dependensi, testing, dan continuous integration.
 thumbnail: /static/assets/thumbnails/2020/lec8.png
 details: build systems, dependency management, testing, CI
 date: 2020-01-27
@@ -14,53 +14,17 @@ lang: id
 permalink: /id/2020/metaprogramming/
 ---
 
-Apa yang kami maksud dengan "metaprogramming"? Nah, itu adalah istilah kolektif
-terbaik yang bisa kami pikirkan untuk rangkaian hal yang lebih berkaitan dengan
-_proses_ daripada dengan menulis kode atau bekerja lebih efisien.
-Pada kuliah ini, kita akan melihat sistem untuk membangun dan menguji
-kode Anda, serta untuk mengelola dependency. Ini mungkin tampak kurang penting
-dalam keseharian Anda sebagai mahasiswa, tetapi begitu Anda
-berinteraksi dengan code base yang lebih besar melalui magang atau setelah Anda memasuki
-"dunia nyata", Anda akan melihatnya di mana-mana. Perlu kami catat bahwa
-"metaprogramming" juga dapat berarti "[program yang beroperasi pada
-program](https://en.wikipedia.org/wiki/Metaprogramming)", padahal itu
-bukan persis definisi yang kami gunakan untuk keperluan
-kuliah ini.
+Apa yang kami maksud dengan "metaprogramming"? Itu istilah payung terbaik yang bisa kami temukan untuk sekumpulan hal yang lebih berkaitan dengan _proses_ daripada menulis kode atau bekerja lebih efisien. Di kuliah ini, kita akan melihat sistem untuk mem-build dan menguji kode serta mengelola dependensi. Dalam keseharian sebagai mahasiswa, hal-hal ini mungkin terasa kurang penting, tetapi begitu Anda berinteraksi dengan code base yang lebih besar lewat magang atau memasuki "dunia nyata", Anda akan melihatnya di mana-mana. Perlu dicatat bahwa "metaprogramming" juga bisa berarti "[program yang beroperasi atas program](https://en.wikipedia.org/wiki/Metaprogramming)", tetapi bukan itu tepatnya definisi yang kami pakai di kuliah ini.
 
 # Build systems
 
-Jika Anda menulis makalah dengan LaTeX, perintah apa yang perlu Anda jalankan untuk
-menghasilkan makalah Anda? Bagaimana dengan perintah yang digunakan untuk menjalankan benchmark Anda,
-memplotnya, lalu menyisipkan plot tersebut ke makalah Anda? Atau untuk mengompilasi
-kode yang disediakan di kelas yang Anda ikuti lalu menjalankan test?
+Jika Anda menulis paper dalam LaTeX, perintah apa yang perlu dijalankan untuk menghasilkan paper itu? Bagaimana dengan perintah untuk menjalankan benchmark, membuat plot-nya, lalu memasukkan plot itu ke paper? Atau untuk mengompilasi kode yang disediakan di kelas yang Anda ikuti lalu menjalankan test-nya?
 
-Untuk sebagian besar proyek, baik yang memuat kode atau tidak, ada "proses build".
-Yaitu rangkaian operasi yang perlu Anda lakukan untuk beranjak dari
-input Anda ke output Anda. Sering kali, proses itu mungkin memiliki banyak langkah, dan
-banyak cabang. Jalankan ini untuk menghasilkan plot ini, itu untuk menghasilkan hasil
-tersebut, dan sesuatu yang lain untuk menghasilkan makalah akhir. Seperti banyak hal
-yang telah kita lihat di kelas ini, Anda bukan orang pertama yang
-menemui kejengkelan ini, dan untungnya ada banyak tool untuk membantu
-Anda!
+Sebagian besar proyek, baik yang memuat kode maupun tidak, punya "proses build", yaitu serangkaian operasi untuk mengubah input menjadi output. Proses itu sering punya banyak langkah dan banyak cabang. Jalankan ini untuk membuat plot ini, itu untuk menghasilkan hasil itu, dan hal lain lagi untuk menghasilkan paper akhirnya. Seperti banyak hal lain yang sudah kita lihat di kelas ini, Anda bukan orang pertama yang menghadapi kerepotan ini, dan untungnya ada banyak tool yang bisa membantu!
 
-Tool ini biasanya disebut "build system", dan ada _banyak_ di antaranya.
-Mana yang Anda gunakan bergantung pada tugas yang dihadapi, bahasa
-pilihan Anda, dan ukuran proyek. Namun pada intinya, semuanya
-sangat mirip. Anda mendefinisikan sejumlah _dependency_, sejumlah
-_target_, dan _rule_ untuk beranjak dari satu ke yang lain. Anda memberi tahu
-build system bahwa Anda menginginkan target tertentu, dan tugasnya adalah menemukan
-semua dependency transitif dari target tersebut, lalu menerapkan rule
-untuk menghasilkan target antara sampai target akhir
-telah dihasilkan. Idealnya, build system melakukan ini tanpa perlu
-mengeksekusi rule untuk target yang dependency-nya belum berubah dan
-hasilnya sudah tersedia dari build sebelumnya.
+Tool ini biasanya disebut "build system", dan ada _banyak sekali_. Pilihannya bergantung pada tugas yang dihadapi, bahasa yang Anda sukai, dan ukuran proyek. Namun, pada intinya semuanya sangat mirip. Anda mendefinisikan sejumlah _dependency_, sejumlah _target_, dan _rule_ untuk beralih dari yang satu ke yang lain. Anda memberi tahu build system target yang diinginkan, dan tugasnya adalah menemukan semua dependency transitif target itu, lalu menerapkan rule untuk menghasilkan target-target antara sampai target akhirnya jadi. Idealnya, build system melakukan ini tanpa menjalankan rule yang tidak perlu untuk target yang dependency-nya tidak berubah dan hasilnya sudah tersedia dari build sebelumnya.
 
-`make` adalah salah satu build system paling umum di luar sana, dan Anda akan
-biasanya menemukannya terpasang di hampir semua komputer berbasis UNIX. Tool ini memiliki
-kekurangannya, tetapi bekerja cukup baik untuk proyek kecil sampai sedang. Ketika
-Anda menjalankan `make`, tool ini mengonsultasikan berkas bernama `Makefile` di direktori
-saat ini. Semua target, dependency, dan rule didefinisikan
-dalam berkas itu. Mari lihat salah satunya:
+`make` adalah salah satu build system yang paling umum, dan biasanya sudah terpasang di hampir semua komputer berbasis UNIX. Tool ini punya kekurangan, tetapi berfungsi cukup baik untuk proyek sederhana sampai menengah. Saat Anda menjalankan `make`, berkas bernama `Makefile` di direktori saat ini akan dibaca. Semua target, dependency-nya, dan rule didefinisikan di berkas itu. Mari lihat contohnya:
 
 ```make
 paper.pdf: paper.tex plot-data.png
@@ -70,29 +34,16 @@ plot-%.png: %.dat plot.py
 	./plot.py -i $*.dat -o $@
 ```
 
-Setiap direktif dalam berkas ini adalah rule tentang cara menghasilkan sisi kiri
-menggunakan sisi kanan. Atau, dengan kata lain, hal-hal yang
-disebut di sisi kanan adalah dependency, dan sisi kiri adalah
-target. Blok yang diindentasi adalah rangkaian program untuk menghasilkan
-target dari dependency tersebut. Di `make`, direktif pertama juga
-mendefinisikan goal default. Jika Anda menjalankan `make` tanpa argumen, inilah
-target yang akan dibangun. Alternatifnya, Anda dapat menjalankan sesuatu seperti
-`make plot-data.png`, dan tool akan membangun target itu sebagai gantinya.
+Setiap directive di berkas ini adalah rule tentang cara menghasilkan sisi kiri dengan memakai sisi kanan. Dengan kata lain, yang disebut di sisi kanan adalah dependency, dan sisi kiri adalah target. Blok yang diindentasi adalah urutan program untuk menghasilkan target dari dependency itu. Di `make`, directive pertama juga menentukan tujuan default. Jika Anda menjalankan `make` tanpa argumen, target inilah yang akan di-build. Anda juga bisa menjalankan sesuatu seperti `make plot-data.png`, dan target itulah yang akan di-build.
 
-Tanda `%` pada sebuah rule adalah "pattern", dan akan mencocokkan string yang sama pada
-sisi kiri dan sisi kanan. Misalnya, jika target `plot-foo.png`
-diminta, `make` akan mencari dependency `foo.dat` dan
-`plot.py`. Sekarang mari lihat apa yang terjadi jika kita menjalankan `make` dengan direktori
-source kosong.
+Tanda `%` di sebuah rule adalah "pola" dan cocok dengan string yang sama di kiri dan kanan. Misalnya, jika target `plot-foo.png` diminta, `make` akan mencari dependency `foo.dat` dan `plot.py`. Sekarang mari lihat apa yang terjadi jika kita menjalankan `make` dengan direktori sumber kosong.
 
 ```console
 $ make
 make: *** No rule to make target 'paper.tex', needed by 'paper.pdf'.  Stop.
 ```
 
-`make` dengan membantu memberi tahu kita bahwa untuk membangun `paper.pdf`, tool ini
-membutuhkan `paper.tex`, dan tidak memiliki rule yang memberi tahu cara membuat berkas itu.
-Mari coba membuatnya!
+`make` dengan baik hati memberi tahu bahwa untuk mem-build `paper.pdf` diperlukan `paper.tex`, dan tidak ada rule yang menjelaskan cara membuat berkas itu. Mari coba membuatnya!
 
 ```console
 $ touch paper.tex
@@ -100,10 +51,7 @@ $ make
 make: *** No rule to make target 'plot-data.png', needed by 'paper.pdf'.  Stop.
 ```
 
-Hmm, menarik, sebenarnya _ada_ rule untuk membuat `plot-data.png`, tetapi itu adalah
-pattern rule. Karena berkas sumbernya tidak ada (`data.dat`), `make`
-cukup menyatakan bahwa tool ini tidak dapat membuat berkas itu. Mari coba buat semua
-berkas:
+Hmm, menarik. Rule untuk membuat `plot-data.png` _memang ada_, tetapi berupa pattern rule. Karena berkas sumbernya tidak ada (`data.dat`), `make` hanya menyatakan bahwa berkas itu tidak bisa dibuat. Mari coba buat semua berkasnya:
 
 ```console
 $ cat paper.tex
@@ -135,7 +83,7 @@ $ cat data.dat
 5 8
 ```
 
-Sekarang apa yang terjadi jika kita menjalankan `make`?
+Sekarang, apa yang terjadi jika kita menjalankan `make`?
 
 ```console
 $ make
@@ -144,18 +92,14 @@ pdflatex paper.tex
 ... lots of output ...
 ```
 
-Dan lihat, tool itu membuatkan PDF untuk kita!
-Bagaimana jika kita menjalankan `make` lagi?
+Dan lihat, kita dibuatkan sebuah PDF! Bagaimana jika kita menjalankan `make` lagi?
 
 ```console
 $ make
 make: 'paper.pdf' is up to date.
 ```
 
-Tool itu tidak melakukan apa-apa! Mengapa tidak? Nah, karena memang tidak perlu. Tool itu
-memeriksa bahwa semua target yang sebelumnya dibangun masih up to date
-terhadap dependency yang tercantum. Kita dapat mengujinya dengan memodifikasi
-`paper.tex` lalu menjalankan ulang `make`:
+Tidak ada yang dilakukannya! Mengapa? Karena memang tidak perlu. Tool ini memeriksa bahwa semua target yang sudah di-build masih mutakhir terhadap dependency yang didaftarkan. Kita bisa mengujinya dengan mengubah `paper.tex` lalu menjalankan `make` lagi:
 
 ```console
 $ vim paper.tex
@@ -164,164 +108,47 @@ pdflatex paper.tex
 ...
 ```
 
-Perhatikan bahwa `make` _tidak_ menjalankan ulang `plot.py` karena itu tidak
-perlu; tidak ada dependency `plot-data.png` yang berubah!
+Perhatikan bahwa `make` _tidak_ menjalankan ulang `plot.py` karena tidak perlu; tidak ada dependency `plot-data.png` yang berubah!
 
 # Dependency management
 
-Pada tingkat yang lebih makro, proyek perangkat lunak Anda kemungkinan memiliki
-dependency yang merupakan proyek tersendiri. Anda mungkin bergantung pada program
-yang terpasang (seperti `python`), paket sistem (seperti `openssl`), atau library
-di dalam bahasa pemrograman Anda (seperti `matplotlib`). Saat ini, sebagian besar
-dependency tersedia melalui _repository_ yang meng-host
-banyak dependency semacam itu di satu tempat, dan menyediakan
-mekanisme praktis untuk memasangnya. Beberapa contoh termasuk repositori paket
-Ubuntu untuk paket sistem Ubuntu, yang Anda akses
-melalui tool `apt`, RubyGems untuk library Ruby, PyPI untuk library
-Python, atau Arch User Repository untuk paket kontribusi pengguna Arch Linux.
+Di tingkat yang lebih makro, proyek software Anda kemungkinan punya dependensi yang juga berupa proyek. Anda mungkin bergantung pada program yang terpasang (seperti `python`), paket sistem (seperti `openssl`), atau library di bahasa pemrograman Anda (seperti `matplotlib`). Saat ini, sebagian besar dependensi tersedia lewat _repository_ yang menampung banyak dependensi di satu tempat dan menyediakan mekanisme praktis untuk memasangnya. Contohnya antara lain repository paket Ubuntu untuk paket sistem Ubuntu, yang diakses lewat tool `apt`, RubyGems untuk library Ruby, PyPI untuk library Python, atau Arch User Repository untuk paket kontribusi pengguna Arch Linux.
 
-Karena mekanisme persisnya untuk berinteraksi dengan repositori ini sangat bervariasi
-dari repositori ke repositori dan dari tool ke tool, kami tidak akan
-terlalu membahas detail salah satu spesifiknya pada kuliah ini. Yang _akan_
-kami bahas adalah sebagian terminologi umum yang semuanya gunakan. Yang pertama
-di antaranya adalah _versioning_. Sebagian besar proyek yang menjadi dependency proyek lain
-menerbitkan _nomor versi_ pada setiap rilis. Biasanya sesuatu seperti
-8.1.3 atau 64.1.20192004. Nomor versi sering, tetapi tidak selalu, bersifat numerik.
-Nomor versi memiliki banyak tujuan, dan salah satu yang paling penting
-adalah memastikan perangkat lunak tetap berfungsi. Bayangkan, misalnya,
-saya merilis versi baru library saya di mana saya telah mengganti nama
-fungsi tertentu. Jika seseorang mencoba membangun perangkat lunak yang
-bergantung pada library saya setelah saya merilis pembaruan itu, build bisa gagal
-karena perangkat lunak itu memanggil fungsi yang sudah tidak ada lagi! Versioning berusaha
-menyelesaikan masalah ini dengan memungkinkan sebuah proyek menyatakan bahwa ia bergantung pada
-versi tertentu, atau rentang versi, dari proyek lain. Dengan begitu,
-bahkan jika library di baliknya berubah, perangkat lunak yang bergantung
-tetap dapat dibangun dengan menggunakan versi lama library saya.
+Karena mekanisme persisnya sangat berbeda antar-repository dan antar-tool, kita tidak akan membahas detail salah satunya di kuliah ini. Yang _akan_ kita bahas adalah beberapa istilah umum yang dipakai semuanya. Yang pertama adalah _versioning_. Sebagian besar proyek yang menjadi dependensi proyek lain menerbitkan _nomor versi_ di setiap rilis, biasanya seperti 8.1.3 atau 64.1.20192004. Nomor ini sering, tetapi tidak selalu, berupa angka. Nomor versi punya banyak kegunaan, dan salah satu yang terpenting adalah memastikan software tetap berfungsi. Bayangkan, misalnya, saya merilis versi baru library saya dan mengganti nama sebuah fungsi. Jika seseorang mencoba mem-build software yang bergantung pada library saya setelah pembaruan itu, build-nya mungkin gagal karena memanggil fungsi yang sudah tidak ada! Versioning berusaha menyelesaikan masalah ini dengan memungkinkan sebuah proyek menyatakan bahwa ia bergantung pada versi, atau rentang versi, tertentu dari proyek lain. Dengan begitu, meskipun library-nya berubah, software yang bergantung padanya tetap bisa di-build dengan versi library yang lebih lama.
 
-Namun itu juga belum ideal! Bagaimana jika saya menerbitkan pembaruan keamanan yang
-_tidak_ mengubah antarmuka publik library saya ("API"-nya), dan
-yang seharusnya segera digunakan oleh proyek mana pun yang bergantung pada versi lama?
-Di sinilah kelompok angka berbeda dalam sebuah versi berperan. Makna persis masing-masing
-bervariasi antar proyek, tetapi satu standar yang relatif umum adalah [_semantic
-versioning_](https://semver.org/). Dengan semantic versioning, setiap
-nomor versi berbentuk: major.minor.patch. Aturannya adalah:
+Namun, itu juga belum ideal! Bagaimana jika saya menerbitkan pembaruan keamanan yang _tidak_ mengubah antarmuka publik library saya ("API"-nya), dan yang seharusnya segera dipakai oleh semua proyek yang bergantung pada versi lama? Di sinilah kelompok-kelompok angka dalam nomor versi berperan. Makna persisnya berbeda antar-proyek, tetapi salah satu standar yang relatif umum adalah [_semantic versioning_](https://semver.org/). Dengan semantic versioning, setiap nomor versi berbentuk: major.minor.patch. Aturannya:
 
  - Jika rilis baru tidak mengubah API, naikkan versi patch.
- - Jika Anda _menambahkan_ ke API Anda dengan cara yang kompatibel ke belakang, naikkan
-   versi minor.
- - Jika Anda mengubah API dengan cara yang tidak kompatibel ke belakang, naikkan
-   versi major.
+ - Jika Anda _menambah_ API dengan cara yang kompatibel mundur, naikkan versi minor.
+ - Jika Anda mengubah API dengan cara yang tidak kompatibel mundur, naikkan versi major.
 
-Ini sudah memberikan beberapa keuntungan besar. Sekarang, jika proyek saya bergantung
-pada proyek Anda, _seharusnya_ aman menggunakan rilis terbaru dengan
-major version yang sama dengan yang saya gunakan saat mengembangkan, selama
-versi minor-nya setidaknya sama dengan saat itu. Dengan kata lain, jika saya bergantung pada
-library Anda pada versi `1.3.7`, maka _seharusnya_ tidak masalah membangunnya
-dengan `1.3.8`, `1.6.1`, atau bahkan `1.3.0`. Versi
-`2.2.4` mungkin tidak akan aman, karena major version-nya
-dinaikkan. Kita dapat melihat contoh semantic versioning pada nomor versi
-Python. Banyak dari Anda mungkin mengetahui bahwa kode Python 2 dan Python
-3 tidak dapat dicampur dengan baik, itulah sebabnya itu merupakan kenaikan versi _major_.
-Demikian pula, kode yang ditulis untuk Python 3.5 mungkin berjalan baik pada Python
-3.7, tetapi mungkin tidak pada 3.4.
+Ini saja sudah memberi beberapa keuntungan besar. Sekarang, jika proyek saya bergantung pada proyek Anda, _seharusnya_ aman memakai rilis terbaru dengan versi major yang sama dengan yang saya pakai saat mengembangkannya, selama versi minor-nya setidaknya sama dengan waktu itu. Dengan kata lain, jika saya bergantung pada library Anda versi `1.3.7`, _seharusnya_ tidak masalah mem-build dengan `1.3.8`, `1.6.1`, atau bahkan `1.3.0`. Versi `2.2.4` mungkin tidak cocok, karena versi major-nya naik. Contoh semantic versioning bisa kita lihat pada nomor versi Python. Banyak dari Anda mungkin tahu bahwa kode Python 2 dan Python 3 tidak mudah dicampur, dan itulah sebabnya versi _major_-nya dinaikkan. Demikian pula, kode yang ditulis untuk Python 3.5 mungkin berjalan baik di Python 3.7, tetapi mungkin tidak di 3.4.
 
-Saat bekerja dengan sistem dependency management, Anda juga mungkin menemukan
-gagasan _lock file_. Lock file hanyalah berkas yang
-mencantumkan versi persis yang _saat ini_ menjadi dependency Anda untuk setiap
-dependency. Biasanya, Anda perlu menjalankan program update secara eksplisit untuk
-melakukan upgrade ke versi baru dependency Anda. Ada banyak alasan
-untuk ini, seperti menghindari kompilasi ulang yang tidak perlu, memiliki build yang reproducible,
-atau tidak memperbarui otomatis ke versi terbaru (yang mungkin
-rusak). Versi ekstrem dari penguncian dependency semacam ini adalah
-_vendoring_, yaitu menyalin semua kode dependency Anda
-ke dalam proyek Anda sendiri. Itu memberi Anda kendali penuh atas setiap perubahan
-padanya, dan memungkinkan Anda memperkenalkan perubahan sendiri, tetapi juga berarti Anda
-harus secara eksplisit menarik setiap pembaruan dari maintainer upstream
-seiring waktu.
+Saat bekerja dengan sistem pengelolaan dependensi, Anda mungkin juga menjumpai konsep _lock file_. Lock file adalah berkas yang mencantumkan versi persis setiap dependensi yang Anda pakai _saat ini_. Biasanya, Anda perlu menjalankan program pembaruan secara eksplisit untuk beralih ke versi dependensi yang lebih baru. Alasannya banyak, misalnya menghindari kompilasi ulang yang tidak perlu, memperoleh build yang reproducible, atau tidak otomatis memperbarui ke versi terbaru (yang mungkin rusak). Bentuk ekstrem penguncian dependensi seperti ini adalah _vendoring_, yaitu menyalin semua kode dependensi ke proyek Anda sendiri. Cara ini memberi Anda kendali penuh atas setiap perubahannya dan memungkinkan Anda menambahkan perubahan sendiri, tetapi juga berarti Anda harus mengambil pembaruan dari maintainer upstream secara eksplisit dari waktu ke waktu.
 
 # Continuous integration systems
 
-Saat Anda mengerjakan proyek yang semakin besar, Anda akan menemukan bahwa sering
-ada tugas tambahan yang harus Anda lakukan setiap kali membuat perubahan.
-Anda mungkin harus mengunggah versi baru dokumentasi, mengunggah versi
-terkompilasi ke suatu tempat, merilis kode ke pypi, menjalankan test suite Anda,
-dan segala macam hal lainnya. Mungkin setiap kali seseorang mengirimkan
-pull request di GitHub, Anda ingin kodenya diperiksa gayanya dan
-Anda ingin beberapa benchmark dijalankan? Ketika kebutuhan semacam ini muncul, saatnya
-melihat continuous integration.
+Ketika mengerjakan proyek yang makin besar, Anda akan mendapati bahwa sering ada tugas tambahan setiap kali Anda membuat perubahan. Anda mungkin harus mengunggah versi baru dokumentasi, mengunggah versi terkompilasi ke suatu tempat, merilis kode ke pypi, menjalankan test suite, dan berbagai hal lain. Mungkin setiap kali seseorang mengirim pull request di GitHub, Anda ingin gaya kodenya diperiksa dan beberapa benchmark dijalankan? Ketika kebutuhan seperti ini muncul, saatnya melihat continuous integration.
 
-Continuous integration, atau CI, adalah istilah payung untuk "hal yang berjalan
-setiap kali kode Anda berubah", dan ada banyak perusahaan di luar sana yang
-menyediakan berbagai jenis CI, sering kali gratis untuk proyek open-source.
-Beberapa yang besar adalah Travis CI, Azure Pipelines, dan GitHub Actions.
-Semuanya bekerja kurang lebih dengan cara yang sama: Anda menambahkan berkas ke repositori Anda
-yang menjelaskan apa yang harus terjadi ketika berbagai hal terjadi pada repositori
-tersebut. Yang sejauh ini paling umum adalah rule seperti "ketika seseorang
-push kode, jalankan test suite". Ketika peristiwa itu terpicu, penyedia CI
-menjalankan satu atau lebih virtual machine, menjalankan perintah dalam
-"resep" Anda, lalu biasanya mencatat hasilnya di suatu tempat. Anda
-dapat mengaturnya agar Anda diberi tahu jika test suite berhenti
-lulus, atau agar badge kecil muncul di repositori Anda selama
-test lulus.
+Continuous integration, atau CI, adalah istilah payung untuk "hal-hal yang berjalan setiap kali kode Anda berubah", dan ada banyak perusahaan yang menyediakan berbagai jenis CI, sering kali gratis untuk proyek open-source. Beberapa yang besar adalah Travis CI, Azure Pipelines, dan GitHub Actions. Semuanya bekerja kurang lebih dengan cara yang sama: Anda menambahkan berkas ke repository yang menjelaskan apa yang harus terjadi ketika berbagai hal terjadi pada repository itu. Yang paling umum adalah aturan seperti "ketika seseorang melakukan push, jalankan test suite". Ketika event itu terjadi, penyedia CI menyiapkan satu (atau lebih) mesin virtual, menjalankan perintah di "resep" Anda, lalu biasanya mencatat hasilnya di suatu tempat. Anda bisa mengaturnya supaya mendapat notifikasi jika test suite tidak lagi lulus, atau supaya muncul badge kecil di repository selama test-nya lulus.
 
-Sebagai contoh sistem CI, situs kelas ini diatur menggunakan GitHub
-Pages. Pages adalah aksi CI yang menjalankan perangkat lunak blog Jekyll pada setiap
-push ke `master` dan menyediakan situs hasil build pada domain GitHub
-tertentu. Ini membuat pembaruan situs web menjadi sangat mudah bagi kami! Kami
-cukup membuat perubahan secara lokal, meng-commit dengan git, lalu push. CI
-menangani sisanya.
+Sebagai contoh sistem CI, situs web kelas ini disiapkan dengan GitHub Pages. Pages adalah aksi CI yang menjalankan software blog Jekyll pada setiap push ke `master` dan menyajikan situs hasil build di domain GitHub tertentu. Memperbarui situs web pun menjadi sangat mudah bagi kami! Kami cukup membuat perubahan secara lokal, melakukan commit dengan git, lalu push. CI mengurus sisanya.
 
-## Sedikit catatan tentang testing
+## Sekilas tentang testing
 
-Sebagian besar proyek perangkat lunak besar dilengkapi dengan "test suite". Anda mungkin sudah
-familiar dengan konsep umum testing, tetapi kami pikir kami akan
-menyebutkan secara singkat beberapa pendekatan testing dan terminologi testing yang
-mungkin Anda temui di lapangan:
+Sebagian besar proyek software besar punya "test suite". Anda mungkin sudah mengenal konsep umum testing, tetapi kami ingin menyebutkan sekilas beberapa pendekatan dan istilah testing yang mungkin Anda temui dalam praktik:
 
  - Test suite: istilah kolektif untuk semua test
- - Unit test: "micro-test" yang menguji fitur tertentu secara terisolasi
- - Integration test: "macro-test" yang menjalankan bagian sistem yang lebih besar
-   untuk memeriksa bahwa berbagai fitur atau komponen bekerja _bersama_.
- - Regression test: test yang mengimplementasikan pola tertentu yang
-   _sebelumnya_ menyebabkan bug untuk memastikan bug tersebut tidak muncul kembali.
- - Mocking: mengganti fungsi, module, atau tipe dengan implementasi
-   palsu untuk menghindari pengujian fungsionalitas yang tidak terkait. Misalnya,
-   Anda mungkin "mem-mock jaringan" atau "mem-mock disk".
+ - Unit test: "mikro-test" yang menguji satu fitur tertentu secara terisolasi
+ - Integration test: "makro-test" yang menjalankan bagian sistem yang lebih besar untuk memeriksa bahwa berbagai fitur atau komponen berfungsi _bersama-sama_.
+ - Regression test: test yang menerapkan pola tertentu yang _sebelumnya_ menyebabkan bug, untuk memastikan bug itu tidak muncul lagi.
+ - Mocking: mengganti fungsi, module, atau tipe dengan implementasi palsu supaya tidak menguji fungsi yang tidak terkait. Misalnya, Anda bisa "me-mock jaringan" atau "me-mock disk".
 
 # Latihan
 
- 1. Sebagian besar makefile menyediakan target bernama `clean`. Target ini tidak dimaksudkan
-    untuk menghasilkan berkas bernama `clean`, tetapi untuk membersihkan berkas
-    apa pun yang dapat dibangun ulang oleh make. Anggap saja sebagai cara untuk "membatalkan" semua
-    langkah build. Implementasikan target `clean` untuk `Makefile` `paper.pdf`
-    di atas. Anda harus membuat target tersebut
-    [phony](https://www.gnu.org/software/make/manual/html_node/Phony-Targets.html).
-    Anda mungkin merasa subperintah [`git
-    ls-files`](https://git-scm.com/docs/git-ls-files) berguna.
-    Sejumlah target make lain yang sangat umum dicantumkan
-    [di sini](https://www.gnu.org/software/make/manual/html_node/Standard-Targets.html#Standard-Targets).
- 2. Lihat berbagai cara menentukan persyaratan versi untuk
-    dependency di [build system
-    Rust](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html).
-    Sebagian besar repositori paket mendukung sintaks serupa. Untuk masing-masing
-    (caret, tilde, wildcard, comparison, dan multiple), coba pikirkan
-    use case di mana jenis persyaratan tersebut masuk akal.
- 3. Git dapat berperan sebagai sistem CI sederhana dengan sendirinya. Di `.git/hooks`
-    di dalam repositori git mana pun, Anda akan menemukan berkas (saat ini tidak aktif)
-    yang dijalankan sebagai skrip ketika aksi tertentu terjadi. Tulis hook
-    [`pre-commit`](https://git-scm.com/docs/githooks#_pre_commit)
-    yang menjalankan `make paper.pdf` dan menolak commit jika perintah `make`
-    gagal. Ini seharusnya mencegah commit apa pun yang memuat versi makalah yang tidak
-    dapat dibangun.
- 4. Siapkan halaman auto-published sederhana menggunakan [GitHub
-    Pages](https://pages.github.com/).
-    Tambahkan [GitHub Action](https://github.com/features/actions) ke
-    repositori untuk menjalankan `shellcheck` pada berkas shell apa pun di
-    repositori tersebut (berikut [salah satu cara
-    melakukannya](https://github.com/marketplace/actions/shellcheck)). Periksa bahwa
-    ini berhasil!
- 5. [Bangun sendiri](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/building-actions)
-    GitHub action untuk menjalankan [`proselint`](https://github.com/amperser/proselint) atau
-    [`write-good`](https://github.com/btford/write-good) pada semua berkas
-    `.md` di repositori. Aktifkan di repositori Anda, dan
-    periksa bahwa ini berhasil dengan mengirimkan pull request yang berisi typo.
+ 1. Sebagian besar makefile menyediakan target bernama `clean`. Tujuannya bukan membuat berkas bernama `clean`, melainkan membersihkan berkas apa pun yang bisa di-build ulang oleh make. Anggap saja sebagai cara untuk "membatalkan" semua langkah build. Implementasikan target `clean` untuk `Makefile` `paper.pdf` di atas. Target itu perlu Anda jadikan [phony](https://www.gnu.org/software/make/manual/html_node/Phony-Targets.html). Subperintah [`git
+    ls-files`](https://git-scm.com/docs/git-ls-files) mungkin berguna. Beberapa target make lain yang sangat umum tercantum [di sini](https://www.gnu.org/software/make/manual/html_node/Standard-Targets.html#Standard-Targets).
+ 2. Lihat berbagai cara menentukan persyaratan versi untuk dependensi di [build system Rust](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html). Sebagian besar repository paket mendukung sintaks serupa. Untuk masing-masing (caret, tilde, wildcard, perbandingan, dan multiple), coba temukan contoh kasus ketika jenis persyaratan itu masuk akal.
+ 3. Git sendiri bisa berperan sebagai sistem CI sederhana. Di `.git/hooks` di dalam repository git mana pun, Anda akan menemukan berkas (yang saat ini tidak aktif) yang dijalankan sebagai skrip ketika aksi tertentu terjadi. Tulis hook [`pre-commit`](https://git-scm.com/docs/githooks#_pre_commit) yang menjalankan `make paper.pdf` dan menolak commit jika perintah `make` gagal. Ini seharusnya mencegah commit mana pun memuat versi paper yang tidak bisa di-build.
+ 4. Siapkan halaman sederhana yang terpublikasi otomatis dengan [GitHub Pages](https://pages.github.com/). Tambahkan [GitHub Action](https://github.com/features/actions) ke repository untuk menjalankan `shellcheck` pada semua berkas shell di repository itu (ini [salah satu caranya](https://github.com/marketplace/actions/shellcheck)). Periksa bahwa semuanya berfungsi!
+ 5. [Buat sendiri](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/building-actions) GitHub action untuk menjalankan [`proselint`](https://github.com/amperser/proselint) atau [`write-good`](https://github.com/btford/write-good) pada semua berkas `.md` di repository. Aktifkan di repository Anda, lalu periksa bahwa action itu berfungsi dengan membuat pull request yang memuat salah ketik.

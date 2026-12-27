@@ -15,4 +15,4 @@ permalink: /id/past/
 {% endfor %}
 </ul>
 
-Kuliah setiap tahun sepenuhnya mandiri. Kami menyarankan memulai dengan versi materi yang paling baru. Ada variasi topik yang dibahas dari tahun ke tahun, sehingga kami tetap menyediakan catatan dan video untuk versi kursus sebelumnya.
+Kuliah setiap tahun berdiri sendiri sepenuhnya. Kami menyarankan mulai dari versi materi yang terbaru. Topik yang dibahas berbeda dari tahun ke tahun, jadi catatan dan video versi sebelumnya tetap kami sediakan.

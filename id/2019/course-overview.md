@@ -13,28 +13,16 @@ permalink: /id/2019/course-overview/
 
 # Motivasi
 
-Kelas ini tentang tool [hacker](https://en.wikipedia.org/wiki/Hacker_culture),
-bukan tool [hacker](https://en.wikipedia.org/wiki/Security_hacker).
+Kelas ini membahas tool [hacker](https://en.wikipedia.org/wiki/Hacker_culture), bukan tool [hacker](https://en.wikipedia.org/wiki/Security_hacker).
 
-Kelas MIT tidak membahas konten ini secara detail. Sangat bermanfaat
-untuk mahir dengan tool Anda: ini akan menghemat banyak waktu Anda (dan waktu
-pengembaliannya sangat singkat).
+Kelas-kelas di MIT tidak membahas materi ini secara terperinci. Mahir memakai tool sangat bermanfaat: waktu yang dihemat banyak, dan hasilnya cepat terasa.
 
-Kami ingin mengajarkan kepada Anda tool baru, cara memanfaatkan tool Anda sebaik mungkin, cara
-menyesuaikan tool Anda, dan cara memperluas tool Anda.
+Kami ingin mengajarkan tool baru, cara memaksimalkan tool Anda, cara menyesuaikannya, dan cara memperluasnya.
 
 # Struktur kelas
 
-Kami memiliki 6 kuliah yang mencakup [berbagai topik](/2019/). Kami memiliki catatan
-kuliah daring, tetapi akan ada banyak materi yang dibahas di kelas (misalnya dalam
-bentuk demo) yang mungkin tidak ada dalam catatan. Kami akan merekam kuliah.
+Ada 6 kuliah yang membahas [beragam topik](/2019/). Catatan kuliah tersedia daring, tetapi banyak materi yang dibahas di kelas (misalnya dalam bentuk demo) mungkin tidak ada di catatan. Kami akan merekam kuliah.
 
-Setiap kelas dibagi menjadi dua kuliah berdurasi 50 menit dengan jeda 10 menit di
-antaranya. Kuliah sebagian besar berupa demonstrasi langsung yang diikuti latihan
-hands-on. Kami mungkin memiliki sedikit waktu di akhir setiap kelas untuk mulai
-mengerjakan latihan dalam suasana seperti office hours.
+Setiap kelas dibagi menjadi dua kuliah berdurasi 50 menit dengan jeda 10 menit di antaranya. Kuliah sebagian besar berupa demo langsung diikuti latihan praktik. Di akhir setiap kelas mungkin ada sedikit waktu untuk mulai mengerjakan latihan dengan gaya jam konsultasi.
 
-Untuk memanfaatkan kelas ini sebaik mungkin, Anda sebaiknya mengerjakan semua latihan
-sendiri. Kami akan menginspirasi Anda untuk mempelajari lebih lanjut tentang tool Anda, dan kami akan menunjukkan
-apa yang mungkin serta membahas beberapa dasar secara detail, tetapi kami tidak dapat mengajarkan
-semuanya dalam waktu yang kami miliki.
+Supaya manfaat kelas ini maksimal, kerjakan semua latihannya sendiri. Kami akan mendorong Anda mempelajari lebih banyak tentang tool Anda, menunjukkan apa saja yang mungkin dilakukan, dan membahas beberapa dasarnya secara terperinci, tetapi kami tidak bisa mengajarkan semuanya dalam waktu yang tersedia.

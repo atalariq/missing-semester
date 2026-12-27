@@ -1,6 +1,6 @@
 ---
 layout: lecture-id
-title: "OS Customization"
+title: "Kustomisasi OS"
 presenter: Anish
 date: 2019-01-29
 order: 3
@@ -12,81 +12,60 @@ lang: id
 permalink: /id/2019/os-customization/
 ---
 
-Ada banyak yang dapat Anda lakukan untuk menyesuaikan sistem operasi Anda di luar apa yang
-tersedia di menu pengaturan.
+Ada banyak hal yang bisa Anda lakukan untuk menyesuaikan sistem operasi, melebihi apa yang tersedia di menu pengaturan.
 
-# Pemetaan ulang keyboard
+# Memetakan ulang keyboard
 
-Keyboard Anda mungkin memiliki tombol yang tidak banyak Anda gunakan. Daripada
-memiliki tombol yang tidak berguna, Anda dapat memetakannya ulang untuk melakukan hal yang berguna.
+Keyboard Anda mungkin punya tombol yang jarang dipakai. Daripada membiarkan tombol yang tidak berguna, Anda bisa memetakannya ulang untuk hal yang berguna.
 
 ## Memetakan ulang ke tombol lain
 
-Hal paling sederhana adalah memetakan tombol ke tombol lain. Misalnya, jika Anda tidak
-banyak menggunakan tombol caps lock, maka Anda dapat memetakannya ke sesuatu yang lebih
-berguna. Jika Anda pengguna Vim, misalnya, Anda mungkin ingin memetakan caps lock
-ke escape.
+Yang paling sederhana adalah memetakan ulang tombol ke tombol lain. Misalnya, jika jarang memakai tombol caps lock, Anda bisa memetakannya ke sesuatu yang lebih berguna. Pengguna Vim, contohnya, mungkin ingin memetakan caps lock ke escape.
 
-Di macOS, Anda dapat melakukan beberapa pemetaan ulang melalui pengaturan Keyboard di System
-Preferences; untuk pemetaan yang lebih rumit, Anda memerlukan perangkat lunak khusus.
+Di macOS, beberapa pemetaan ulang bisa dilakukan lewat pengaturan Keyboard di System Preferences; untuk pemetaan yang lebih rumit, Anda memerlukan software khusus.
 
-## Memetakan ulang ke perintah arbitrer
+## Memetakan ulang ke perintah apa pun
 
-Anda tidak hanya harus memetakan tombol ke tombol lain: ada tool yang memungkinkan
-Anda memetakan tombol (atau kombinasi tombol) ke perintah arbitrer. Misalnya,
-Anda dapat membuat command-shift-t membuka jendela terminal baru.
+Anda tidak hanya bisa memetakan tombol ke tombol lain: ada tool yang memungkinkan Anda memetakan tombol (atau kombinasi tombol) ke perintah apa pun. Misalnya, Anda bisa membuat command-shift-t membuka window terminal baru.
 
-# Menyesuaikan pengaturan OS tersembunyi
+# Menyesuaikan pengaturan OS yang tersembunyi
 
 ## macOS
 
-macOS mengekspos banyak pengaturan berguna melalui perintah `defaults`. Misalnya,
-Anda dapat membuat ikon Dock aplikasi tersembunyi menjadi transparan:
+macOS menyediakan banyak pengaturan berguna lewat perintah `defaults`. Misalnya, Anda bisa membuat ikon Dock dari aplikasi yang disembunyikan menjadi tembus pandang:
 
 ```shell
 defaults write com.apple.dock showhidden -bool true
 ```
 
-Tidak ada satu daftar tunggal semua pengaturan yang mungkin, tetapi Anda dapat menemukan daftar
-kustomisasi spesifik secara daring, seperti
-[.macos](https://github.com/mathiasbynens/dotfiles/blob/master/.macos) milik Mathias Bynens.
+Tidak ada satu daftar yang memuat semua pengaturan yang mungkin, tetapi daftar kustomisasi tertentu bisa ditemukan di internet, seperti [.macos](https://github.com/mathiasbynens/dotfiles/blob/master/.macos) milik Mathias Bynens.
 
-# Manajemen window
+# Pengelolaan window
 
 ## Tiling window management
 
-[Tiling window management](https://en.wikipedia.org/wiki/Tiling_window_manager)
-adalah salah satu pendekatan manajemen window, di mana Anda menata window ke dalam
-frame yang tidak tumpang tindih. Jika Anda menggunakan sistem operasi berbasis Linux, Anda dapat
-memasang tiling window manager; jika Anda menggunakan sesuatu seperti Windows atau
-macOS, Anda dapat memasang aplikasi yang memungkinkan Anda mendekati perilaku ini.
+[Tiling window management](https://en.wikipedia.org/wiki/Tiling_window_manager) adalah salah satu pendekatan pengelolaan window, yaitu menata window ke dalam frame yang tidak saling menutupi. Di sistem operasi berbasis Linux, Anda bisa memasang tiling window manager; di Windows atau macOS, Anda bisa memasang aplikasi yang memberi perilaku mendekati itu.
 
-## Manajemen layar
+## Pengelolaan layar
 
-Anda dapat menyiapkan keyboard shortcut untuk membantu Anda memanipulasi window di berbagai
-layar.
+Anda bisa menyiapkan shortcut keyboard untuk membantu memanipulasi window di beberapa layar.
 
-## Layout
+## Tata letak
 
-Jika ada cara spesifik Anda menata window di layar, alih-alih
-"mengeksekusi" layout itu secara manual, Anda dapat menuliskannya sebagai skrip, sehingga membuat instansiasi
-layout menjadi mudah.
+Jika ada cara tertentu Anda menata window di layar, daripada "menjalankan" tata letak itu secara manual, Anda bisa membuat skripnya, sehingga menerapkan tata letak itu menjadi sangat mudah.
 
-# Sumber daya
+# Sumber belajar
 
-- [Hammerspoon](https://www.hammerspoon.org/) - otomasi desktop macOS
+- [Hammerspoon](https://www.hammerspoon.org/) - otomatisasi desktop macOS
 - [Rectangle](https://rectangleapp.com/) - window manager macOS
 - [Karabiner](https://karabiner-elements.pqrs.org/) - pemetaan ulang keyboard macOS yang canggih
-- [r/unixporn](https://www.reddit.com/r/unixporn/) - tangkapan layar dan
-dokumentasi konfigurasi mewah orang lain
+- [r/unixporn](https://www.reddit.com/r/unixporn/) - screenshot dan dokumentasi konfigurasi keren milik orang lain
 
 # Latihan
 
-1. Cari tahu cara memetakan ulang tombol Caps Lock Anda ke sesuatu yang lebih sering Anda gunakan
-   (seperti Escape atau Ctrl atau Backspace).
+1. Cari tahu cara memetakan ulang tombol Caps Lock ke sesuatu yang lebih sering Anda pakai (seperti Escape, Ctrl, atau Backspace).
 
-1. Buat keyboard shortcut global kustom untuk membuka jendela terminal baru atau
-   jendela browser baru.
+1. Buat shortcut keyboard global kustom untuk membuka window terminal baru atau window browser baru.
 
 {% comment %}
 

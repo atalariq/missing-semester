@@ -2,7 +2,7 @@
 layout: lecture-id
 title: "Command-line Environment"
 description: >
-  Pelajari job control, terminal multiplexer, dotfiles, dan mesin jarak jauh dengan SSH.
+  Pelajari job control, terminal multiplexer, dotfile, dan mesin jarak jauh dengan SSH.
 thumbnail: /static/assets/thumbnails/2020/lec5.png
 date: 2020-01-21
 ready: true
@@ -13,24 +13,22 @@ lang: id
 permalink: /id/2020/command-line/
 ---
 
-Pada kuliah ini kita akan membahas beberapa cara untuk meningkatkan alur kerja Anda saat menggunakan shell. Kita sudah bekerja dengan shell cukup lama, tetapi kita terutama berfokus pada mengeksekusi berbagai perintah. Sekarang kita akan melihat cara menjalankan beberapa proses sekaligus sambil melacaknya, cara menghentikan atau menjeda proses tertentu dan cara membuat proses berjalan di latar belakang.
+Di kuliah ini kita akan membahas beberapa cara memperbaiki alur kerja saat memakai shell. Kita sudah cukup lama bekerja dengan shell, tetapi sejauh ini lebih banyak berfokus menjalankan berbagai perintah. Sekarang kita akan melihat cara menjalankan beberapa proses sekaligus sambil tetap memantaunya, cara menghentikan atau menjeda proses tertentu, dan cara menjalankan proses di latar belakang.
 
-Kita juga akan mempelajari berbagai cara meningkatkan shell dan tool Anda, dengan mendefinisikan alias dan mengonfigurasinya menggunakan dotfiles. Keduanya dapat membantu Anda menghemat waktu, misalnya dengan menggunakan konfigurasi yang sama di semua mesin Anda tanpa harus mengetik perintah panjang. Kita akan melihat cara bekerja dengan mesin jarak jauh menggunakan SSH.
+Kita juga akan mempelajari berbagai cara menyempurnakan shell dan tool lain, dengan mendefinisikan alias dan mengonfigurasinya lewat dotfile. Keduanya bisa menghemat waktu, misalnya dengan memakai konfigurasi yang sama di semua mesin tanpa harus mengetik perintah panjang. Kita juga akan melihat cara bekerja dengan mesin jarak jauh memakai SSH.
 
 
 # Job Control
 
-Dalam beberapa kasus Anda perlu menginterupsi sebuah job saat sedang dieksekusi, misalnya jika sebuah perintah terlalu lama selesai (seperti `find` dengan struktur direktori yang sangat besar untuk ditelusuri).
-Sebagian besar waktu, Anda dapat menekan `Ctrl-C` dan perintah tersebut akan berhenti.
-Tetapi bagaimana ini sebenarnya bekerja dan mengapa kadang gagal menghentikan prosesnya?
+Kadang Anda perlu menginterupsi job yang sedang berjalan, misalnya jika sebuah perintah terlalu lama selesai (seperti `find` yang harus menelusuri struktur direktori sangat besar). Biasanya Anda cukup menekan `Ctrl-C` dan perintahnya akan berhenti. Namun, bagaimana sebenarnya cara kerjanya, dan mengapa kadang prosesnya tidak berhenti?
 
-## Menghentikan proses
+## Mematikan proses
 
-Shell Anda menggunakan mekanisme komunikasi UNIX yang disebut _signal_ untuk mengomunikasikan informasi ke proses. Ketika sebuah proses menerima sinyal, proses menghentikan eksekusinya, menangani sinyal tersebut dan berpotensi mengubah alur eksekusi berdasarkan informasi yang dibawa sinyal. Karena alasan ini, sinyal adalah _software interrupt_.
+Shell memakai mekanisme komunikasi UNIX yang disebut _sinyal_ untuk menyampaikan informasi ke proses. Saat menerima sinyal, proses menghentikan eksekusinya, menangani sinyal itu, dan mungkin mengubah alur eksekusi berdasarkan informasi yang dibawanya. Karena itu, sinyal adalah _software interrupt_.
 
-Dalam kasus kita, ketika mengetik `Ctrl-C` ini memicu shell untuk mengirimkan sinyal `SIGINT` ke proses.
+Dalam kasus kita, mengetik `Ctrl-C` membuat shell mengirim sinyal `SIGINT` ke proses.
 
-Berikut contoh minimal program Python yang menangkap `SIGINT` dan mengabaikannya, sehingga tidak lagi berhenti. Untuk mematikan program ini kita sekarang dapat menggunakan sinyal `SIGQUIT`, dengan mengetik `Ctrl-\`.
+Berikut contoh minimal program Python yang menangkap `SIGINT` dan mengabaikannya, sehingga tidak lagi berhenti. Untuk menghentikan program ini, kita bisa memakai sinyal `SIGQUIT` dengan mengetik `Ctrl-\`.
 
 ```python
 #!/usr/bin/env python
@@ -47,7 +45,7 @@ while True:
     i += 1
 ```
 
-Berikut yang terjadi jika kita mengirim `SIGINT` dua kali ke program ini, diikuti `SIGQUIT`. Perhatikan bahwa `^` adalah cara `Ctrl` ditampilkan ketika diketik di terminal.
+Inilah yang terjadi jika kita mengirim `SIGINT` dua kali ke program ini, lalu `SIGQUIT`. Perhatikan bahwa `^` adalah cara terminal menampilkan `Ctrl`.
 
 ```
 $ python sigint.py
@@ -58,27 +56,21 @@ I got a SIGINT, but I am not stopping
 30^\[1]    39913 quit       python sigint.py
 ```
 
-Meskipun `SIGINT` dan `SIGQUIT` keduanya biasanya terkait dengan permintaan yang berhubungan dengan terminal, sinyal yang lebih generik untuk meminta proses keluar secara graceful adalah sinyal `SIGTERM`.
-Untuk mengirim sinyal ini kita dapat menggunakan perintah [`kill`](https://www.man7.org/linux/man-pages/man1/kill.1.html), dengan sintaks `kill -TERM <PID>`.
+`SIGINT` dan `SIGQUIT` biasanya terkait dengan permintaan dari terminal, sedangkan sinyal yang lebih umum untuk meminta proses keluar dengan rapi adalah `SIGTERM`. Untuk mengirim sinyal ini, kita bisa memakai perintah [`kill`](https://www.man7.org/linux/man-pages/man1/kill.1.html) dengan sintaks `kill -TERM <PID>`.
 
-## Menjeda dan mem-background proses
+## Menjeda proses dan menjalankannya di latar belakang
 
-Sinyal dapat melakukan hal lain selain mematikan proses. Misalnya, `SIGSTOP` menjeda sebuah proses. Di terminal, mengetik `Ctrl-Z` akan memicu shell mengirim sinyal `SIGTSTP`, singkatan dari Terminal Stop (yakni versi terminal dari `SIGSTOP`).
+Sinyal bisa melakukan hal lain selain menghentikan proses. Misalnya, `SIGSTOP` menjeda proses. Di terminal, mengetik `Ctrl-Z` membuat shell mengirim sinyal `SIGTSTP`, singkatan dari Terminal Stop (yaitu versi terminal dari `SIGSTOP`).
 
-Kita kemudian dapat melanjutkan job yang dijeda tersebut di foreground atau di background menggunakan [`fg`](https://www.man7.org/linux/man-pages/man1/fg.1p.html) atau [`bg`](https://man7.org/linux/man-pages/man1/bg.1p.html), masing-masing.
+Setelah itu, kita bisa melanjutkan job yang dijeda di latar depan atau latar belakang, masing-masing dengan [`fg`](https://www.man7.org/linux/man-pages/man1/fg.1p.html) atau [`bg`](https://man7.org/linux/man-pages/man1/bg.1p.html).
 
-Perintah [`jobs`](https://www.man7.org/linux/man-pages/man1/jobs.1p.html) mencantumkan job yang belum selesai yang terkait dengan sesi terminal saat ini.
-Anda dapat merujuk job tersebut menggunakan pid-nya (Anda dapat menggunakan [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) untuk mengetahuinya).
-Lebih intuitif, Anda juga dapat merujuk sebuah proses menggunakan simbol persen diikuti nomor job-nya (ditampilkan oleh `jobs`). Untuk merujuk job terakhir yang di-background Anda dapat menggunakan parameter khusus `$!`.
+Perintah [`jobs`](https://www.man7.org/linux/man-pages/man1/jobs.1p.html) menampilkan job yang belum selesai di sesi terminal saat ini. Anda bisa merujuk job itu dengan pid-nya (gunakan [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) untuk mencarinya). Cara yang lebih intuitif adalah merujuk proses dengan simbol persen diikuti nomor job-nya (yang ditampilkan oleh `jobs`). Untuk merujuk job terakhir yang dijalankan di latar belakang, Anda bisa memakai parameter khusus `$!`.
 
-Satu hal lagi yang perlu diketahui adalah sufiks `&` pada sebuah perintah akan menjalankan perintah tersebut di background, mengembalikan prompt kepada Anda, meskipun perintah itu tetap menggunakan STDOUT shell yang bisa mengganggu (gunakan shell redirection dalam kasus itu).
+Satu hal lagi yang perlu diketahui: akhiran `&` pada perintah akan menjalankannya di latar belakang dan mengembalikan prompt kepada Anda, meskipun perintah itu tetap memakai STDOUT milik shell, yang bisa mengganggu (gunakan redirection shell untuk mengatasinya).
 
-Untuk mem-background program yang sudah berjalan Anda dapat melakukan `Ctrl-Z` diikuti `bg`.
-Perhatikan bahwa proses yang di-background masih merupakan child process dari terminal Anda dan akan mati jika Anda menutup terminal (ini akan mengirim sinyal lain, `SIGHUP`).
-Untuk mencegah hal itu terjadi Anda dapat menjalankan program dengan [`nohup`](https://www.man7.org/linux/man-pages/man1/nohup.1.html) (wrapper untuk mengabaikan `SIGHUP`), atau menggunakan `disown` jika proses sudah dimulai.
-Alternatifnya, Anda dapat menggunakan terminal multiplexer seperti yang akan kita lihat pada bagian berikutnya.
+Untuk memindahkan program yang sudah berjalan ke latar belakang, tekan `Ctrl-Z` lalu jalankan `bg`. Perhatikan bahwa proses di latar belakang tetap merupakan proses anak dari terminal Anda dan akan mati jika terminal ditutup (yang akan mengirim sinyal lain lagi, `SIGHUP`). Untuk mencegahnya, Anda bisa menjalankan program dengan [`nohup`](https://www.man7.org/linux/man-pages/man1/nohup.1.html) (wrapper untuk mengabaikan `SIGHUP`), atau memakai `disown` jika prosesnya sudah berjalan. Alternatif lain adalah memakai terminal multiplexer, yang akan kita lihat di bagian berikutnya.
 
-Berikut adalah contoh sesi untuk memamerkan beberapa konsep tersebut.
+Berikut contoh sesi yang memperlihatkan beberapa konsep tadi.
 
 ```
 $ sleep 1000
@@ -125,56 +117,48 @@ $ jobs
 
 ```
 
-Sinyal khusus adalah `SIGKILL` karena sinyal ini tidak dapat ditangkap oleh proses dan akan selalu menghentikannya segera. Namun, sinyal ini dapat menimbulkan efek samping buruk seperti meninggalkan child process yang yatim.
+Sinyal khusus lainnya adalah `SIGKILL`, karena tidak bisa ditangkap oleh proses dan selalu langsung menghentikannya. Namun, efek sampingnya bisa buruk, misalnya meninggalkan proses anak yang yatim (orphan).
 
-Anda dapat mempelajari lebih lanjut tentang sinyal-sinyal ini dan sinyal lainnya [di sini](https://en.wikipedia.org/wiki/Signal_(IPC)) atau dengan mengetik [`man signal`](https://www.man7.org/linux/man-pages/man7/signal.7.html) atau `kill -l`.
+Anda bisa mempelajari sinyal ini dan sinyal lainnya lebih lanjut [di sini](https://en.wikipedia.org/wiki/Signal_(IPC)) atau dengan mengetik [`man signal`](https://www.man7.org/linux/man-pages/man7/signal.7.html) atau `kill -l`.
 
 
 # Terminal Multiplexers
 
-Saat menggunakan command line interface Anda akan sering ingin menjalankan lebih dari satu hal sekaligus.
-Misalnya, Anda mungkin ingin menjalankan editor dan program Anda secara berdampingan.
-Meskipun hal ini dapat dicapai dengan membuka jendela terminal baru, menggunakan terminal multiplexer adalah solusi yang lebih serbaguna.
+Saat memakai antarmuka command-line, Anda sering ingin menjalankan lebih dari satu hal sekaligus. Misalnya, editor dan program Anda berdampingan. Ini memang bisa dilakukan dengan membuka jendela terminal baru, tetapi terminal multiplexer adalah solusi yang lebih serbaguna.
 
-Terminal multiplexer seperti [`tmux`](https://www.man7.org/linux/man-pages/man1/tmux.1.html) memungkinkan Anda memultipleks jendela terminal menggunakan pane dan tab sehingga Anda dapat berinteraksi dengan beberapa sesi shell.
-Selain itu, terminal multiplexer memungkinkan Anda melepas sesi terminal saat ini dan menghubungkannya kembali di waktu lain.
-Ini dapat membuat alur kerja Anda jauh lebih baik saat bekerja dengan mesin jarak jauh karena menghindari kebutuhan menggunakan `nohup` dan trik serupa.
+Terminal multiplexer seperti [`tmux`](https://www.man7.org/linux/man-pages/man1/tmux.1.html) memungkinkan Anda membagi jendela terminal dengan pane dan tab sehingga bisa berinteraksi dengan beberapa sesi shell. Selain itu, sesi terminal bisa dilepas (detach) dan disambungkan kembali (reattach) di lain waktu. Ini sangat memudahkan saat bekerja dengan mesin jarak jauh karena Anda tidak perlu memakai `nohup` dan trik serupa.
 
-Terminal multiplexer paling populer saat ini adalah [`tmux`](https://www.man7.org/linux/man-pages/man1/tmux.1.html). `tmux` sangat dapat dikonfigurasi dan dengan menggunakan keybinding terkait Anda dapat membuat beberapa tab dan pane serta bernavigasi di antaranya dengan cepat.
+Terminal multiplexer paling populer saat ini adalah [`tmux`](https://www.man7.org/linux/man-pages/man1/tmux.1.html). `tmux` sangat bisa dikonfigurasi, dan dengan keybinding-nya Anda bisa membuat banyak tab dan pane serta berpindah di antaranya dengan cepat.
 
-`tmux` mengharapkan Anda mengetahui keybinding-nya, dan semuanya berbentuk `<C-b> x` yang berarti (1) tekan `Ctrl+b`, (2) lepaskan `Ctrl+b`, lalu (3) tekan `x`. `tmux` memiliki hierarki objek berikut:
-- **Sessions** - sebuah session adalah workspace independen dengan satu atau lebih window
+`tmux` mengharuskan Anda mengetahui keybinding-nya, yang semuanya berbentuk `<C-b> x`, artinya: (1) tekan `Ctrl+b`, (2) lepaskan `Ctrl+b`, lalu (3) tekan `x`. `tmux` punya hierarki objek berikut:
+- **Session** - session adalah ruang kerja independen dengan satu atau beberapa window
     + `tmux` memulai session baru.
-    + `tmux new -s NAME` memulainya dengan nama tersebut.
-    + `tmux ls` mencantumkan session saat ini
-    + Di dalam `tmux` mengetik `<C-b> d` melepas session saat ini
-    + `tmux a` menghubungkan session terakhir. Anda dapat menggunakan flag `-t` untuk menentukan yang mana
+    + `tmux new -s NAME` memulainya dengan nama itu.
+    + `tmux ls` menampilkan daftar session saat ini
+    + Di dalam `tmux`, mengetik `<C-b> d` melepaskan session saat ini
+    + `tmux a` menyambungkan ke session terakhir. Anda bisa memakai flag `-t` untuk menentukan session yang mana
 
-- **Windows** - Setara dengan tab di editor atau browser, window adalah bagian yang terpisah secara visual dari session yang sama
-    + `<C-b> c` Membuat window baru. Untuk menutupnya Anda cukup mengakhiri shell dengan `<C-d>`
-    + `<C-b> N` Pindah ke window ke-_N_. Perhatikan window diberi nomor
-    + `<C-b> p` Pindah ke window sebelumnya
-    + `<C-b> n` Pindah ke window berikutnya
-    + `<C-b> ,` Mengganti nama window saat ini
-    + `<C-b> w` Mencantumkan window saat ini
+- **Window** - setara dengan tab di editor atau browser, yaitu bagian yang terpisah secara visual dari session yang sama
+    + `<C-b> c` membuat window baru. Untuk menutupnya, cukup akhiri shell-nya dengan `<C-d>`
+    + `<C-b> N` pergi ke window ke-_N_. Perhatikan bahwa window diberi nomor
+    + `<C-b> p` pergi ke window sebelumnya
+    + `<C-b> n` pergi ke window berikutnya
+    + `<C-b> ,` mengganti nama window saat ini
+    + `<C-b> w` menampilkan daftar window saat ini
 
-- **Panes** - Seperti split di vim, pane memungkinkan Anda memiliki beberapa shell dalam tampilan visual yang sama.
-    + `<C-b> "` Membagi pane saat ini secara horizontal
-    + `<C-b> %` Membagi pane saat ini secara vertikal
-    + `<C-b> <direction>` Pindah ke pane pada _direction_ yang ditentukan. Direction di sini berarti tombol panah.
-    + `<C-b> z` Mengaktifkan/mematikan zoom untuk pane saat ini
-    + `<C-b> [` Mulai scrollback. Anda kemudian dapat menekan `<space>` untuk memulai seleksi dan `<enter>` untuk menyalin seleksi tersebut.
-    + `<C-b> <space>` Berputar melalui pengaturan pane.
+- **Pane** - seperti split di vim, pane memungkinkan beberapa shell berada di tampilan yang sama.
+    + `<C-b> "` membagi pane saat ini secara horizontal
+    + `<C-b> %` membagi pane saat ini secara vertikal
+    + `<C-b> <direction>` pindah ke pane di _arah_ yang ditentukan. Arah di sini berarti tombol panah.
+    + `<C-b> z` mengaktifkan/menonaktifkan zoom untuk pane saat ini
+    + `<C-b> [` memulai scrollback. Setelah itu, Anda bisa menekan `<space>` untuk mulai memilih dan `<enter>` untuk menyalin pilihan itu.
+    + `<C-b> <space>` berganti-ganti susunan pane.
 
-Untuk bacaan lebih lanjut,
-[di sini](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/) ada tutorial singkat tentang `tmux` dan [ini](https://linuxcommand.org/lc3_adv_termmux.php) memiliki penjelasan yang lebih terperinci yang juga membahas perintah `screen` yang asli. Anda mungkin juga ingin membiasakan diri dengan [`screen`](https://www.man7.org/linux/man-pages/man1/screen.1.html), karena tool ini terpasang di sebagian besar sistem UNIX.
+Untuk bacaan lebih lanjut, [di sini](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/) ada tutorial singkat tentang `tmux`, dan [ini](https://linuxcommand.org/lc3_adv_termmux.php) memuat penjelasan lebih terperinci yang mencakup perintah `screen` aslinya. Anda mungkin juga ingin mengenal [`screen`](https://www.man7.org/linux/man-pages/man1/screen.1.html), karena sudah terpasang di sebagian besar sistem UNIX.
 
 # Aliases
 
-Mengetik perintah panjang yang melibatkan banyak flag atau opsi verbose bisa melelahkan.
-Karena alasan ini, sebagian besar shell mendukung _aliasing_.
-Shell alias adalah bentuk singkat untuk perintah lain yang akan diganti otomatis oleh shell Anda.
-Misalnya, alias di bash memiliki struktur berikut:
+Mengetik perintah panjang dengan banyak flag atau opsi panjang bisa melelahkan. Karena itu, sebagian besar shell mendukung _alias_. Alias shell adalah bentuk singkat dari perintah lain yang otomatis digantikan oleh shell. Misalnya, alias di bash punya struktur berikut:
 
 ```bash
 alias alias_name="command_to_alias arg1 arg2"
@@ -182,7 +166,7 @@ alias alias_name="command_to_alias arg1 arg2"
 
 Perhatikan bahwa tidak ada spasi di sekitar tanda sama dengan `=`, karena [`alias`](https://www.man7.org/linux/man-pages/man1/alias.1p.html) adalah perintah shell yang menerima satu argumen.
 
-Alias memiliki banyak fitur praktis:
+Alias punya banyak kegunaan praktis:
 
 ```bash
 # Make shorthands for common flags
@@ -215,25 +199,18 @@ alias ll
 # Will print ll='ls -lh'
 ```
 
-Perhatikan bahwa alias tidak bertahan antar sesi shell secara default.
-Untuk membuat alias bertahan Anda perlu menyertakannya dalam berkas startup shell, seperti `.bashrc` atau `.zshrc`, yang akan kami perkenalkan pada bagian berikutnya.
+Perhatikan bahwa secara default alias tidak bertahan antar-sesi shell. Supaya menetap, alias perlu ditulis di berkas startup shell seperti `.bashrc` atau `.zshrc`, yang akan kita bahas di bagian berikutnya.
 
 
 # Dotfiles
 
-Banyak program dikonfigurasi menggunakan berkas teks biasa yang dikenal sebagai _dotfiles_
-(karena nama berkasnya dimulai dengan `.`, misalnya `~/.vimrc`, sehingga berkas tersebut
-tersembunyi dari pencantuman direktori `ls` secara default).
+Banyak program dikonfigurasi dengan berkas teks biasa yang disebut _dotfile_ (karena nama berkasnya diawali `.`, misalnya `~/.vimrc`, sehingga secara default tersembunyi dari daftar direktori `ls`).
 
-Shell adalah salah satu contoh program yang dikonfigurasi dengan berkas semacam itu. Saat startup, shell Anda akan membaca banyak berkas untuk memuat konfigurasinya.
-Bergantung pada shell-nya, apakah Anda memulai sesi login dan/atau interaktif, keseluruhan proses bisa cukup kompleks.
-[Di sini](https://web.archive.org/web/20260329133158/https://blog.flowblok.id.au/2013-02/shell-startup-scripts.html) ada sumber yang sangat baik tentang topik ini.
+Shell adalah salah satu contoh program yang dikonfigurasi dengan berkas seperti ini. Saat dimulai, shell membaca banyak berkas untuk memuat konfigurasinya. Tergantung shell-nya dan apakah sesinya login dan/atau interaktif, keseluruhan prosesnya bisa cukup rumit. [Di sini](https://web.archive.org/web/20260329133158/https://blog.flowblok.id.au/2013-02/shell-startup-scripts.html) ada sumber yang sangat bagus tentang topik ini.
 
-Untuk `bash`, mengedit `.bashrc` atau `.bash_profile` Anda akan berfungsi di sebagian besar sistem.
-Di sini Anda dapat menyertakan perintah yang ingin Anda jalankan saat startup, seperti alias yang baru kami jelaskan atau modifikasi pada environment variable `PATH` Anda.
-Bahkan, banyak program akan meminta Anda menyertakan baris seperti `export PATH="$PATH:/path/to/program/bin"` di berkas konfigurasi shell Anda agar binary-nya dapat ditemukan.
+Untuk `bash`, mengedit `.bashrc` atau `.bash_profile` akan berfungsi di sebagian besar sistem. Di sini Anda bisa menuliskan perintah yang ingin dijalankan saat startup, seperti alias yang baru kita bahas atau perubahan pada environment variable `PATH`. Bahkan, banyak program akan meminta Anda menambahkan baris seperti `export PATH="$PATH:/path/to/program/bin"` ke berkas konfigurasi shell supaya binary-nya bisa ditemukan.
 
-Beberapa contoh lain tool yang dapat dikonfigurasi melalui dotfiles adalah:
+Beberapa contoh tool lain yang bisa dikonfigurasi lewat dotfile:
 
 - `bash` - `~/.bashrc`, `~/.bash_profile`
 - `git` - `~/.gitconfig`
@@ -241,45 +218,23 @@ Beberapa contoh lain tool yang dapat dikonfigurasi melalui dotfiles adalah:
 - `ssh` - `~/.ssh/config`
 - `tmux` - `~/.tmux.conf`
 
-Bagaimana Anda sebaiknya mengorganisasi dotfiles Anda? Dotfiles sebaiknya berada di foldernya sendiri,
-di bawah version control, dan **symlink** ke tempatnya menggunakan sebuah skrip. Ini memiliki
-manfaat:
+Bagaimana sebaiknya Anda menata dotfile? Dotfile sebaiknya berada di foldernya sendiri, di bawah version control, dan di-**symlink** ke tempatnya memakai skrip. Keuntungannya:
 
-- **Pemasangan mudah**: jika Anda login ke mesin baru, menerapkan
-kustomisasi Anda hanya akan memakan waktu satu menit.
-- **Portabilitas**: tool Anda akan bekerja dengan cara yang sama di mana pun.
-- **Sinkronisasi**: Anda dapat memperbarui dotfiles Anda di mana saja dan menjaga semuanya
-tetap sinkron.
-- **Pelacakan perubahan**: Anda mungkin akan memelihara dotfiles Anda
-sepanjang karier pemrograman Anda, dan riwayat versi berguna untuk
-proyek yang berumur panjang.
+- **Mudah dipasang**: jika Anda login ke mesin baru, menerapkan kustomisasi hanya perlu waktu semenit.
+- **Portabilitas**: tool Anda akan bekerja dengan cara yang sama di mana saja.
+- **Sinkronisasi**: Anda bisa memperbarui dotfile di mana saja dan menjaga semuanya tetap sinkron.
+- **Pelacakan perubahan**: Anda mungkin akan memelihara dotfile sepanjang karier pemrograman Anda, dan riwayat versi berguna untuk proyek yang berumur panjang.
 
-Apa yang sebaiknya Anda letakkan di dotfiles Anda?
-Anda dapat mempelajari pengaturan tool Anda dengan membaca dokumentasi daring atau
-[man page](https://en.wikipedia.org/wiki/Man_page). Cara hebat lainnya adalah
-mencari di internet posting blog tentang program tertentu, di mana penulisnya akan
-memberi tahu Anda tentang kustomisasi yang mereka sukai. Cara lain lagi untuk mempelajari
-kustomisasi adalah dengan melihat dotfiles orang lain: Anda dapat menemukan banyak
-[repositori
-dotfiles](https://github.com/search?o=desc&q=dotfiles&s=stars&type=Repositories)
-di GitHub --- lihat yang paling populer
-[di sini](https://github.com/mathiasbynens/dotfiles) (kami menyarankan Anda untuk tidak menyalin
-konfigurasi secara buta).
-[Di sini](https://dotfiles.github.io/) ada sumber lain yang baik tentang topik ini.
+Apa yang sebaiknya dimasukkan ke dotfile? Anda bisa mempelajari pengaturan sebuah tool dengan membaca dokumentasi daring atau [man page](https://en.wikipedia.org/wiki/Man_page). Cara lain yang bagus adalah mencari tulisan blog tentang program tertentu, tempat penulisnya menceritakan kustomisasi favorit mereka. Cara lainnya lagi adalah melihat dotfile milik orang lain: ada banyak sekali [repository dotfile](https://github.com/search?o=desc&q=dotfiles&s=stars&type=Repositories) di GitHub --- lihat yang paling populer [di sini](https://github.com/mathiasbynens/dotfiles) (tetapi kami menyarankan Anda tidak menyalin konfigurasi secara membabi buta). [Di sini](https://dotfiles.github.io/) ada sumber bagus lainnya tentang topik ini.
 
-Semua pengajar kelas memiliki dotfiles yang dapat diakses publik di GitHub: [Anish](https://github.com/anishathalye/dotfiles),
-[Jon](https://github.com/jonhoo/configs),
-[Jose](https://github.com/jjgo/dotfiles).
+Dotfile semua pengajar kelas ini tersedia untuk umum di GitHub: [Anish](https://github.com/anishathalye/dotfiles), [Jon](https://github.com/jonhoo/configs), [Jose](https://github.com/jjgo/dotfiles).
 
 
 ## Portabilitas
 
-Masalah umum dengan dotfiles adalah konfigurasinya mungkin tidak berfungsi saat bekerja dengan beberapa mesin, misalnya jika mesin tersebut memiliki sistem operasi atau shell yang berbeda. Kadang Anda juga ingin beberapa konfigurasi hanya diterapkan pada mesin tertentu.
+Masalah yang umum pada dotfile adalah konfigurasinya mungkin tidak berfungsi jika Anda bekerja dengan beberapa mesin, misalnya karena sistem operasi atau shell-nya berbeda. Kadang Anda juga ingin suatu konfigurasi hanya berlaku di mesin tertentu.
 
-Ada beberapa trik untuk mempermudahnya.
-Jika berkas konfigurasi mendukungnya, gunakan padanan pernyataan if untuk
-menerapkan kustomisasi spesifik mesin. Misalnya, shell Anda dapat memiliki sesuatu
-seperti:
+Ada beberapa trik untuk mempermudahnya. Jika berkas konfigurasinya mendukung, gunakan padanan if-statement untuk menerapkan kustomisasi khusus mesin. Misalnya, shell Anda bisa memuat sesuatu seperti:
 
 ```bash
 if [[ "$(uname)" == "Linux" ]]; then {do_something}; fi
@@ -291,19 +246,16 @@ if [[ "$SHELL" == "zsh" ]]; then {do_something}; fi
 if [[ "$(hostname)" == "myServer" ]]; then {do_something}; fi
 ```
 
-Jika berkas konfigurasi mendukungnya, manfaatkan include. Misalnya,
-sebuah `~/.gitconfig` dapat memiliki pengaturan:
+Jika berkas konfigurasinya mendukung, manfaatkan include. Misalnya, `~/.gitconfig` bisa punya pengaturan:
 
 ```
 [include]
     path = ~/.gitconfig_local
 ```
 
-Dan kemudian di setiap mesin, `~/.gitconfig_local` dapat memuat pengaturan
-khusus mesin. Anda bahkan dapat melacak ini di repositori terpisah untuk
-pengaturan khusus mesin.
+Lalu, di setiap mesin, `~/.gitconfig_local` bisa memuat pengaturan khusus mesin itu. Anda bahkan bisa melacaknya di repository terpisah untuk pengaturan khusus mesin.
 
-Ide ini juga berguna jika Anda ingin program yang berbeda berbagi beberapa konfigurasi. Misalnya, jika Anda ingin `bash` dan `zsh` berbagi kumpulan alias yang sama Anda dapat menuliskannya di `.aliases` dan memiliki blok berikut di keduanya:
+Gagasan ini juga berguna jika Anda ingin beberapa program berbagi sebagian konfigurasi. Misalnya, jika ingin `bash` dan `zsh` berbagi kumpulan alias yang sama, Anda bisa menulisnya di `.aliases` dan menambahkan blok berikut di keduanya:
 
 ```bash
 # Test if ~/.aliases exists and source it
@@ -314,66 +266,62 @@ fi
 
 # Mesin Jarak Jauh
 
-Semakin umum bagi programmer untuk menggunakan server jarak jauh dalam pekerjaan sehari-hari mereka. Jika Anda perlu menggunakan server jarak jauh untuk men-deploy perangkat lunak backend atau Anda membutuhkan server dengan kemampuan komputasi lebih tinggi, pada akhirnya Anda akan menggunakan Secure Shell (SSH). Seperti pada sebagian besar tool yang dibahas, SSH sangat dapat dikonfigurasi sehingga layak untuk dipelajari.
+Programmer makin sering memakai server jarak jauh dalam pekerjaan sehari-hari. Jika Anda perlu server jarak jauh untuk men-deploy software backend atau memerlukan server dengan kemampuan komputasi lebih tinggi, Anda akan memakai Secure Shell (SSH). Seperti kebanyakan tool yang sudah dibahas, SSH sangat bisa dikonfigurasi, jadi layak dipelajari.
 
-Untuk `ssh` ke sebuah server Anda mengeksekusi perintah sebagai berikut
+Untuk masuk ke server dengan `ssh`, jalankan perintah seperti berikut
 
 ```bash
 ssh foo@bar.mit.edu
 ```
 
-Di sini kita mencoba ssh sebagai pengguna `foo` di server `bar.mit.edu`.
-Server dapat ditentukan dengan URL (seperti `bar.mit.edu`) atau IP (sesuatu seperti `foobar@192.168.1.42`). Nanti kita akan melihat bahwa jika Anda memodifikasi berkas config ssh Anda dapat mengakses hanya dengan sesuatu seperti `ssh bar`.
+Di sini kita mencoba ssh sebagai pengguna `foo` ke server `bar.mit.edu`. Server bisa ditentukan dengan URL (seperti `bar.mit.edu`) atau IP (seperti `foobar@192.168.1.42`). Nanti kita akan melihat bahwa dengan mengubah berkas konfigurasi ssh, Anda bisa mengaksesnya cukup dengan sesuatu seperti `ssh bar`.
 
-## Mengeksekusi perintah
+## Menjalankan perintah
 
-Fitur `ssh` yang sering terlewat adalah kemampuan menjalankan perintah secara langsung.
-`ssh foobar@server ls` akan mengeksekusi `ls` di folder home foobar.
-Ini bekerja dengan pipe, sehingga `ssh foobar@server ls | grep PATTERN` akan melakukan grep secara lokal pada output remote `ls` dan `ls | ssh foobar@server grep PATTERN` akan melakukan grep secara remote pada output lokal `ls`.
+Fitur `ssh` yang sering luput dari perhatian adalah kemampuan menjalankan perintah secara langsung. `ssh foobar@server ls` akan menjalankan `ls` di folder home milik foobar. Ini juga berfungsi dengan pipe, jadi `ssh foobar@server ls | grep PATTERN` akan menjalankan grep secara lokal atas output `ls` dari remote, sedangkan `ls | ssh foobar@server grep PATTERN` akan menjalankan grep di remote atas output lokal `ls`.
 
 
 ## SSH Keys
 
-Autentikasi berbasis key memanfaatkan public-key cryptography untuk membuktikan kepada server bahwa klien memiliki private key rahasia tanpa mengungkapkan key tersebut. Dengan cara ini Anda tidak perlu memasukkan ulang password setiap kali. Meskipun demikian, private key (sering `~/.ssh/id_rsa` dan lebih baru `~/.ssh/id_ed25519`) secara efektif adalah password Anda, jadi perlakukan seperti itu.
+Autentikasi berbasis kunci memanfaatkan kriptografi kunci publik untuk membuktikan kepada server bahwa klien memiliki kunci privat rahasianya tanpa mengungkapkan kunci itu. Dengan begitu, Anda tidak perlu memasukkan password berulang kali. Meski begitu, kunci privat (sering kali `~/.ssh/id_rsa`, dan belakangan `~/.ssh/id_ed25519`) pada praktiknya adalah password Anda, jadi perlakukan seperti itu.
 
-### Pembuatan key
+### Pembuatan kunci
 
-Untuk menghasilkan pasangan key Anda dapat menjalankan [`ssh-keygen`](https://www.man7.org/linux/man-pages/man1/ssh-keygen.1.html).
+Untuk membuat sepasang kunci, Anda bisa menjalankan [`ssh-keygen`](https://www.man7.org/linux/man-pages/man1/ssh-keygen.1.html).
 ```bash
 ssh-keygen -a 100 -t ed25519 -f ~/.ssh/id_ed25519
 ```
-Anda sebaiknya memilih passphrase, untuk menghindari seseorang yang memperoleh private key Anda mengakses server yang berwenang. Gunakan [`ssh-agent`](https://www.man7.org/linux/man-pages/man1/ssh-agent.1.html) atau [`gpg-agent`](https://linux.die.net/man/1/gpg-agent) agar Anda tidak perlu mengetik passphrase setiap kali.
+Sebaiknya pilih passphrase, supaya orang yang memperoleh kunci privat Anda tidak bisa mengakses server yang menerima kunci itu. Gunakan [`ssh-agent`](https://www.man7.org/linux/man-pages/man1/ssh-agent.1.html) atau [`gpg-agent`](https://linux.die.net/man/1/gpg-agent) supaya Anda tidak perlu mengetik passphrase setiap kali.
 
-Jika Anda pernah mengonfigurasi push ke GitHub menggunakan SSH key, maka Anda mungkin pernah melakukan langkah-langkah yang diuraikan [di sini](https://help.github.com/articles/connecting-to-github-with-ssh/) dan sudah memiliki pasangan key yang valid. Untuk memeriksa apakah Anda memiliki passphrase dan memvalidasinya Anda dapat menjalankan `ssh-keygen -y -f /path/to/key`.
+Jika pernah mengonfigurasi push ke GitHub dengan kunci SSH, Anda mungkin sudah melakukan langkah yang dijelaskan [di sini](https://help.github.com/articles/connecting-to-github-with-ssh/) dan sudah punya pasangan kunci yang valid. Untuk memeriksa apakah kunci Anda punya passphrase dan memvalidasinya, jalankan `ssh-keygen -y -f /path/to/key`.
 
-### Autentikasi berbasis key
+### Autentikasi berbasis kunci
 
-`ssh` akan memeriksa `.ssh/authorized_keys` untuk menentukan klien mana yang boleh masuk. Untuk menyalin public key Anda dapat menggunakan:
+`ssh` akan melihat `.ssh/authorized_keys` untuk menentukan klien mana yang boleh masuk. Untuk menyalin kunci publik ke sana, Anda bisa memakai:
 
 ```bash
 cat .ssh/id_ed25519.pub | ssh foobar@remote 'cat >> ~/.ssh/authorized_keys'
 ```
 
-Solusi yang lebih sederhana dapat dicapai dengan `ssh-copy-id` bila tersedia:
+Cara yang lebih sederhana adalah memakai `ssh-copy-id` jika tersedia:
 
 ```bash
 ssh-copy-id -i .ssh/id_ed25519 foobar@remote
 ```
 
-## Menyalin berkas melalui SSH
+## Menyalin berkas lewat SSH
 
-Ada banyak cara menyalin berkas melalui ssh:
+Ada banyak cara menyalin berkas lewat ssh:
 
-- `ssh+tee`, yang paling sederhana adalah menggunakan eksekusi perintah `ssh` dan input STDIN dengan melakukan `cat localfile | ssh remote_server tee serverfile`. Ingat bahwa [`tee`](https://www.man7.org/linux/man-pages/man1/tee.1.html) menulis output dari STDIN ke sebuah berkas.
-- [`scp`](https://www.man7.org/linux/man-pages/man1/scp.1.html) saat menyalin berkas/direktori dalam jumlah besar, perintah secure copy `scp` lebih praktis karena dapat dengan mudah melakukan rekursi pada path. Sintaksnya adalah `scp path/to/local_file remote_host:path/to/remote_file`
-- [`rsync`](https://www.man7.org/linux/man-pages/man1/rsync.1.html) meningkatkan `scp` dengan mendeteksi berkas identik di lokal dan remote, serta mencegah penyalinan ulang berkas tersebut. Tool ini juga memberikan kendali lebih terperinci atas symlink, permission dan memiliki fitur tambahan seperti flag `--partial` yang dapat melanjutkan dari penyalinan yang sebelumnya terinterupsi. `rsync` memiliki sintaks yang mirip dengan `scp`.
+- `ssh+tee`, yang paling sederhana, adalah memakai eksekusi perintah `ssh` dan input STDIN dengan menjalankan `cat localfile | ssh remote_server tee serverfile`. Ingat bahwa [`tee`](https://www.man7.org/linux/man-pages/man1/tee.1.html) menulis output dari STDIN ke berkas.
+- [`scp`](https://www.man7.org/linux/man-pages/man1/scp.1.html) lebih praktis saat menyalin berkas/direktori dalam jumlah besar, karena perintah secure copy `scp` bisa dengan mudah menelusuri path secara rekursif. Sintaksnya `scp path/to/local_file remote_host:path/to/remote_file`
+- [`rsync`](https://www.man7.org/linux/man-pages/man1/rsync.1.html) lebih baik daripada `scp` karena mendeteksi berkas yang identik di lokal dan remote serta tidak menyalinnya lagi. Tool ini juga memberi kendali lebih rinci atas symlink dan permission, serta punya fitur tambahan seperti flag `--partial` yang bisa melanjutkan penyalinan yang sempat terputus. Sintaks `rsync` mirip dengan `scp`.
 
 ## Port Forwarding
 
-Dalam banyak skenario Anda akan menemukan perangkat lunak yang mendengarkan port tertentu di mesin. Ketika ini terjadi di mesin lokal Anda dapat mengetik `localhost:PORT` atau `127.0.0.1:PORT`, tetapi apa yang Anda lakukan dengan server jarak jauh yang port-nya tidak tersedia langsung melalui jaringan/internet?.
+Dalam banyak skenario, Anda akan menjumpai software yang listen di port tertentu. Jika ini terjadi di mesin lokal, Anda bisa mengetik `localhost:PORT` atau `127.0.0.1:PORT`. Namun, bagaimana dengan server jarak jauh yang port-nya tidak tersedia langsung lewat jaringan/internet?
 
-Ini disebut _port forwarding_ dan hadir
-dalam dua bentuk: Local Port Forwarding dan Remote Port Forwarding (lihat gambar untuk detail lebih lanjut, kredit gambar dari [posting StackOverflow ini](https://unix.stackexchange.com/questions/115897/whats-ssh-port-forwarding-and-whats-the-difference-between-ssh-local-and-remot)).
+Ini disebut _port forwarding_, dan ada dua jenis: Local Port Forwarding dan Remote Port Forwarding (lihat gambar untuk detailnya; gambar diambil dari [posting StackOverflow ini](https://unix.stackexchange.com/questions/115897/whats-ssh-port-forwarding-and-whats-the-difference-between-ssh-local-and-remot)).
 
 **Local Port Forwarding**
 ![Local Port Forwarding](/static/media/images/local-port-forwarding.png)
@@ -381,17 +329,17 @@ dalam dua bentuk: Local Port Forwarding dan Remote Port Forwarding (lihat gambar
 **Remote Port Forwarding**
 ![Remote Port Forwarding](/static/media/images/remote-port-forwarding.png)
 
-Skenario paling umum adalah local port forwarding, di mana sebuah layanan di mesin remote mendengarkan di sebuah port dan Anda ingin menautkan port di mesin lokal Anda untuk meneruskan ke port remote tersebut. Misalnya, jika kita mengeksekusi `jupyter notebook` di server jarak jauh yang mendengarkan port `8888`. Jadi, untuk meneruskannya ke port lokal `9999`, kita akan melakukan `ssh -L 9999:localhost:8888 foobar@remote_server` lalu bernavigasi ke `localhost:9999` di mesin lokal kita.
+Skenario yang paling umum adalah local port forwarding, yaitu ketika layanan di mesin jarak jauh listen di suatu port dan Anda ingin menghubungkan port di mesin lokal supaya meneruskan ke port remote itu. Misalnya, kita menjalankan `jupyter notebook` di server jarak jauh yang listen di port `8888`. Untuk meneruskannya ke port lokal `9999`, kita menjalankan `ssh -L 9999:localhost:8888 foobar@remote_server`, lalu membuka `localhost:9999` di mesin lokal.
 
 
 ## Konfigurasi SSH
 
-Kita telah membahas banyak argumen yang dapat kita berikan. Alternatif yang menggoda adalah membuat alias shell seperti
+Kita sudah membahas banyak argumen yang bisa diberikan. Alternatif yang menggoda adalah membuat alias shell seperti
 ```bash
 alias my_server="ssh -i ~/.ssh/id_ed25519 --port 2222 -L 9999:localhost:8888 foobar@remote_server"
 ```
 
-Namun, ada alternatif yang lebih baik menggunakan `~/.ssh/config`.
+Namun, ada alternatif yang lebih baik, yaitu memakai `~/.ssh/config`.
 
 ```bash
 Host vm
@@ -406,34 +354,33 @@ Host *.mit.edu
     User foobaz
 ```
 
-Keuntungan tambahan menggunakan berkas `~/.ssh/config` dibandingkan alias adalah bahwa program lain seperti `scp`, `rsync`, `mosh`, &c juga dapat membacanya dan mengonversi pengaturannya menjadi flag yang sesuai.
+Keuntungan lain memakai berkas `~/.ssh/config` dibandingkan alias adalah program lain seperti `scp`, `rsync`, `mosh`, dan sebagainya juga bisa membacanya dan mengubah pengaturannya menjadi flag yang bersesuaian.
 
 
-Perhatikan bahwa berkas `~/.ssh/config` dapat dianggap sebagai dotfile, dan secara umum tidak masalah menyertakannya bersama dotfiles Anda lainnya. Namun, jika Anda mempublikasikannya, pikirkan informasi yang berpotensi Anda berikan kepada orang asing di internet: alamat server Anda, pengguna, port terbuka, &c. Ini dapat memudahkan beberapa jenis serangan sehingga pertimbangkan dengan matang sebelum membagikan konfigurasi SSH Anda.
+Perhatikan bahwa berkas `~/.ssh/config` bisa dianggap dotfile, dan umumnya tidak masalah jika disertakan bersama dotfile Anda yang lain. Namun, jika Anda membukanya untuk umum, pikirkan informasi yang mungkin Anda berikan kepada orang asing di internet: alamat server, pengguna, port yang terbuka, dan sebagainya. Informasi ini bisa mempermudah beberapa jenis serangan, jadi pertimbangkan baik-baik sebelum membagikan konfigurasi SSH Anda.
 
-Konfigurasi sisi server biasanya ditentukan di `/etc/ssh/sshd_config`. Di sini Anda dapat membuat perubahan seperti menonaktifkan autentikasi password, mengubah port ssh, mengaktifkan X11 forwarding, &c. Anda dapat menentukan pengaturan config per pengguna.
+Konfigurasi sisi server biasanya ditentukan di `/etc/ssh/sshd_config`. Di sini Anda bisa melakukan perubahan seperti menonaktifkan autentikasi password, mengganti port ssh, mengaktifkan X11 forwarding, dan sebagainya. Pengaturan bisa ditentukan per pengguna.
 
 ## Lain-lain
 
-Masalah umum saat terhubung ke server jarak jauh adalah pemutusan koneksi karena komputer Anda mati, masuk mode sleep, atau berganti jaringan. Lebih jauh lagi jika seseorang memiliki koneksi dengan lag signifikan, menggunakan ssh bisa menjadi sangat menjengkelkan. [Mosh](https://mosh.org/), mobile shell, meningkatkan ssh, memungkinkan koneksi roaming, konektivitas intermiten dan menyediakan intelligent local echo.
+Masalah yang umum saat terhubung ke server jarak jauh adalah koneksi terputus karena komputer dimatikan, masuk mode sleep, atau berganti jaringan. Selain itu, memakai ssh pada koneksi dengan lag besar bisa sangat menjengkelkan. [Mosh](https://mosh.org/), mobile shell, menyempurnakan ssh dengan mendukung koneksi roaming dan konektivitas yang putus-nyambung serta menyediakan local echo yang cerdas.
 
-Kadang praktis untuk me-mount folder remote. [sshfs](https://github.com/libfuse/sshfs) dapat me-mount folder di server jarak jauh
-secara lokal, lalu Anda dapat menggunakan editor lokal.
+Kadang lebih praktis untuk me-mount folder jarak jauh. [sshfs](https://github.com/libfuse/sshfs) bisa me-mount folder di server jarak jauh secara lokal, sehingga Anda bisa memakai editor lokal.
 
 
 # Shell dan Framework
 
-Selama kuliah shell tool dan scripting kita membahas shell `bash` karena sejauh ini shell yang paling ada di mana-mana dan sebagian besar sistem memilikinya sebagai opsi default. Meskipun demikian, bash bukan satu-satunya opsi.
+Pada materi shell tool dan scripting, kita membahas shell `bash` karena sejauh ini paling luas tersebar dan menjadi opsi default di sebagian besar sistem. Meski begitu, bash bukan satu-satunya pilihan.
 
-Misalnya, shell `zsh` adalah superset dari `bash` dan menyediakan banyak fitur praktis out of the box seperti:
+Misalnya, shell `zsh` adalah superset dari `bash` dan langsung menyediakan banyak fitur praktis seperti:
 
 - Globbing yang lebih cerdas, `**`
 - Inline globbing/wildcard expansion
 - Koreksi ejaan
-- Tab completion/selection yang lebih baik
-- Path expansion (`cd /u/lo/b` akan diekspansi sebagai `/usr/local/bin`)
+- Tab completion/pemilihan yang lebih baik
+- Ekspansi path (`cd /u/lo/b` akan diekspansi menjadi `/usr/local/bin`)
 
-**Framework** juga dapat meningkatkan shell Anda. Beberapa framework umum yang populer adalah [prezto](https://github.com/sorin-ionescu/prezto) atau [oh-my-zsh](https://ohmyz.sh/), dan yang lebih kecil yang berfokus pada fitur tertentu seperti [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) atau [zsh-history-substring-search](https://github.com/zsh-users/zsh-history-substring-search). Shell seperti [fish](https://fishshell.com/) menyertakan banyak fitur ramah pengguna ini secara default. Beberapa fitur tersebut meliputi:
+**Framework** juga bisa menyempurnakan shell Anda. Beberapa framework umum yang populer adalah [prezto](https://github.com/sorin-ionescu/prezto) atau [oh-my-zsh](https://ohmyz.sh/), dan ada juga yang lebih kecil dan berfokus pada fitur tertentu seperti [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) atau [zsh-history-substring-search](https://github.com/zsh-users/zsh-history-substring-search). Shell seperti [fish](https://fishshell.com/) sudah menyertakan banyak fitur ramah pengguna ini secara default. Beberapa fiturnya antara lain:
 
 - Right prompt
 - Command syntax highlighting
@@ -442,63 +389,58 @@ Misalnya, shell `zsh` adalah superset dari `bash` dan menyediakan banyak fitur p
 - Autocompletion yang lebih cerdas
 - Tema prompt
 
-Satu hal yang perlu diperhatikan saat menggunakan framework ini adalah bahwa framework dapat memperlambat shell Anda, terutama jika kode yang dijalankannya tidak dioptimalkan dengan baik atau terlalu banyak kode. Anda selalu dapat memprofilnya dan menonaktifkan fitur yang tidak sering Anda gunakan atau yang kurang Anda hargai dibandingkan kecepatan.
+Yang perlu diperhatikan saat memakai framework ini: shell Anda mungkin melambat, terutama jika kode yang dijalankannya kurang optimal atau terlalu banyak. Anda selalu bisa melakukan profiling dan menonaktifkan fitur yang jarang dipakai atau tidak Anda anggap lebih penting daripada kecepatan.
 
 # Terminal Emulators
 
-Selain menyesuaikan shell Anda, ada baiknya meluangkan waktu untuk memikirkan pilihan **terminal emulator** dan pengaturannya. Ada banyak terminal emulator di luar sana (berikut [perbandingannya](https://anarc.at/blog/2018-04-12-terminal-emulators-1/)).
+Selain menyesuaikan shell, ada baiknya meluangkan waktu untuk menentukan pilihan **terminal emulator** dan pengaturannya. Ada banyak terminal emulator (lihat [perbandingan ini](https://anarc.at/blog/2018-04-12-terminal-emulators-1/)).
 
-Karena Anda mungkin menghabiskan ratusan hingga ribuan jam di terminal Anda, menelaah pengaturannya akan terbayar. Beberapa aspek yang mungkin ingin Anda ubah pada terminal Anda meliputi:
+Karena Anda mungkin akan menghabiskan ratusan hingga ribuan jam di terminal, mempelajari pengaturannya akan terbayar. Beberapa aspek yang mungkin ingin Anda ubah di terminal:
 
 - Pilihan font
 - Skema warna
-- Pintasan keyboard
-- Dukungan Tab/Pane
+- Shortcut keyboard
+- Dukungan tab/pane
 - Konfigurasi scrollback
-- Performa (sebagian terminal yang lebih baru seperti [Alacritty](https://github.com/jwilm/alacritty) atau [kitty](https://sw.kovidgoyal.net/kitty/) menawarkan akselerasi GPU).
+- Performa (beberapa terminal yang lebih baru seperti [Alacritty](https://github.com/jwilm/alacritty) atau [kitty](https://sw.kovidgoyal.net/kitty/) menawarkan akselerasi GPU).
 
 # Latihan
 
 ## Kontrol job
 
-1. Dari apa yang telah kita lihat, kita dapat menggunakan beberapa perintah `ps aux | grep` untuk memperoleh pid job kita lalu mematikannya, tetapi ada cara yang lebih baik untuk melakukannya. Mulai job `sleep 10000` di terminal, background-kan dengan `Ctrl-Z` dan lanjutkan eksekusinya dengan `bg`. Sekarang gunakan [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) untuk menemukan pid-nya dan [`pkill`](https://man7.org/linux/man-pages/man1/pgrep.1.html) untuk mematikannya tanpa pernah mengetik pid itu sendiri. (Petunjuk: gunakan flag `-af`).
+1. Dari yang sudah kita lihat, perintah seperti `ps aux | grep` bisa dipakai untuk memperoleh pid job lalu menghentikannya, tetapi ada cara yang lebih baik. Mulai job `sleep 10000` di terminal, pindahkan ke latar belakang dengan `Ctrl-Z`, dan lanjutkan eksekusinya dengan `bg`. Sekarang gunakan [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) untuk menemukan pid-nya dan [`pkill`](https://man7.org/linux/man-pages/man1/pgrep.1.html) untuk menghentikannya tanpa pernah mengetik pid itu sendiri. (Petunjuk: gunakan flag `-af`).
 
-1. Misalkan Anda tidak ingin memulai sebuah proses sampai proses lain selesai. Bagaimana Anda melakukannya? Pada latihan ini, proses pembatas kita akan selalu `sleep 60 &`.
-Salah satu cara untuk mencapainya adalah menggunakan perintah [`wait`](https://www.man7.org/linux/man-pages/man1/wait.1p.html). Coba jalankan perintah sleep dan buat `ls` menunggu sampai proses background selesai.
+1. Misalkan Anda tidak ingin memulai sebuah proses sebelum proses lain selesai. Bagaimana caranya? Dalam latihan ini, proses pembatasnya selalu `sleep 60 &`. Salah satu caranya adalah memakai perintah [`wait`](https://www.man7.org/linux/man-pages/man1/wait.1p.html). Coba jalankan perintah sleep itu dan buat `ls` menunggu sampai proses di latar belakang selesai.
 
-    Namun, strategi ini akan gagal jika kita memulai di sesi bash yang berbeda, karena `wait` hanya berfungsi untuk child process. Satu fitur yang tidak kita bahas di catatan adalah bahwa exit status perintah `kill` akan bernilai nol jika berhasil dan bukan nol jika sebaliknya. `kill -0` tidak mengirim sinyal tetapi akan memberikan exit status bukan nol jika proses tidak ada.
-    Tulis fungsi bash bernama `pidwait` yang menerima sebuah pid dan menunggu sampai proses yang diberikan selesai. Anda sebaiknya menggunakan `sleep` agar tidak membuang CPU secara tidak perlu.
+    Namun, strategi ini gagal jika kita memulainya di sesi bash yang berbeda, karena `wait` hanya berfungsi untuk proses anak. Satu fitur yang belum dibahas di catatan: exit status perintah `kill` bernilai nol jika berhasil dan bukan nol jika gagal. `kill -0` tidak mengirim sinyal, tetapi memberi exit status bukan nol jika prosesnya tidak ada. Tulis fungsi bash bernama `pidwait` yang menerima pid dan menunggu sampai proses itu selesai. Gunakan `sleep` supaya CPU tidak terbuang percuma.
 
 ## Terminal multiplexer
 
-1. Ikuti [tutorial](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/) `tmux` ini lalu pelajari cara melakukan beberapa kustomisasi dasar mengikuti [langkah-langkah ini](https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/).
+1. Ikuti [tutorial](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/) `tmux` ini, lalu pelajari cara melakukan beberapa kustomisasi dasar dengan mengikuti [langkah-langkah ini](https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/).
 
 ## Aliases
 
-1. Buat alias `dc` yang bermuara ke `cd` untuk saat Anda salah mengetiknya.
+1. Buat alias `dc` yang mengarah ke `cd` untuk berjaga-jaga saat Anda salah ketik.
 
-1.  Jalankan `history | awk '{$1="";print substr($0,2)}' | sort | uniq -c | sort -n | tail -n 10`  untuk mendapatkan 10 perintah paling sering Anda gunakan dan pertimbangkan menulis alias yang lebih pendek untuk perintah tersebut. Catatan: ini berfungsi untuk Bash; jika Anda menggunakan ZSH, gunakan `history 1` alih-alih hanya `history`.
+1.  Jalankan `history | awk '{$1="";print substr($0,2)}' | sort | uniq -c | sort -n | tail -n 10` untuk memperoleh 10 perintah yang paling sering Anda pakai, dan pertimbangkan menulis alias yang lebih pendek untuknya. Catatan: ini berfungsi untuk Bash; jika Anda memakai ZSH, gunakan `history 1`, bukan hanya `history`.
 
 
 ## Dotfiles
 
-Mari kita perkenalkan Anda dengan dotfiles.
-1. Buat folder untuk dotfiles Anda dan siapkan version
-   control.
-1. Tambahkan konfigurasi untuk setidaknya satu program, misalnya shell Anda, dengan sedikit
-   kustomisasi (untuk memulai, bisa sesuatu yang sesederhana menyesuaikan prompt shell Anda dengan menetapkan `$PS1`).
-1. Siapkan metode untuk memasang dotfiles Anda dengan cepat (dan tanpa usaha manual) di mesin baru. Ini bisa sesederhana skrip shell yang memanggil `ln -s` untuk setiap berkas, atau Anda dapat menggunakan [utility
-   khusus](https://dotfiles.github.io/utilities/).
-1. Uji skrip pemasangan Anda pada virtual machine yang baru.
-1. Migrasikan semua konfigurasi tool Anda saat ini ke repositori dotfiles Anda.
-1. Publikasikan dotfiles Anda di GitHub.
+Mari membiasakan diri dengan dotfile.
+1. Buat folder untuk dotfile Anda dan siapkan version control.
+1. Tambahkan konfigurasi untuk setidaknya satu program, misalnya shell Anda, dengan suatu kustomisasi (untuk permulaan, bisa sesederhana menyesuaikan prompt shell dengan mengatur `$PS1`).
+1. Siapkan cara untuk memasang dotfile Anda dengan cepat (dan tanpa upaya manual) di mesin baru. Bisa sesederhana skrip shell yang memanggil `ln -s` untuk setiap berkas, atau Anda bisa memakai [utilitas khusus](https://dotfiles.github.io/utilities/).
+1. Uji skrip pemasangan Anda di mesin virtual yang masih baru.
+1. Pindahkan semua konfigurasi tool Anda saat ini ke repository dotfile.
+1. Publikasikan dotfile Anda di GitHub.
 
 ## Mesin Jarak Jauh
 
-Pasang Linux virtual machine (atau gunakan yang sudah ada) untuk latihan ini. Jika Anda belum familiar dengan virtual machine, lihat [ini](https://hibbard.eu/install-ubuntu-virtual-box/) tutorial untuk memasangnya.
+Pasang mesin virtual Linux (atau gunakan yang sudah ada) untuk latihan ini. Jika belum mengenal mesin virtual, lihat tutorial [ini](https://hibbard.eu/install-ubuntu-virtual-box/) untuk memasangnya.
 
-1. Buka `~/.ssh/` dan periksa apakah Anda memiliki pasangan SSH key di sana. Jika tidak, hasilkan dengan `ssh-keygen -a 100 -t ed25519`. Disarankan Anda menggunakan password dan menggunakan `ssh-agent` , info lebih lanjut [di sini](https://www.ssh.com/ssh/agent).
-1. Edit `.ssh/config` agar memiliki entri sebagai berikut
+1. Buka `~/.ssh/` dan periksa apakah Anda sudah punya pasangan kunci SSH di sana. Jika belum, buat dengan `ssh-keygen -a 100 -t ed25519`. Disarankan memakai password dan `ssh-agent`; info lebih lanjut [di sini](https://www.ssh.com/ssh/agent).
+1. Edit `.ssh/config` supaya punya entri seperti berikut
 
     ```bash
     Host vm
@@ -507,8 +449,8 @@ Pasang Linux virtual machine (atau gunakan yang sudah ada) untuk latihan ini. Ji
         IdentityFile ~/.ssh/id_ed25519
         LocalForward 9999 localhost:8888
     ```
-1. Gunakan `ssh-copy-id vm` untuk menyalin ssh key Anda ke server.
-1. Mulai webserver di VM Anda dengan mengeksekusi `python -m http.server 8888`. Akses webserver VM dengan bernavigasi ke `http://localhost:9999` di mesin Anda.
-1. Edit konfigurasi server SSH Anda dengan melakukan  `sudo vim /etc/ssh/sshd_config` dan nonaktifkan autentikasi password dengan mengedit nilai `PasswordAuthentication`. Nonaktifkan login root dengan mengedit nilai `PermitRootLogin`. Restart layanan `ssh` dengan `sudo service sshd restart`. Coba ssh masuk lagi.
-1. (Challenge) Pasang [`mosh`](https://mosh.org/) di VM dan bangun koneksi. Lalu putuskan network adapter server/VM tersebut. Dapatkah mosh pulih dengan benar?
-1. (Challenge) Telaah apa fungsi flag `-N` dan `-f` pada `ssh` dan cari tahu perintah untuk mencapai background port forwarding.
+1. Gunakan `ssh-copy-id vm` untuk menyalin kunci ssh Anda ke server.
+1. Mulai webserver di VM Anda dengan menjalankan `python -m http.server 8888`. Akses webserver VM itu dengan membuka `http://localhost:9999` di mesin Anda.
+1. Edit konfigurasi server SSH dengan `sudo vim /etc/ssh/sshd_config`, lalu nonaktifkan autentikasi password dengan mengubah nilai `PasswordAuthentication`. Nonaktifkan login root dengan mengubah nilai `PermitRootLogin`. Restart layanan `ssh` dengan `sudo service sshd restart`. Coba masuk lewat ssh lagi.
+1. (Tantangan) Pasang [`mosh`](https://mosh.org/) di VM dan buat koneksi. Lalu putuskan network adapter server/VM. Bisakah mosh pulih dengan baik?
+1. (Tantangan) Cari tahu fungsi flag `-N` dan `-f` di `ssh`, lalu temukan perintah untuk melakukan port forwarding di latar belakang.

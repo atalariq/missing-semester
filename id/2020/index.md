@@ -10,11 +10,11 @@ lang: id
 <ul class="double-spaced">
   <li>
     <strong>1/13</strong>:
-    <a href="/id/2020/course-shell/">Gambaran Kursus + The Shell</a>
+    <a href="/id/2020/course-shell/">Gambaran Kursus + Shell</a>
   </li>
   <li>
     <strong>1/14</strong>:
-    <a href="/id/2020/shell-tools/">Shell Tools dan Scripting</a>
+    <a href="/id/2020/shell-tools/">Shell Tool dan Scripting</a>
   </li>
   <li>
     <strong>1/15</strong>:
@@ -42,7 +42,7 @@ lang: id
   </li>
   <li>
     <strong>1/28</strong>:
-    <a href="/id/2020/security/">Security dan Cryptography</a>
+    <a href="/id/2020/security/">Keamanan dan Kriptografi</a>
   </li>
   <li>
     <strong>1/29</strong>:
@@ -58,7 +58,7 @@ Rekaman video kuliah tersedia [di YouTube](https://www.youtube.com/playlist?list
 
 # Di Luar MIT
 
-Kami juga membagikan kelas ini di luar MIT dengan harapan orang lain dapat memanfaatkan sumber daya ini. Anda dapat menemukan tulisan dan diskusi di
+Kami juga membagikan kelas ini ke luar MIT dengan harapan orang lain ikut merasakan manfaatnya. Tulisan dan diskusinya bisa Anda temukan di
 
  - [Hacker News](https://news.ycombinator.com/item?id=22226380)
  - [Lobsters](https://lobste.rs/s/ti1k98/missing_semester_your_cs_education_mit)
@@ -82,4 +82,4 @@ Some more URLs:
 
 # Ucapan terima kasih
 
-Kami berterima kasih kepada Elaine Mello, Jim Cain, dan [MIT Open Learning](https://openlearning.mit.edu/) yang memungkinkan kami merekam video kuliah; Anthony Zolnik dan [MIT AeroAstro](https://aeroastro.mit.edu/) atas peralatan A/V; serta Brandi Adams dan [MIT EECS](https://www.eecs.mit.edu/) atas dukungannya terhadap kelas ini.
+Terima kasih kepada Elaine Mello, Jim Cain, dan [MIT Open Learning](https://openlearning.mit.edu/) yang memungkinkan kami merekam video kuliah; Anthony Zolnik dan [MIT AeroAstro](https://aeroastro.mit.edu/) atas peralatan A/V; serta Brandi Adams dan [MIT EECS](https://www.eecs.mit.edu/) yang mendukung kelas ini.

@@ -38,7 +38,7 @@ lang: id
   </li>
   <li>
     <strong>1/22</strong>:
-    <a href="/id/2026/beyond-code/">Beyond the Code</a>
+    <a href="/id/2026/beyond-code/">Di Luar Kode</a>
   </li>
   <li>
     <strong>1/23</strong>:
@@ -50,7 +50,7 @@ Rekaman video kuliah tersedia [di YouTube](https://www.youtube.com/playlist?list
 
 # Di Luar MIT
 
-Kami juga membagikan kelas ini di luar MIT dengan harapan orang lain dapat memanfaatkan sumber daya ini. Anda dapat menemukan tulisan dan diskusi di
+Kami juga membagikan kelas ini ke luar MIT dengan harapan orang lain ikut merasakan manfaatnya. Tulisan dan diskusinya bisa Anda temukan di
 
 - [Hacker News](https://news.ycombinator.com/item?id=47124171)
 - [Lobsters](https://lobste.rs/s/q4ykw7/missing_semester_your_cs_education_2026)
@@ -63,4 +63,4 @@ Kami juga membagikan kelas ini di luar MIT dengan harapan orang lain dapat meman
 
 # Ucapan terima kasih
 
-Kami berterima kasih kepada Elaine Mello dan [MIT Open Learning](https://openlearning.mit.edu/) yang memungkinkan kami merekam video kuliah. Kami berterima kasih kepada Luis Turino / [SIPB](https://sipb.mit.edu/) atas dukungannya terhadap kelas ini sebagai bagian dari [SIPB IAP 2026](https://sipb.mit.edu/iap/).
+Terima kasih kepada Elaine Mello dan [MIT Open Learning](https://openlearning.mit.edu/) yang memungkinkan kami merekam video kuliah. Terima kasih juga kepada Luis Turino / [SIPB](https://sipb.mit.edu/) yang mendukung kelas ini sebagai bagian dari [SIPB IAP 2026](https://sipb.mit.edu/iap/).

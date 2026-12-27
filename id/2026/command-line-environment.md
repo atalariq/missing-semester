@@ -2,7 +2,7 @@
 layout: lecture-id
 title: "Command-line Environment"
 description: >
-  Pelajari cara kerja program command-line, termasuk input/output stream, environment variable, dan mesin jarak jauh dengan SSH.
+  Pelajari cara kerja program command-line, termasuk stream input/output, environment variable, dan mesin jarak jauh lewat SSH.
 thumbnail: /static/assets/thumbnails/2026/lec2.png
 date: 2026-01-13
 ready: true
@@ -13,24 +13,20 @@ lang: id
 permalink: /id/2026/command-line-environment/
 ---
 
-Seperti yang kita bahas pada kuliah sebelumnya, sebagian besar shell bukan sekadar peluncur untuk memulai program lain,
-tetapi dalam praktiknya shell menyediakan bahasa pemrograman utuh yang penuh dengan pola dan abstraksi umum.
-Namun, tidak seperti mayoritas bahasa pemrograman, dalam shell scripting segala sesuatu dirancang di sekitar menjalankan program dan membuat program-program tersebut berkomunikasi satu sama lain secara sederhana dan efisien.
+Seperti dibahas di kuliah sebelumnya, sebagian besar shell bukan sekadar peluncur program lain. Dalam praktiknya, shell menyediakan bahasa pemrograman lengkap dengan banyak pola dan abstraksi umum. Namun, berbeda dengan kebanyakan bahasa pemrograman, segala sesuatu dalam shell scripting dirancang untuk menjalankan program dan membuatnya saling berkomunikasi secara sederhana dan efisien.
 
-Secara khusus, shell scripting terikat erat oleh _konvensi_. Agar sebuah program command line interface (CLI) dapat berperan baik di lingkungan shell yang lebih luas, ada beberapa pola umum yang perlu diikutinya.
-Sekarang kita akan membahas banyak konsep yang diperlukan untuk memahami cara kerja program command line serta konvensi yang lazim tentang cara menggunakan dan mengonfigurasinya.
+Secara khusus, shell scripting sangat terikat pada _konvensi_. Supaya program command line interface (CLI) bisa bekerja dengan baik di lingkungan shell yang lebih luas, ada beberapa pola umum yang harus diikuti. Sekarang kita akan membahas banyak konsep yang diperlukan untuk memahami cara kerja program command-line, serta konvensi yang berlaku di mana-mana tentang cara memakai dan mengonfigurasinya.
 
 # Command-line Interface
 
-Menulis sebuah fungsi pada sebagian besar bahasa pemrograman terlihat seperti:
+Di sebagian besar bahasa pemrograman, menulis fungsi kira-kira tampak seperti ini:
 
 ```
 def add(x: int, y: int) -> int:
     return x + y
 ```
 
-Di sini kita dapat melihat secara eksplisit input dan output programnya.
-Sebaliknya, skrip shell bisa terlihat cukup berbeda pada pandangan pertama.
+Di sini input dan output program terlihat secara eksplisit. Sebaliknya, skrip shell bisa tampak sangat berbeda pada pandangan pertama.
 
 ```shell
 #!/usr/bin/env bash
@@ -48,7 +44,7 @@ else
 fi
 ```
 
-Untuk memahami dengan benar apa yang terjadi dalam skrip seperti ini, pertama-tama kita perlu memperkenalkan beberapa konsep yang sering muncul ketika program shell berkomunikasi satu sama lain atau dengan lingkungan shell:
+Untuk benar-benar memahami apa yang terjadi dalam skrip seperti ini, kita perlu mengenal dulu beberapa konsep yang sering muncul ketika program shell berkomunikasi satu sama lain atau dengan lingkungan shell:
 
 - Arguments
 - Streams
@@ -58,30 +54,19 @@ Untuk memahami dengan benar apa yang terjadi dalam skrip seperti ini, pertama-ta
 
 ## Arguments
 
-Program shell menerima daftar argumen ketika dieksekusi.
-Argumen adalah string biasa di shell, dan terserah program bagaimana menafsirkannya.
-Misalnya ketika kita menjalankan `ls -l folder/`, kita mengeksekusi program `/bin/ls` dengan argumen `['-l', 'folder/']`.
+Program shell menerima daftar argumen saat dijalankan. Di shell, argumen adalah string biasa, dan program itulah yang menentukan cara menafsirkannya. Misalnya, `ls -l folder/` menjalankan program `/bin/ls` dengan argumen `['-l', 'folder/']`.
 
-Dari dalam skrip shell kita mengaksesnya melalui sintaks shell khusus.
-Untuk mengakses argumen pertama kita mengakses variabel `$1`, argumen kedua `$2` dan seterusnya hingga `$9`. Untuk mengakses semua argumen sebagai daftar kita menggunakan `$@` dan untuk memperoleh jumlah argumen `$#`. Selain itu kita juga dapat mengakses nama program dengan `$0`.
+Di dalam skrip shell, argumen diakses dengan sintaks khusus. Argumen pertama ada di variabel `$1`, argumen kedua di `$2`, dan seterusnya sampai `$9`. Untuk mengakses semua argumen sebagai daftar, gunakan `$@`, dan untuk mengetahui jumlah argumen, gunakan `$#`. Selain itu, nama program bisa diakses dengan `$0`.
 
-Untuk sebagian besar program, argumen akan terdiri dari campuran _flag_ dan string biasa.
-Flag dapat dikenali karena didahului tanda dash (`-`) atau double-dash (`--`).
-Flag biasanya opsional dan perannya adalah mengubah perilaku program.
-Misalnya `ls -l` mengubah cara `ls` memformat outputnya.
+Argumen untuk sebagian besar program terdiri dari campuran _flag_ dan string biasa. Flag bisa dikenali karena diawali satu tanda hubung (`-`) atau dua tanda hubung (`--`). Flag biasanya opsional dan berperan mengubah perilaku program. Misalnya, `ls -l` mengubah cara `ls` memformat output-nya.
 
-Anda akan melihat flag double dash dengan nama panjang seperti `--all`, dan flag single dash seperti `-a`, yang paling sering diikuti satu huruf.
-Opsi yang sama dapat ditentukan dalam kedua format, `ls -a` dan `ls --all` setara.
-Flag single dash sering dikelompokkan, sehingga `ls -l -a` dan `ls -la` juga setara.
-Urutan flag biasanya juga tidak penting, `ls -la` dan `ls -al` menghasilkan hasil yang sama.
-Sebagian flag cukup lazim dan seiring Anda semakin mengenal lingkungan shell Anda akan secara intuitif menggunakannya, misalnya (`--help`, `--verbose`, `--version`).
+Anda akan menjumpai flag bertanda hubung ganda dengan nama panjang seperti `--all`, dan flag bertanda hubung tunggal seperti `-a`, yang biasanya diikuti satu huruf. Opsi yang sama bisa ditulis dalam kedua format: `ls -a` dan `ls --all` setara. Flag bertanda hubung tunggal sering digabung, jadi `ls -l -a` dan `ls -la` juga setara. Urutan flag biasanya juga tidak penting: `ls -la` dan `ls -al` memberi hasil yang sama. Beberapa flag sangat umum, dan setelah makin terbiasa dengan shell Anda akan memakainya secara intuitif (misalnya `--help`, `--verbose`, `--version`).
 
-> Flag adalah contoh pertama yang baik tentang konvensi shell. Bahasa shell tidak mewajibkan program kita menggunakan `-` atau `--` dengan cara khusus ini.
-> Tidak ada yang mencegah kita menulis program dengan sintaks `myprogram +myoption myfile`, tetapi itu akan menimbulkan kebingungan karena ekspektasinya adalah kita menggunakan dash.
+> Flag adalah contoh pertama yang bagus dari konvensi shell. Bahasa shell tidak mewajibkan program kita memakai `-` atau `--` dengan cara khusus ini. Tidak ada yang mencegah kita menulis program dengan sintaks `myprogram +myoption myfile`, tetapi itu akan membingungkan karena orang mengharapkan tanda hubung.
 
-> Dalam praktiknya, sebagian besar bahasa pemrograman menyediakan library parsing flag CLI (misalnya `argparse` di python untuk mengurai argumen dengan sintaks dash).
+> Dalam praktiknya, sebagian besar bahasa pemrograman menyediakan library untuk mem-parse flag CLI (misalnya `argparse` di python untuk mem-parse argumen dengan sintaks tanda hubung).
 
-Konvensi umum lain pada program CLI adalah program menerima jumlah argumen yang bervariasi dengan tipe yang sama. Ketika diberikan argumen dengan cara ini, perintah melakukan operasi yang sama pada setiap argumen tersebut.
+Konvensi umum lain dalam program CLI adalah menerima argumen bertipe sama dalam jumlah yang bervariasi. Jika diberi argumen seperti ini, perintah melakukan operasi yang sama pada setiap argumen.
 
 ```shell
 mkdir src
@@ -90,10 +75,9 @@ mkdir docs
 mkdir src docs
 ```
 
-Syntactic sugar ini mungkin tampak tidak perlu pada awalnya, tetapi menjadi sangat kuat ketika digabungkan dengan _globbing_.
-Globbing atau glob adalah pola khusus yang akan diekspansi oleh shell sebelum memanggil program.
+Kemudahan sintaks ini mungkin awalnya tampak tidak perlu, tetapi menjadi sangat berguna jika digabungkan dengan _globbing_. Glob adalah pola khusus yang diekspansi shell sebelum memanggil program.
 
-Misalkan kita ingin menghapus semua berkas .py di folder saat ini secara non-rekursif. Dari yang kita pelajari pada kuliah sebelumnya kita dapat mencapainya dengan menjalankan
+Misalkan kita ingin menghapus semua berkas .py di folder saat ini secara nonrekursif. Berdasarkan kuliah sebelumnya, kita bisa menjalankan
 
 ```shell
 for file in $(ls | grep -P '\.py$'); do
@@ -101,16 +85,13 @@ for file in $(ls | grep -P '\.py$'); do
 done
 ```
 
-Tetapi kita dapat menggantinya dengan hanya `rm *.py`!
+Tetapi semua itu bisa diganti dengan `rm *.py` saja!
 
-Ketika kita mengetik `rm *.py` ke terminal, shell tidak akan memanggil program `/bin/rm` dengan argumen `['*.py']`.
-Sebaliknya, shell akan mencari berkas di folder saat ini yang cocok dengan pola `*.py` di mana `*` dapat cocok dengan string apa pun yang terdiri dari nol atau lebih karakter bertipe apa pun.
-Jadi jika folder kita memiliki `main.py` dan `utils.py` maka program `rm` akan menerima argumen `['main.py', 'utils.py']`.
+Saat kita mengetik `rm *.py` di terminal, shell tidak memanggil program `/bin/rm` dengan argumen `['*.py']`. Shell justru mencari berkas di folder saat ini yang cocok dengan pola `*.py`, dengan `*` cocok dengan string apa pun yang terdiri dari nol atau lebih karakter jenis apa pun. Jadi, jika folder kita berisi `main.py` dan `utils.py`, program `rm` menerima argumen `['main.py', 'utils.py']`.
 
-Glob yang paling umum Anda akan temukan adalah wildcard `*` (nol atau lebih dari apa pun), `?` (tepat satu dari apa pun) dan kurung kurawal.
-Kurung kurawal `{}` mengekspansi daftar pola yang dipisahkan koma menjadi beberapa argumen.
+Glob yang paling sering ditemui adalah wildcard `*` (nol atau lebih karakter apa pun), `?` (tepat satu karakter apa pun), dan kurung kurawal. Kurung kurawal `{}` mengekspansi daftar pola yang dipisahkan koma menjadi beberapa argumen.
 
-Dalam praktiknya, glob paling baik dipahami dengan contoh yang memotivasi.
+Dalam praktiknya, glob paling mudah dipahami lewat contoh yang menunjukkan kegunaannya.
 
 ```shell
 touch folder/{a,b,c}.py
@@ -130,25 +111,22 @@ mv *{.py,.sh} folder
 # Will move all *.py and *.sh files
 ```
 
-> Sebagian shell (misalnya zsh) mendukung bentuk glob yang bahkan lebih canggih seperti `**` yang akan diekspansi untuk menyertakan path rekursif. Jadi `rm **/*.py` akan menghapus semua berkas .py secara rekursif.
+> Beberapa shell (misalnya zsh) mendukung bentuk globbing yang lebih canggih seperti `**`, yang diekspansi sehingga mencakup path rekursif. Jadi, `rm **/*.py` menghapus semua berkas .py secara rekursif.
 
 
 ## Streams
 
-Setiap kali kita mengeksekusi pipeline program seperti
+Setiap kali menjalankan pipeline program seperti
 
 ```shell
 cat myfile | grep -P '\d+' | uniq -c
 ```
 
-kita melihat bahwa program `grep` berkomunikasi dengan kedua program `cat` dan `uniq`.
+kita melihat bahwa program `grep` berkomunikasi dengan program `cat` dan `uniq`.
 
-Pengamatan penting di sini adalah ketiga program dieksekusi sekaligus.
-Yakni, shell tidak memanggil cat terlebih dahulu, lalu grep, lalu uniq.
-Sebaliknya, ketiga program dijalankan dan shell menghubungkan output cat ke input grep serta output grep ke input uniq.
-Saat menggunakan operator pipe `|`, shell beroperasi pada aliran data yang mengalir dari satu program ke program berikutnya dalam rantai tersebut.
+Hal penting yang perlu diamati: ketiga program berjalan pada saat yang sama. Shell tidak memanggil cat dulu, lalu grep, lalu uniq. Ketiganya dijalankan sekaligus, lalu shell menghubungkan output cat ke input grep dan output grep ke input uniq. Saat memakai operator pipe `|`, shell bekerja pada stream data yang mengalir dari satu program ke program berikutnya dalam rangkaian.
 
-Kita dapat mendemonstrasikan konkurensi ini, semua perintah dalam pipeline mulai segera:
+Konkurensi ini bisa diperagakan; semua perintah dalam pipeline langsung dimulai:
 
 ```console
 $ (sleep 15 && cat numbers.txt) | grep -P '^\d$' | sort | uniq  &
@@ -161,9 +139,9 @@ $ ps | grep -P '(sleep|cat|grep|sort|uniq)'
   32948 pts/1    00:00:00 grep
 ```
 
-Kita dapat melihat bahwa semua proses kecuali `cat` berjalan segera. Shell menjalankan semua proses dan menghubungkan stream-nya sebelum ada yang selesai. `cat` baru akan dimulai setelah sleep selesai, dan output `cat` akan dikirim ke grep dan seterusnya.
+Terlihat bahwa semua proses kecuali `cat` langsung berjalan. Shell menjalankan semua proses dan menghubungkan stream-nya sebelum satu pun selesai. `cat` baru dimulai setelah sleep selesai, lalu output `cat` dikirim ke grep, dan seterusnya.
 
-Setiap program memiliki input stream, yang diberi label stdin (untuk standard input). Saat melakukan piping, stdin terhubung secara otomatis. Dalam sebuah skrip, banyak program menerima `-` sebagai nama berkas yang berarti "baca dari stdin":
+Setiap program punya stream input yang disebut stdin (standard input). Dalam pipe, stdin dihubungkan secara otomatis. Di dalam skrip, banyak program menerima `-` sebagai nama berkas yang berarti "baca dari stdin":
 
 ```shell
 # These are equivalent when data comes from a pipe
@@ -171,9 +149,7 @@ echo "hello" | grep "hello"
 echo "hello" | grep "hello" -
 ```
 
-Demikian pula, setiap program memiliki dua output stream: stdout dan stderr.
-Standard output adalah yang paling sering ditemui dan merupakan yang digunakan untuk melakukan piping output program ke perintah berikutnya dalam pipeline.
-Standard error adalah stream alternatif yang dimaksudkan agar program melaporkan peringatan dan jenis masalah lain, tanpa output tersebut diurai oleh perintah berikutnya dalam rantai.
+Demikian pula, setiap program punya dua stream output: stdout dan stderr. Standard output adalah yang paling sering dijumpai dan dipakai untuk meneruskan output program ke perintah berikutnya dalam pipeline. Standard error adalah stream alternatif tempat program melaporkan peringatan dan masalah lain, tanpa ikut di-parse oleh perintah berikutnya dalam rangkaian.
 
 ```console
 $ ls /nonexistent
@@ -185,7 +161,7 @@ $ ls /nonexistent 2>/dev/null
 # No output - stderr was redirected to /dev/null
 ```
 
-Shell menyediakan sintaks untuk me-redirect stream ini. Berikut beberapa contoh ilustratif.
+Shell menyediakan sintaks untuk mengalihkan (redirect) stream ini. Berikut beberapa contohnya.
 
 ```shell
 # Redirect stdout to a file (overwrite)
@@ -207,26 +183,21 @@ grep "pattern" < input.txt
 cmd > /dev/null 2>&1
 ```
 
-Tool kuat lain yang menjadi contoh filosofi Unix adalah [`fzf`](https://github.com/junegunn/fzf), sebuah fuzzy finder. Tool ini membaca baris dari stdin dan menyediakan antarmuka interaktif untuk memfilter dan memilih:
+Tool ampuh lain yang mencerminkan filosofi Unix adalah [`fzf`](https://github.com/junegunn/fzf), sebuah fuzzy finder. Program ini membaca baris dari stdin dan menyediakan antarmuka interaktif untuk memfilter dan memilih:
 
 ```console
 $ ls | fzf
 $ cat ~/.bash_history | fzf
 ```
 
-`fzf` dapat diintegrasikan dengan banyak operasi shell. Kita akan melihat lebih banyak penggunaannya ketika membahas kustomisasi shell.
+`fzf` bisa diintegrasikan dengan banyak operasi shell. Kita akan melihat kegunaan lainnya saat membahas kustomisasi shell.
 
 
 ## Environment variables
 
-Untuk menetapkan variabel di bash kita menggunakan sintaks `foo=bar`, lalu mengakses nilai variabel tersebut dengan sintaks `$foo`.
-Perhatikan bahwa `foo = bar` adalah sintaks yang tidak valid karena shell akan mengurainya sebagai pemanggilan program `foo` dengan argumen `['=', 'bar']`.
-Dalam shell scripting peran karakter spasi adalah melakukan pemisahan argumen.
-Perilaku ini bisa membingungkan dan sulit dibiasakan, jadi ingatlah hal ini.
+Untuk mengisi variabel di bash, gunakan sintaks `foo=bar`, lalu akses nilainya dengan sintaks `$foo`. Perhatikan bahwa `foo = bar` adalah sintaks yang tidak valid, karena shell mem-parse-nya sebagai pemanggilan program `foo` dengan argumen `['=', 'bar']`. Dalam shell scripting, karakter spasi berperan memisahkan argumen. Perilaku ini bisa membingungkan dan perlu waktu untuk terbiasa, jadi ingatlah baik-baik.
 
-Variabel shell tidak memiliki tipe, semuanya string.
-Perhatikan bahwa saat menulis ekspresi string di shell, single quote dan double quote tidak dapat dipertukarkan.
-String yang dibatasi `'` adalah string literal dan tidak akan mengekspansi variabel, melakukan command substitution, atau memproses escape sequence, sedangkan string yang dibatasi `"` akan melakukannya.
+Variabel shell tidak punya tipe; semuanya string. Saat menulis string di shell, tanda kutip tunggal dan ganda tidak bisa dipertukarkan. String yang diapit `'` adalah string literal: variabel tidak diekspansi, command substitution tidak dilakukan, dan escape sequence tidak diproses. String yang diapit `"` melakukan semua itu.
 
 ```shell
 foo=bar
@@ -236,32 +207,26 @@ echo '$foo'
 # prints $foo
 ```
 
-Untuk menangkap output sebuah perintah ke dalam variabel kita menggunakan _command substitution_.
-Ketika kita mengeksekusi
+Untuk menangkap output perintah ke dalam variabel, gunakan _command substitution_. Saat kita menjalankan
 ```shell
 files=$(ls)
 echo "$files" | grep README
 echo "$files" | grep ".py"
 ```
-output (secara konkret stdout) dari ls ditempatkan ke dalam variabel `$files` yang dapat kita akses kemudian.
-Isi variabel `$files` memang menyertakan newline dari output ls, yang merupakan cara program seperti `grep` mengetahui untuk beroperasi pada setiap item secara independen.
+output (tepatnya stdout) dari ls disimpan ke variabel `$files` yang bisa diakses kemudian. Isi variabel `$files` mencakup karakter newline dari output ls, dan dengan cara itulah program seperti `grep` tahu bahwa setiap item harus diproses secara terpisah.
 
-Fitur serupa yang kurang dikenal adalah _process substitution_, `<( CMD )` akan mengeksekusi `CMD` dan menempatkan outputnya dalam berkas sementara serta mengganti `<()` dengan nama berkas tersebut.
-Ini berguna ketika perintah mengharapkan nilai diberikan melalui berkas alih-alih melalui STDIN.
-Misalnya, `diff <(ls src) <(ls docs)` akan menunjukkan perbedaan antara berkas di direktori `src` dan `docs`.
+Fitur serupa yang kurang dikenal adalah _process substitution_: `<( CMD )` menjalankan `CMD`, menyimpan output-nya ke berkas sementara, lalu mengganti `<()` dengan nama berkas itu. Ini berguna ketika sebuah perintah mengharapkan nilai diberikan lewat berkas, bukan lewat STDIN. Misalnya, `diff <(ls src) <(ls docs)` menampilkan perbedaan antara berkas di direktori `src` dan `docs`.
 
-Setiap kali program shell memanggil program lain, program tersebut meneruskan sekumpulan variabel yang sering disebut _environment variables_.
-Dari dalam shell kita dapat menemukan environment variable saat ini dengan menjalankan `printenv`.
-Untuk meneruskan environment variable secara eksplisit kita dapat mengawali sebuah perintah dengan penetapan variabel
+Setiap kali memanggil program lain, sebuah program shell meneruskan sekumpulan variabel yang sering disebut _environment variable_. Dari dalam shell, environment variable saat ini bisa dilihat dengan menjalankan `printenv`. Untuk meneruskan environment variable secara eksplisit, awali perintah dengan pengisian variabel
 
-> Environment variable secara konvensi ditulis dalam ALL_CAPS (misalnya, `HOME`, `PATH`, `DEBUG`). Ini adalah konvensi, bukan persyaratan teknis, tetapi mengikutinya membantu membedakan environment variable dari variabel shell lokal yang biasanya huruf kecil.
+> Menurut konvensi, environment variable ditulis dengan HURUF_KAPITAL (misalnya `HOME`, `PATH`, `DEBUG`). Ini hanya konvensi, bukan keharusan teknis, tetapi mengikutinya membantu membedakan environment variable dari variabel shell lokal yang biasanya huruf kecil.
 
 ```shell
 TZ=Asia/Tokyo date  # prints the current time in Tokyo
 echo $TZ  # this will be empty, since TZ was only set for the child command
 ```
 
-Alternatifnya, kita dapat menggunakan fungsi bawaan `export` yang akan mengubah environment kita saat ini sehingga semua child process akan mewarisi variabel tersebut:
+Cara lain adalah memakai fungsi bawaan `export`, yang mengubah environment kita saat ini sehingga semua proses anak mewarisi variabel itu:
 
 ```shell
 export DEBUG=1
@@ -270,23 +235,17 @@ bash -c 'echo $DEBUG'
 # prints 1
 ```
 
-Untuk menghapus variabel gunakan perintah bawaan `unset`, misalnya `unset DEBUG`.
+Untuk menghapus variabel, gunakan perintah bawaan `unset`, misalnya `unset DEBUG`.
 
-> Environment variable adalah konvensi shell lainnya. Variabel tersebut dapat digunakan untuk mengubah perilaku banyak program secara implisit, bukan eksplisit. Misalnya, shell menetapkan environment variable `$HOME` dengan path folder home pengguna saat ini. Kemudian program dapat mengakses variabel ini untuk memperoleh informasi tersebut, alih-alih memerlukan `--home /home/alice` yang eksplisit. Contoh umum lainnya adalah `$TZ`, yang digunakan banyak program untuk memformat tanggal dan waktu sesuai timezone yang ditentukan.
+> Environment variable adalah konvensi shell yang lain. Kegunaannya adalah mengubah perilaku banyak program secara implisit, bukan eksplisit. Misalnya, shell mengisi environment variable `$HOME` dengan path folder home pengguna saat ini. Program lalu bisa membaca variabel ini tanpa perlu meminta `--home /home/alice` secara eksplisit. Contoh umum lain adalah `$TZ`, yang dipakai banyak program untuk memformat tanggal dan waktu sesuai zona waktu yang ditentukan.
 
 ## Return codes
 
-Seperti yang kita lihat sebelumnya, output utama sebuah program shell disampaikan melalui stream stdout/stderr dan efek samping pada file system.
+Seperti yang sudah kita lihat, output utama program shell disampaikan lewat stream stdout/stderr dan efek samping pada sistem berkas.
 
-Secara default skrip shell akan mengembalikan exit code nol.
-Konvensinya adalah nol berarti semuanya berjalan baik sedangkan nilai bukan nol berarti ada masalah yang ditemui.
-Untuk mengembalikan exit code bukan nol kita harus menggunakan perintah bawaan shell `exit NUM`.
-Kita dapat mengakses return code perintah terakhir yang dijalankan dengan mengakses variabel khusus `$?`.
+Secara default, skrip shell mengembalikan exit code nol. Menurut konvensi, nol berarti semuanya berjalan lancar, sedangkan bukan nol berarti ada masalah. Untuk mengembalikan exit code selain nol, gunakan perintah bawaan shell `exit NUM`. Return code dari perintah yang terakhir dijalankan bisa diakses lewat variabel khusus `$?`.
 
-Shell memiliki operator boolean `&&` dan `||` untuk melakukan operasi AND dan OR masing-masing.
-Tidak seperti yang ditemui pada bahasa pemrograman biasa, operator di shell beroperasi pada return code program.
-Keduanya adalah operator [short-circuiting](https://en.wikipedia.org/wiki/Short-circuit_evaluation).
-Ini berarti keduanya dapat digunakan untuk menjalankan perintah secara kondisional berdasarkan keberhasilan atau kegagalan perintah sebelumnya, di mana keberhasilan ditentukan berdasarkan apakah return code bernilai nol atau tidak. Beberapa contoh:
+Shell punya operator boolean `&&` dan `||` untuk operasi AND dan OR. Berbeda dengan operator di bahasa pemrograman biasa, operator di shell bekerja pada return code program. Keduanya adalah operator [short-circuiting](https://en.wikipedia.org/wiki/Short-circuit_evaluation). Artinya, keduanya bisa dipakai untuk menjalankan perintah secara kondisional berdasarkan berhasil atau gagalnya perintah sebelumnya, dengan keberhasilan ditentukan dari apakah return code-nya nol. Beberapa contoh:
 
 ```shell
 # echo will only run if grep succeeds (finds a match)
@@ -302,7 +261,7 @@ true && echo "This will always print"
 false || echo "This will always print"
 ```
 
-Prinsip yang sama berlaku untuk pernyataan `if` dan `while`, keduanya menggunakan return code untuk mengambil keputusan:
+Prinsip yang sama berlaku untuk statement `if` dan `while`; keduanya mengambil keputusan berdasarkan return code:
 
 ```shell
 # if uses the return code of the condition command (0 = true, nonzero = false)
@@ -318,9 +277,7 @@ done < file.txt
 
 ## Signals
 
-Dalam beberapa kasus Anda perlu menginterupsi program saat sedang dieksekusi, misalnya jika sebuah perintah terlalu lama selesai.
-Cara paling sederhana untuk menginterupsi program adalah menekan `Ctrl-C` dan perintah tersebut mungkin akan berhenti.
-Tetapi bagaimana ini sebenarnya bekerja dan mengapa kadang gagal menghentikan prosesnya?
+Kadang Anda perlu menginterupsi program yang sedang berjalan, misalnya karena sebuah perintah terlalu lama selesai. Cara paling sederhana adalah menekan `Ctrl-C`, dan perintah itu mungkin akan berhenti. Namun, bagaimana sebenarnya cara kerjanya, dan mengapa kadang prosesnya tidak berhenti?
 
 ```console
 $ sleep 100
@@ -328,21 +285,19 @@ $ sleep 100
 $
 ```
 
-> Perhatikan, di sini `^C` adalah cara `Ctrl-C` ditampilkan ketika diketik di terminal.
+> Catatan: `^C` di sini adalah cara terminal menampilkan `Ctrl-C` saat diketik.
 
-Di balik layar, yang terjadi di sini adalah sebagai berikut:
+Di balik layar, inilah yang terjadi:
 
 1. Kita menekan `Ctrl-C`
-2. Shell mengidentifikasi kombinasi karakter khusus tersebut
+2. Shell mengenali kombinasi karakter khusus itu
 3. Proses shell mengirim sinyal SIGINT ke proses `sleep`
-4. Sinyal tersebut menginterupsi eksekusi proses `sleep`
+4. Sinyal itu menginterupsi eksekusi proses `sleep`
 
-Sinyal adalah mekanisme komunikasi khusus.
-Ketika sebuah proses menerima sinyal, proses menghentikan eksekusinya, menangani sinyal tersebut dan berpotensi mengubah alur eksekusi berdasarkan informasi yang dibawa sinyal. Karena alasan ini, sinyal adalah _software interrupt_.
+Sinyal adalah mekanisme komunikasi khusus. Saat menerima sinyal, proses menghentikan eksekusinya, menangani sinyal itu, dan mungkin mengubah alur eksekusi berdasarkan informasi yang dibawa sinyal. Karena itu, sinyal merupakan _software interrupt_.
 
 
-Dalam kasus kita, ketika mengetik `Ctrl-C` ini memicu shell untuk mengirimkan sinyal `SIGINT` ke proses.
-Berikut contoh minimal program Python yang menangkap `SIGINT` dan mengabaikannya, sehingga tidak lagi berhenti. Untuk mematikan program ini kita sekarang dapat menggunakan sinyal `SIGQUIT`, dengan mengetik `Ctrl-\`.
+Dalam contoh kita, mengetik `Ctrl-C` membuat shell mengirim sinyal `SIGINT` ke proses. Berikut contoh minimal program Python yang menangkap `SIGINT` dan mengabaikannya, sehingga tidak lagi berhenti. Untuk mematikan program ini, kita bisa memakai sinyal `SIGQUIT` dengan mengetik `Ctrl-\`.
 
 ```python
 #!/usr/bin/env python
@@ -359,7 +314,7 @@ while True:
     i += 1
 ```
 
-Berikut yang terjadi jika kita mengirim `SIGINT` dua kali ke program ini, diikuti `SIGQUIT`. Perhatikan bahwa `^` adalah cara `Ctrl` ditampilkan ketika diketik di terminal.
+Inilah yang terjadi jika kita mengirim `SIGINT` dua kali ke program ini, lalu `SIGQUIT`. Perhatikan bahwa `^` adalah cara terminal menampilkan `Ctrl`.
 
 ```console
 $ python sigint.py
@@ -370,25 +325,20 @@ I got a SIGINT, but I am not stopping
 30^\[1]    39913 quit       python sigint.py
 ```
 
-Meskipun `SIGINT` dan `SIGQUIT` keduanya biasanya terkait dengan permintaan yang berhubungan dengan terminal, sinyal yang lebih generik untuk meminta proses keluar secara graceful adalah sinyal `SIGTERM`.
-Untuk mengirim sinyal ini kita dapat menggunakan perintah [`kill`](https://www.man7.org/linux/man-pages/man1/kill.1.html), dengan sintaks `kill -TERM <PID>`.
+`SIGINT` dan `SIGQUIT` biasanya terkait dengan permintaan dari terminal. Sinyal yang lebih umum untuk meminta proses keluar dengan rapi adalah `SIGTERM`. Untuk mengirimnya, gunakan perintah [`kill`](https://www.man7.org/linux/man-pages/man1/kill.1.html) dengan sintaks `kill -TERM <PID>`.
 
-Sinyal dapat melakukan hal lain selain mematikan proses. Misalnya, `SIGSTOP` menjeda sebuah proses. Di terminal, mengetik `Ctrl-Z` akan memicu shell mengirim sinyal `SIGTSTP`, singkatan dari Terminal Stop (yakni versi terminal dari `SIGSTOP`).
+Sinyal bisa melakukan hal lain selain mematikan proses. Misalnya, `SIGSTOP` menjeda proses. Di terminal, mengetik `Ctrl-Z` membuat shell mengirim sinyal `SIGTSTP`, singkatan dari Terminal Stop (yaitu `SIGSTOP` versi terminal).
 
-Kita kemudian dapat melanjutkan job yang dijeda tersebut di foreground atau di background menggunakan [`fg`](https://www.man7.org/linux/man-pages/man1/fg.1p.html) atau [`bg`](https://man7.org/linux/man-pages/man1/bg.1p.html), masing-masing.
+Job yang dijeda bisa dilanjutkan di foreground dengan [`fg`](https://www.man7.org/linux/man-pages/man1/fg.1p.html) atau di background dengan [`bg`](https://man7.org/linux/man-pages/man1/bg.1p.html).
 
-Perintah [`jobs`](https://www.man7.org/linux/man-pages/man1/jobs.1p.html) mencantumkan job yang belum selesai yang terkait dengan sesi terminal saat ini.
-Anda dapat merujuk job tersebut menggunakan pid-nya (Anda dapat menggunakan [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) untuk mengetahuinya).
-Lebih intuitif, Anda juga dapat merujuk sebuah proses menggunakan simbol persen diikuti nomor job-nya (ditampilkan oleh `jobs`). Untuk merujuk job terakhir yang di-background Anda dapat menggunakan parameter khusus `$!`.
+Perintah [`jobs`](https://www.man7.org/linux/man-pages/man1/jobs.1p.html) menampilkan job yang belum selesai di sesi terminal saat ini. Job itu bisa dirujuk dengan pid-nya (gunakan [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) untuk mengetahuinya). Cara yang lebih intuitif: rujuk proses dengan tanda persen diikuti nomor job-nya (yang ditampilkan `jobs`). Untuk merujuk job terakhir yang dijalankan di background, gunakan parameter khusus `$!`.
 
-Satu hal lagi yang perlu diketahui adalah sufiks `&` pada sebuah perintah akan menjalankan perintah tersebut di background, mengembalikan prompt kepada Anda, meskipun perintah itu tetap menggunakan STDOUT shell yang bisa mengganggu (gunakan shell redirection dalam kasus itu). Setara dengan itu, untuk mem-background program yang sudah berjalan Anda dapat melakukan `Ctrl-Z` diikuti `bg`.
+Satu hal lagi: akhiran `&` pada perintah menjalankan perintah itu di background sehingga Anda langsung mendapatkan prompt kembali. Namun, perintah itu tetap memakai STDOUT milik shell, yang bisa mengganggu (gunakan redirection shell dalam kasus ini). Untuk memindahkan program yang sudah berjalan ke background, tekan `Ctrl-Z` lalu jalankan `bg`.
 
 
-Perhatikan bahwa proses yang di-background masih merupakan child process dari terminal Anda dan akan mati jika Anda menutup terminal (ini akan mengirim sinyal lain, `SIGHUP`).
-Untuk mencegah hal itu terjadi Anda dapat menjalankan program dengan [`nohup`](https://www.man7.org/linux/man-pages/man1/nohup.1.html) (wrapper untuk mengabaikan `SIGHUP`), atau menggunakan `disown` jika proses sudah dimulai.
-Alternatifnya, Anda dapat menggunakan terminal multiplexer seperti yang akan kita lihat pada bagian berikutnya.
+Perlu diingat bahwa proses di background tetap merupakan proses anak dari terminal Anda dan akan mati jika terminal ditutup (yang mengirim satu sinyal lain lagi, `SIGHUP`). Untuk mencegahnya, jalankan program dengan [`nohup`](https://www.man7.org/linux/man-pages/man1/nohup.1.html) (wrapper untuk mengabaikan `SIGHUP`), atau gunakan `disown` jika prosesnya sudah telanjur berjalan. Alternatifnya, gunakan terminal multiplexer seperti yang akan kita lihat di bagian berikutnya.
 
-Berikut adalah contoh sesi untuk memamerkan beberapa konsep tersebut.
+Berikut contoh sesi yang menunjukkan beberapa konsep ini.
 
 ```
 $ sleep 1000
@@ -415,11 +365,11 @@ $ kill %2
 [2]  + 18745 terminated  nohup sleep 2000
 ```
 
-Sinyal khusus adalah `SIGKILL` karena sinyal ini tidak dapat ditangkap oleh proses dan akan selalu menghentikannya segera. Namun, sinyal ini dapat menimbulkan efek samping buruk seperti meninggalkan child process yang yatim.
+Salah satu sinyal khusus adalah `SIGKILL`, karena tidak bisa ditangkap oleh proses dan selalu langsung mematikannya. Namun, efek sampingnya bisa buruk, misalnya meninggalkan proses anak yang yatim (orphan).
 
-Anda dapat mempelajari lebih lanjut tentang sinyal-sinyal ini dan sinyal lainnya [di sini](https://en.wikipedia.org/wiki/Signal_(IPC)) atau dengan mengetik [`man signal`](https://www.man7.org/linux/man-pages/man7/signal.7.html) atau `kill -l`.
+Anda bisa mempelajari sinyal ini dan sinyal lain lebih lanjut [di sini](https://en.wikipedia.org/wiki/Signal_(IPC)), atau dengan mengetik [`man signal`](https://www.man7.org/linux/man-pages/man7/signal.7.html) atau `kill -l`.
 
-Di dalam skrip shell, Anda dapat menggunakan bawaan `trap` untuk mengeksekusi perintah ketika sinyal diterima. Ini berguna untuk operasi pembersihan:
+Di dalam skrip shell, Anda bisa memakai perintah bawaan `trap` untuk menjalankan perintah saat sinyal diterima. Ini berguna untuk operasi pembersihan:
 
 ```shell
 #!/usr/bin/env bash
@@ -495,15 +445,15 @@ So far we've focused on your local machine, but many of these skills become even
 
 # Mesin Jarak Jauh
 
-Semakin umum bagi programmer untuk bekerja dengan server jarak jauh dalam pekerjaan sehari-hari mereka. Tool yang paling umum untuk tugas ini adalah SSH (Secure Shell) yang akan membantu kita terhubung ke server jarak jauh dan menyediakan antarmuka shell yang sudah familiar. Kita terhubung ke server dengan perintah seperti:
+Bekerja dengan server jarak jauh makin umum dalam keseharian programmer. Tool yang paling umum untuk itu adalah SSH (Secure Shell), yang menghubungkan kita ke server jarak jauh dan menyediakan antarmuka shell yang sudah kita kenal. Kita terhubung ke server dengan perintah seperti:
 
 ```bash
 ssh alice@server.mit.edu
 ```
 
-Di sini kita mencoba ssh sebagai pengguna `alice` di server `server.mit.edu`.
+Di sini kita mencoba ssh sebagai pengguna `alice` ke server `server.mit.edu`.
 
-Fitur `ssh` yang sering terlewat adalah kemampuan menjalankan perintah secara non-interaktif. `ssh` menangani pengiriman stdin dan penerimaan stdout perintah dengan benar, sehingga kita dapat menggabungkannya dengan perintah lain
+Fitur `ssh` yang sering terlewat adalah kemampuan menjalankan perintah secara noninteraktif. `ssh` menangani dengan benar pengiriman stdin dan penerimaan stdout perintah, sehingga bisa digabungkan dengan perintah lain
 
 ```shell
 # here ls runs in the remote, and wc runs locally
@@ -514,22 +464,18 @@ ssh alice@server 'ls | wc -l'
 
 ```
 
-> Coba pasang [Mosh](https://mosh.org/) sebagai pengganti SSH yang dapat menangani pemutusan koneksi, masuk/keluar dari sleep, pergantian jaringan dan menangani tautan dengan latency tinggi.
+> Coba pasang [Mosh](https://mosh.org/) sebagai pengganti SSH yang mampu menangani koneksi terputus, komputer yang masuk/keluar mode sleep, perpindahan jaringan, dan koneksi berlatensi tinggi.
 
-Agar `ssh` memungkinkan kita menjalankan perintah di server jarak jauh, kita perlu membuktikan bahwa kita berwenang melakukannya.
-Kita dapat melakukannya melalui password atau ssh key.
-Autentikasi berbasis key memanfaatkan public-key cryptography untuk membuktikan kepada server bahwa klien memiliki private key rahasia tanpa mengungkapkan key tersebut.
-Autentikasi berbasis key lebih praktis sekaligus lebih aman, sehingga sebaiknya Anda memilihnya.
-Perhatikan bahwa private key (sering `~/.ssh/id_rsa` dan lebih baru `~/.ssh/id_ed25519`) secara efektif adalah password Anda, jadi perlakukan seperti itu dan jangan pernah membagikan isinya.
+Supaya `ssh` mengizinkan kita menjalankan perintah di server jarak jauh, kita harus membuktikan bahwa kita berhak melakukannya. Caranya bisa dengan password atau ssh key. Autentikasi berbasis key memakai kriptografi public-key untuk membuktikan kepada server bahwa klien memiliki private key yang rahasia, tanpa mengungkapkan key itu. Autentikasi berbasis key lebih praktis sekaligus lebih aman, jadi sebaiknya itu yang dipakai. Perhatikan bahwa private key (sering kali `~/.ssh/id_rsa`, dan belakangan `~/.ssh/id_ed25519`) pada dasarnya adalah password Anda, jadi perlakukan seperti password dan jangan pernah membagikan isinya.
 
-Untuk menghasilkan pasangan key Anda dapat menjalankan [`ssh-keygen`](https://www.man7.org/linux/man-pages/man1/ssh-keygen.1.html).
+Untuk membuat pasangan key, jalankan [`ssh-keygen`](https://www.man7.org/linux/man-pages/man1/ssh-keygen.1.html).
 ```bash
 ssh-keygen -a 100 -t ed25519 -f ~/.ssh/id_ed25519
 ```
 
-Jika Anda pernah mengonfigurasi push ke GitHub menggunakan SSH key, maka Anda mungkin pernah melakukan langkah-langkah yang diuraikan [di sini](https://help.github.com/articles/connecting-to-github-with-ssh/) dan sudah memiliki pasangan key yang valid. Untuk memeriksa apakah Anda memiliki passphrase dan memvalidasinya Anda dapat menjalankan `ssh-keygen -y -f /path/to/key`.
+Jika pernah mengatur push ke GitHub dengan SSH key, Anda mungkin sudah melakukan langkah-langkah [di sini](https://help.github.com/articles/connecting-to-github-with-ssh/) dan sudah punya pasangan key yang valid. Untuk memeriksa apakah key Anda punya passphrase dan memvalidasinya, jalankan `ssh-keygen -y -f /path/to/key`.
 
-Di sisi server `ssh` akan memeriksa `.ssh/authorized_keys` untuk menentukan klien mana yang boleh masuk. Untuk menyalin public key Anda dapat menggunakan:
+Di sisi server, `ssh` memeriksa `.ssh/authorized_keys` untuk menentukan klien mana yang boleh masuk. Untuk menyalin public key ke server, gunakan:
 
 ```bash
 cat .ssh/id_ed25519.pub | ssh alice@remote 'cat >> ~/.ssh/authorized_keys'
@@ -539,9 +485,9 @@ cat .ssh/id_ed25519.pub | ssh alice@remote 'cat >> ~/.ssh/authorized_keys'
 ssh-copy-id -i .ssh/id_ed25519 alice@remote
 ```
 
-Selain menjalankan perintah, koneksi yang dibangun ssh dapat digunakan untuk mentransfer berkas dari dan ke server secara aman. [`scp`](https://www.man7.org/linux/man-pages/man1/scp.1.html) adalah tool paling tradisional dan sintaksnya adalah `scp path/to/local_file remote_host:path/to/remote_file`. [`rsync`](https://www.man7.org/linux/man-pages/man1/rsync.1.html) meningkatkan `scp` dengan mendeteksi berkas identik di lokal dan remote, serta mencegah penyalinan ulang berkas tersebut. Tool ini juga memberikan kendali lebih terperinci atas symlink, permission dan memiliki fitur tambahan seperti flag `--partial` yang dapat melanjutkan dari penyalinan yang sebelumnya terinterupsi. `rsync` memiliki sintaks yang mirip dengan `scp`.
+Selain untuk menjalankan perintah, koneksi ssh bisa dipakai untuk mentransfer berkas dari dan ke server secara aman. [`scp`](https://www.man7.org/linux/man-pages/man1/scp.1.html) adalah tool paling tradisional, dengan sintaks `scp path/to/local_file remote_host:path/to/remote_file`. [`rsync`](https://www.man7.org/linux/man-pages/man1/rsync.1.html) lebih baik daripada `scp` karena mendeteksi berkas yang identik di lokal dan remote serta tidak menyalinnya lagi. Tool ini juga memberi kendali lebih rinci atas symlink dan permission, serta punya fitur tambahan seperti flag `--partial` yang bisa melanjutkan penyalinan yang sempat terputus. Sintaks `rsync` mirip dengan `scp`.
 
-Konfigurasi klien SSH berada di `~/.ssh/config` dan memungkinkan kita mendeklarasikan host serta menetapkan pengaturan default untuknya. Berkas konfigurasi ini tidak hanya dibaca oleh `ssh` tetapi juga program lain seperti `scp`, `rsync`, `mosh`, &c.
+Konfigurasi klien SSH ada di `~/.ssh/config`, tempat kita bisa mendeklarasikan host dan menetapkan pengaturan default-nya. Berkas konfigurasi ini tidak hanya dibaca oleh `ssh`, tetapi juga oleh program lain seperti `scp`, `rsync`, `mosh`, dan sebagainya.
 
 ```bash
 Host vm
@@ -560,58 +506,49 @@ Host *.mit.edu
 
 # Terminal Multiplexers
 
-Saat menggunakan command line interface Anda akan sering ingin menjalankan lebih dari satu hal sekaligus.
-Misalnya, Anda mungkin ingin menjalankan editor dan program Anda secara berdampingan.
-Meskipun hal ini dapat dicapai dengan membuka jendela terminal baru, menggunakan terminal multiplexer adalah solusi yang lebih serbaguna.
+Saat memakai command-line interface, Anda sering ingin menjalankan lebih dari satu hal sekaligus. Misalnya, menjalankan editor dan program Anda berdampingan. Meskipun bisa dilakukan dengan membuka jendela terminal baru, terminal multiplexer adalah solusi yang lebih serbaguna.
 
-Terminal multiplexer seperti [`tmux`](https://www.man7.org/linux/man-pages/man1/tmux.1.html) memungkinkan Anda memultipleks jendela terminal menggunakan pane dan tab sehingga Anda dapat berinteraksi dengan beberapa sesi shell secara efisien.
-Selain itu, terminal multiplexer memungkinkan Anda melepas sesi terminal saat ini dan menghubungkannya kembali di waktu lain.
-Karena itu, terminal multiplexer sangat praktis saat bekerja dengan mesin jarak jauh, karena menghindari kebutuhan menggunakan `nohup` dan trik serupa.
+Terminal multiplexer seperti [`tmux`](https://www.man7.org/linux/man-pages/man1/tmux.1.html) memungkinkan Anda membagi jendela terminal menjadi pane dan tab sehingga bisa berinteraksi dengan beberapa sesi shell secara efisien. Selain itu, Anda bisa melepaskan (detach) sesi terminal saat ini dan menyambungkannya kembali (attach) di lain waktu. Karena itu, terminal multiplexer sangat praktis saat bekerja dengan mesin jarak jauh, sebab Anda tidak perlu memakai `nohup` dan trik serupa.
 
-Terminal multiplexer paling populer saat ini adalah [`tmux`](https://www.man7.org/linux/man-pages/man1/tmux.1.html). `tmux` sangat dapat dikonfigurasi dan dengan menggunakan keybinding terkait Anda dapat membuat beberapa tab dan pane serta bernavigasi di antaranya dengan cepat.
+Terminal multiplexer paling populer saat ini adalah [`tmux`](https://www.man7.org/linux/man-pages/man1/tmux.1.html). `tmux` sangat bisa dikonfigurasi, dan dengan keybinding-nya Anda bisa membuat banyak tab dan pane serta berpindah di antaranya dengan cepat.
 
-`tmux` mengharapkan Anda mengetahui keybinding-nya, dan semuanya berbentuk `<C-b> x` yang berarti (1) tekan `Ctrl+b`, (2) lepaskan `Ctrl+b`, lalu (3) tekan `x`. `tmux` memiliki hierarki objek berikut:
-- **Sessions** - sebuah session adalah workspace independen dengan satu atau lebih window
+`tmux` mengharuskan Anda mengetahui keybinding-nya. Semuanya berbentuk `<C-b> x`, yang berarti (1) tekan `Ctrl+b`, (2) lepaskan `Ctrl+b`, lalu (3) tekan `x`. `tmux` punya hierarki objek berikut:
+- **Session** - ruang kerja independen dengan satu atau beberapa window
     + `tmux` memulai session baru.
-    + `tmux new -s NAME` memulainya dengan nama tersebut.
-    + `tmux ls` mencantumkan session saat ini
-    + Di dalam `tmux` mengetik `<C-b> d` melepas session saat ini
-    + `tmux a` menghubungkan session terakhir. Anda dapat menggunakan flag `-t` untuk menentukan yang mana
+    + `tmux new -s NAME` memulai session baru dengan nama itu.
+    + `tmux ls` menampilkan daftar session saat ini
+    + Di dalam `tmux`, mengetik `<C-b> d`  melepaskan (detach) session saat ini
+    + `tmux a` menyambungkan ke session terakhir. Gunakan flag `-t` untuk menentukan session tertentu
 
-- **Windows** - Setara dengan tab di editor atau browser, window adalah bagian yang terpisah secara visual dari session yang sama
-    + `<C-b> c` Membuat window baru. Untuk menutupnya Anda cukup mengakhiri shell dengan `<C-d>`
-    + `<C-b> N` Pindah ke window ke-_N_. Perhatikan window diberi nomor
-    + `<C-b> p` Pindah ke window sebelumnya
-    + `<C-b> n` Pindah ke window berikutnya
+- **Window** - Setara dengan tab di editor atau browser; bagian yang terpisah secara visual dari session yang sama
+    + `<C-b> c` Membuat window baru. Untuk menutupnya, cukup akhiri shell-nya dengan `<C-d>`
+    + `<C-b> N` Pergi ke window ke-_N_. Perhatikan bahwa window diberi nomor
+    + `<C-b> p` Pergi ke window sebelumnya
+    + `<C-b> n` Pergi ke window berikutnya
     + `<C-b> ,` Mengganti nama window saat ini
-    + `<C-b> w` Mencantumkan window saat ini
+    + `<C-b> w` Menampilkan daftar window saat ini
 
-- **Panes** - Seperti split di vim, pane memungkinkan Anda memiliki beberapa shell dalam tampilan visual yang sama.
+- **Pane** - Seperti split di vim, pane memungkinkan Anda membuka beberapa shell dalam satu tampilan yang sama.
     + `<C-b> "` Membagi pane saat ini secara horizontal
     + `<C-b> %` Membagi pane saat ini secara vertikal
-    + `<C-b> <direction>` Pindah ke pane pada _direction_ yang ditentukan. Direction di sini berarti tombol panah.
-    + `<C-b> z` Mengaktifkan/mematikan zoom untuk pane saat ini
-    + `<C-b> [` Mulai scrollback. Anda kemudian dapat menekan `<space>` untuk memulai seleksi dan `<enter>` untuk menyalin seleksi tersebut.
-    + `<C-b> <space>` Berputar melalui pengaturan pane.
+    + `<C-b> <direction>` Pindah ke pane di _arah_ yang ditentukan. Arah di sini berarti tombol panah.
+    + `<C-b> z` Mengaktifkan/menonaktifkan zoom untuk pane saat ini
+    + `<C-b> [` Memulai scrollback. Setelah itu, tekan `<space>` untuk memulai seleksi dan `<enter>` untuk menyalinnya.
+    + `<C-b> <space>` Berganti-ganti susunan pane.
 
-> Untuk mempelajari lebih lanjut tentang tmux, pertimbangkan membaca [ini](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/) tutorial singkat dan [ini](https://linuxcommand.org/lc3_adv_termmux.php) penjelasan yang lebih terperinci.
+> Untuk mempelajari tmux lebih lanjut, baca tutorial singkat [ini](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/) dan penjelasan lebih rinci [ini](https://linuxcommand.org/lc3_adv_termmux.php).
 
-Dengan tmux dan SSH di perangkat Anda, Anda akan ingin membuat environment Anda terasa seperti di rumah di mesin mana pun. Di sinilah kustomisasi shell berperan.
+Dengan tmux dan SSH di tangan, Anda tentu ingin lingkungan di mesin mana pun terasa seperti di rumah sendiri. Di sinilah kustomisasi shell berperan.
 
 # Menyesuaikan Shell
 
-Berbagai macam program command line dikonfigurasi menggunakan berkas teks biasa yang dikenal sebagai _dotfiles_
-(karena nama berkasnya dimulai dengan `.`, misalnya `~/.vimrc`, sehingga berkas tersebut
-tersembunyi dari pencantuman direktori `ls` secara default).
+Banyak program command-line dikonfigurasi dengan berkas teks biasa yang disebut _dotfile_ (karena nama berkasnya diawali `.`, misalnya `~/.vimrc`, sehingga secara default tersembunyi dari daftar direktori `ls`).
 
-> Dotfiles adalah juga merupakan konvensi shell. Titik di depan dimaksudkan untuk "menyembunyikan" berkas tersebut saat pencantuman (ya, konvensi lagi).
+> Dotfile juga merupakan konvensi shell. Titik di depannya berfungsi "menyembunyikan" berkas saat ditampilkan dalam daftar (ya, konvensi lagi).
 
-Shell adalah salah satu contoh program yang dikonfigurasi dengan berkas semacam itu. Saat startup, shell Anda akan membaca banyak berkas untuk memuat konfigurasinya.
-Bergantung pada shell-nya dan apakah Anda memulai sesi login dan/atau interaktif, keseluruhan proses bisa cukup kompleks.
-[Di sini](https://web.archive.org/web/20260329133158/https://blog.flowblok.id.au/2013-02/shell-startup-scripts.html) ada sumber yang sangat baik tentang topik ini.
+Shell adalah salah satu contoh program yang dikonfigurasi dengan berkas seperti ini. Saat dimulai, shell membaca banyak berkas untuk memuat konfigurasinya. Tergantung shell-nya serta apakah Anda memulai sesi login dan/atau interaktif, seluruh prosesnya bisa cukup rumit. [Ini](https://web.archive.org/web/20260329133158/https://blog.flowblok.id.au/2013-02/shell-startup-scripts.html) sumber yang sangat bagus tentang topik tersebut.
 
-Untuk `bash`, mengedit `.bashrc` atau `.bash_profile` Anda akan berfungsi di sebagian besar sistem.
-Beberapa contoh lain tool yang dapat dikonfigurasi melalui dotfiles adalah:
+Untuk `bash`, mengedit `.bashrc` atau `.bash_profile` akan berfungsi di sebagian besar sistem. Contoh tool lain yang bisa dikonfigurasi lewat dotfile:
 
 - `bash` - `~/.bashrc`, `~/.bash_profile`
 - `git` - `~/.gitconfig`
@@ -619,19 +556,18 @@ Beberapa contoh lain tool yang dapat dikonfigurasi melalui dotfiles adalah:
 - `ssh` - `~/.ssh/config`
 - `tmux` - `~/.tmux.conf`
 
-Perubahan konfigurasi yang umum adalah menambahkan lokasi baru bagi shell untuk menemukan program. Anda akan menemui pola ini saat memasang perangkat lunak:
+Perubahan konfigurasi yang umum adalah menambahkan lokasi baru tempat shell mencari program. Anda akan menemui pola ini saat memasang software:
 
 ```shell
 export PATH="$PATH:path/to/append"
 ```
 
-Di sini, kita memberi tahu shell untuk menetapkan nilai variabel $PATH ke nilai saat ini ditambah path baru, dan membuat semua child process mewarisi nilai PATH yang baru ini.
-Ini akan memungkinkan child process menemukan program yang berada di bawah `path/to/append`.
+Di sini kita meminta shell mengisi variabel $PATH dengan nilainya saat ini ditambah sebuah path baru, dan membuat semua proses anak mewarisi nilai PATH yang baru ini. Dengan begitu, proses anak bisa menemukan program yang berada di `path/to/append`.
 
 
-Menyesuaikan shell Anda sering kali berarti memasang tool command-line baru. Package manager mempermudah hal ini. Package manager menangani pengunduhan, pemasangan, dan pembaruan perangkat lunak. Sistem operasi yang berbeda memiliki package manager berbeda: macOS menggunakan [Homebrew](https://brew.sh/), Ubuntu/Debian menggunakan `apt`, Fedora menggunakan `dnf`, dan Arch menggunakan `pacman`. Kita akan membahas package manager lebih mendalam pada kuliah shipping code.
+Mengustomisasi shell sering berarti memasang tool command-line baru. Package manager mempermudahnya dengan mengurus pengunduhan, pemasangan, dan pembaruan software. Setiap sistem operasi punya package manager berbeda: macOS memakai [Homebrew](https://brew.sh/), Ubuntu/Debian memakai `apt`, Fedora memakai `dnf`, dan Arch memakai `pacman`. Package manager akan dibahas lebih mendalam di kuliah shipping code.
 
-Berikut cara memasang dua tool berguna menggunakan Homebrew di macOS:
+Berikut cara memasang dua tool yang berguna dengan Homebrew di macOS:
 
 ```shell
 # ripgrep: a faster grep with better defaults
@@ -641,19 +577,19 @@ brew install ripgrep
 brew install fd
 ```
 
-Dengan ini terpasang, Anda dapat menggunakan `rg` sebagai pengganti `grep` dan `fd` sebagai pengganti `find`.
+Setelah terpasang, Anda bisa memakai `rg` sebagai pengganti `grep` dan `fd` sebagai pengganti `find`.
 
-> **Peringatan tentang `curl | bash`**: Anda akan sering melihat instruksi pemasangan seperti `curl -fsSL https://example.com/install.sh | bash`. Pola ini mengunduh sebuah skrip lalu langsung menjalankannya, yang praktis tetapi berisiko; Anda menjalankan kode yang belum Anda periksa. Pendekatan yang lebih aman adalah mengunduh terlebih dahulu, meninjau, lalu mengeksekusi:
+> **Peringatan tentang `curl | bash`**: Anda akan sering melihat petunjuk pemasangan seperti `curl -fsSL https://example.com/install.sh | bash`. Pola ini mengunduh sebuah skrip dan langsung menjalankannya. Praktis, tetapi berisiko: Anda menjalankan kode yang belum diperiksa. Cara yang lebih aman adalah mengunduh dulu, memeriksanya, baru menjalankannya:
 > ```shell
 > curl -fsSL https://example.com/install.sh -o install.sh
 > less install.sh  # review the script
 > bash install.sh
 > ```
-> Sebagian installer menggunakan varian yang sedikit lebih aman: `/bin/bash -c "$(curl -fsSL https://url)"` yang setidaknya memastikan bash yang menafsirkan skrip, bukan shell Anda saat ini.
+> Beberapa installer memakai varian yang sedikit lebih aman: `/bin/bash -c "$(curl -fsSL https://url)"`, yang setidaknya memastikan bahwa bash-lah yang menafsirkan skripnya, bukan shell yang sedang Anda pakai.
 
-Ketika Anda mencoba menjalankan perintah yang tidak terpasang, shell Anda akan menampilkan `command not found`. Situs web [command-not-found.com](https://command-not-found.com) adalah sumber yang membantu yang dapat Anda gunakan untuk mencari perintah apa pun guna mengetahui cara memasangnya di berbagai package manager dan distribusi.
+Jika Anda mencoba menjalankan perintah yang belum terpasang, shell menampilkan `command not found`. Situs [command-not-found.com](https://command-not-found.com) membantu Anda mencari perintah apa pun untuk mengetahui cara memasangnya di berbagai package manager dan distribusi.
 
-Tool berguna lainnya adalah [`tldr`](https://tldr.sh/), yang menyediakan man page yang disederhanakan dan berfokus pada contoh. Daripada membaca dokumentasi yang panjang, Anda dapat melihat pola penggunaan umum dengan cepat:
+Tool berguna lain adalah [`tldr`](https://tldr.sh/), yang menyediakan man page yang disederhanakan dan berfokus pada contoh. Tanpa harus membaca dokumentasi panjang, Anda bisa cepat melihat pola pemakaian yang umum:
 
 ```console
 $ tldr fd
@@ -670,11 +606,9 @@ $ tldr fd
       fd --extension txt
 ```
 
-Kadang Anda tidak memerlukan program baru seutuhnya, melainkan hanya shortcut untuk perintah yang sudah ada dengan flag tertentu. Di sinilah alias berperan.
+Kadang Anda tidak memerlukan program baru, hanya jalan pintas untuk perintah yang sudah ada dengan flag tertentu. Di sinilah alias berguna.
 
-Kita juga dapat membuat alias perintah kita sendiri menggunakan bawaan shell `alias`.
-Shell alias adalah bentuk singkat untuk perintah lain yang akan diganti otomatis oleh shell Anda sebelum mengevaluasi ekspresi tersebut.
-Misalnya, alias di bash memiliki struktur berikut:
+Kita juga bisa membuat alias perintah sendiri dengan perintah bawaan shell `alias`. Alias shell adalah bentuk singkat dari perintah lain, yang otomatis diganti oleh shell sebelum ekspresinya dievaluasi. Misalnya, alias di bash punya struktur berikut:
 
 ```bash
 alias alias_name="command_to_alias arg1 arg2"
@@ -682,7 +616,7 @@ alias alias_name="command_to_alias arg1 arg2"
 
 > Perhatikan bahwa tidak ada spasi di sekitar tanda sama dengan `=`, karena [`alias`](https://www.man7.org/linux/man-pages/man1/alias.1p.html) adalah perintah shell yang menerima satu argumen.
 
-Alias memiliki banyak fitur praktis:
+Alias punya banyak fitur praktis:
 
 ```bash
 # Make shorthands for common flags
@@ -714,65 +648,46 @@ alias ll
 # Will print ll='ls -lh'
 ```
 
-Alias memiliki keterbatasan: alias tidak dapat menerima argumen di tengah perintah. Untuk perilaku yang lebih kompleks, Anda sebaiknya menggunakan fungsi shell.
+Alias punya keterbatasan: tidak bisa menerima argumen di tengah perintah. Untuk perilaku yang lebih kompleks, gunakan fungsi shell.
 
-Sebagian besar shell mendukung `Ctrl-R` untuk pencarian riwayat terbalik. Ketik `Ctrl-R` dan mulai mengetik untuk mencari melalui perintah sebelumnya. Sebelumnya kita memperkenalkan `fzf` sebagai fuzzy finder; dengan integrasi shell fzf dikonfigurasi, `Ctrl-R` menjadi pencarian fuzzy interaktif melalui seluruh riwayat Anda, jauh lebih kuat daripada default.
+Sebagian besar shell mendukung `Ctrl-R` untuk mencari mundur di riwayat. Tekan `Ctrl-R` lalu mulai mengetik untuk mencari perintah sebelumnya. Tadi kita sudah mengenal `fzf` sebagai fuzzy finder; dengan integrasi shell fzf, `Ctrl-R` menjadi pencarian fuzzy interaktif di seluruh riwayat Anda, jauh lebih ampuh daripada bawaannya.
 
-Bagaimana Anda sebaiknya mengorganisasi dotfiles Anda? Dotfiles sebaiknya berada di foldernya sendiri,
-di bawah version control, dan **symlink** ke tempatnya menggunakan sebuah skrip. Ini memiliki
-manfaat:
+Bagaimana sebaiknya dotfile ditata? Simpan di folder tersendiri, dengan version control, dan buat **symlink** ke tempat yang seharusnya memakai skrip. Keuntungannya:
 
-- **Pemasangan mudah**: jika Anda login ke mesin baru, menerapkan
-kustomisasi Anda hanya akan memakan waktu satu menit.
-- **Portabilitas**: tool Anda akan bekerja dengan cara yang sama di mana pun.
-- **Sinkronisasi**: Anda dapat memperbarui dotfiles Anda di mana saja dan menjaga semuanya
-tetap sinkron.
-- **Pelacakan perubahan**: Anda mungkin akan memelihara dotfiles Anda
-sepanjang karier pemrograman Anda, dan riwayat versi berguna untuk
-proyek yang berumur panjang.
+- **Mudah dipasang**: jika Anda login ke mesin baru, menerapkan kustomisasi hanya perlu semenit.
+- **Portabilitas**: tool Anda bekerja dengan cara yang sama di mana pun.
+- **Sinkronisasi**: Anda bisa memperbarui dotfile dari mana saja dan menjaga semuanya tetap sinkron.
+- **Pelacakan perubahan**: Anda mungkin akan memelihara dotfile sepanjang karier pemrograman Anda, dan riwayat versi berguna untuk proyek berumur panjang.
 
-Apa yang sebaiknya Anda letakkan di dotfiles Anda?
-Anda dapat mempelajari pengaturan tool Anda dengan membaca dokumentasi daring atau
-[man page](https://en.wikipedia.org/wiki/Man_page). Cara hebat lainnya adalah
-mencari di internet posting blog tentang program tertentu, di mana penulisnya akan
-memberi tahu Anda tentang kustomisasi yang mereka sukai. Cara lain lagi untuk mempelajari
-kustomisasi adalah dengan melihat dotfiles orang lain: Anda dapat menemukan banyak
-[repositori
-dotfiles](https://github.com/search?o=desc&q=dotfiles&s=stars&type=Repositories)
-di GitHub --- lihat yang paling populer
-[di sini](https://github.com/mathiasbynens/dotfiles) (kami menyarankan Anda untuk tidak menyalin
-konfigurasi secara buta).
-[Di sini](https://dotfiles.github.io/) ada sumber lain yang baik tentang topik ini.
+Apa yang sebaiknya dimasukkan ke dotfile? Anda bisa mempelajari pengaturan sebuah tool dari dokumentasi daring atau [man page](https://en.wikipedia.org/wiki/Man_page). Cara lain yang bagus adalah mencari tulisan blog tentang program tertentu, tempat penulisnya menceritakan kustomisasi favorit mereka. Cara lainnya lagi adalah melihat dotfile milik orang lain: ada banyak sekali [repository dotfile](https://github.com/search?o=desc&q=dotfiles&s=stars&type=Repositories) di GitHub --- lihat yang paling populer [di sini](https://github.com/mathiasbynens/dotfiles) (tetapi kami sarankan untuk tidak asal menyalin konfigurasi). [Ini](https://dotfiles.github.io/) sumber bagus lain tentang topik ini.
 
-Semua pengajar kelas memiliki dotfiles yang dapat diakses publik di GitHub: [Anish](https://github.com/anishathalye/dotfiles),
-[Jon](https://github.com/jonhoo/configs),
-[Jose](https://github.com/jjgo/dotfiles).
+Semua pengajar kelas ini memublikasikan dotfile mereka di GitHub: [Anish](https://github.com/anishathalye/dotfiles), [Jon](https://github.com/jonhoo/configs), [Jose](https://github.com/jjgo/dotfiles).
 
-**Framework dan plugin** juga dapat meningkatkan shell Anda. Beberapa framework umum yang populer adalah [prezto](https://github.com/sorin-ionescu/prezto) atau [oh-my-zsh](https://ohmyz.sh/), dan plugin yang lebih kecil yang berfokus pada fitur tertentu:
+**Framework dan plugin** juga bisa meningkatkan shell Anda. Framework umum yang populer antara lain [prezto](https://github.com/sorin-ionescu/prezto) dan [oh-my-zsh](https://ohmyz.sh/), sedangkan plugin yang lebih kecil berfokus pada fitur tertentu:
 
-- [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) - mewarnai perintah valid/tidak valid saat Anda mengetik
+- [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) - mewarnai perintah yang valid/tidak valid saat Anda mengetik
 - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) - menyarankan perintah dari riwayat saat Anda mengetik
 - [zsh-completions](https://github.com/zsh-users/zsh-completions) - definisi completion tambahan
-- [zsh-history-substring-search](https://github.com/zsh-users/zsh-history-substring-search) - pencarian riwayat seperti fish
-- [powerlevel10k](https://github.com/romkatv/powerlevel10k) - tema prompt yang cepat dan dapat disesuaikan
+- [zsh-history-substring-search](https://github.com/zsh-users/zsh-history-substring-search) - pencarian riwayat seperti di fish
+- [powerlevel10k](https://github.com/romkatv/powerlevel10k) - tema prompt yang cepat dan bisa dikustomisasi
 
-Shell seperti [fish](https://fishshell.com/) menyertakan banyak fitur ini secara default.
+Shell seperti [fish](https://fishshell.com/) sudah menyertakan banyak fitur ini secara default.
 
-> Anda tidak memerlukan framework besar seperti oh-my-zsh untuk mendapatkan fitur ini. Memasang plugin satu per satu sering lebih cepat dan memberi Anda kendali lebih banyak. Framework besar dapat secara signifikan memperlambat waktu startup shell, jadi pertimbangkan memasang hanya yang benar-benar Anda gunakan.
+> Anda tidak memerlukan framework besar seperti oh-my-zsh untuk mendapatkan fitur-fitur ini. Memasang plugin satu per satu sering kali lebih cepat dan memberi Anda kendali lebih besar. Framework besar bisa sangat memperlambat waktu mulai shell, jadi pertimbangkan untuk memasang hanya yang benar-benar Anda pakai.
 
 
 # AI di Shell
 
-Ada banyak cara untuk memasukkan tooling AI ke dalam shell. Berikut beberapa contoh pada tingkat integrasi yang berbeda:
+Ada banyak cara memasukkan tool AI ke shell. Berikut beberapa contoh dengan tingkat integrasi berbeda:
 
-**Command generation**: Tool seperti [`simonw/llm`](https://github.com/simonw/llm) dapat membantu menghasilkan perintah shell dari deskripsi bahasa alami:
+**Membuat perintah**: Tool seperti [`simonw/llm`](https://github.com/simonw/llm) bisa membantu membuat perintah shell dari deskripsi bahasa alami:
 
 ```console
 $ llm cmd "find all python files modified in the last week"
 find . -name "*.py" -mtime -7
 ```
 
-**Pipeline integration**: LLM dapat diintegrasikan ke dalam pipeline shell untuk memproses dan mentransformasi data. LLM sangat berguna ketika Anda perlu mengekstrak informasi dari format yang tidak konsisten di mana regex akan menyulitkan:
+**Integrasi pipeline**: LLM bisa diintegrasikan ke pipeline shell untuk memproses dan mengubah data. LLM sangat berguna ketika Anda perlu mengambil informasi dari format yang tidak konsisten, yang akan merepotkan jika memakai regex:
 
 ```console
 $ cat users.txt
@@ -792,40 +707,38 @@ mike_wilson
 sarah.connor
 ```
 
-Perhatikan bagaimana kita menggunakan `"$INSTRUCTIONS"` (diberi quote) karena variabel tersebut memuat spasi, dan `< users.txt` untuk me-redirect isi berkas ke stdin.
+Perhatikan bahwa kita memakai `"$INSTRUCTIONS"` (dengan tanda kutip) karena variabelnya memuat spasi, dan `< users.txt` untuk mengalihkan isi berkas ke stdin.
 
-**AI shells**: Tool seperti [Claude Code](https://docs.anthropic.com/en/docs/claude-code) berperan sebagai meta-shell yang menerima perintah bahasa Inggris dan menerjemahkannya menjadi operasi shell, pengeditan berkas, dan tugas multi-langkah yang lebih kompleks.
+**Shell AI**: Tool seperti [Claude Code](https://docs.anthropic.com/en/docs/claude-code) berperan sebagai meta-shell yang menerima perintah dalam bahasa Inggris dan menerjemahkannya menjadi operasi shell, pengeditan berkas, dan tugas multilangkah yang lebih kompleks.
 
 # Terminal Emulators
 
-Selain menyesuaikan shell Anda, ada baiknya meluangkan waktu untuk memikirkan pilihan **terminal emulator** dan pengaturannya.
-Terminal emulator adalah program GUI yang menyediakan antarmuka berbasis teks tempat shell Anda berjalan.
-Ada banyak terminal emulator di luar sana.
+Selain mengustomisasi shell, ada baiknya meluangkan waktu untuk memilih **terminal emulator** beserta pengaturannya. Terminal emulator adalah program GUI yang menyediakan antarmuka berbasis teks tempat shell berjalan. Pilihannya banyak.
 
-Karena Anda mungkin menghabiskan ratusan hingga ribuan jam di terminal Anda, menelaah pengaturannya akan terbayar. Beberapa aspek yang mungkin ingin Anda ubah pada terminal Anda meliputi:
+Karena Anda mungkin menghabiskan ratusan hingga ribuan jam di terminal, mempelajari pengaturannya tidak akan sia-sia. Beberapa aspek terminal yang mungkin ingin Anda ubah:
 
 - Pilihan font
 - Skema warna
-- Pintasan keyboard
-- Dukungan Tab/Pane
+- Shortcut keyboard
+- Dukungan tab/pane
 - Konfigurasi scrollback
-- Performa (sebagian terminal yang lebih baru seperti [Alacritty](https://github.com/alacritty/alacritty) atau [Ghostty](https://ghostty.org/) menawarkan akselerasi GPU).
+- Performa (beberapa terminal yang lebih baru seperti [Alacritty](https://github.com/alacritty/alacritty) atau [Ghostty](https://ghostty.org/) menawarkan akselerasi GPU).
 
 
 
 # Latihan
 
-## Argument dan Glob
+## Argumen dan Glob
 
-1. Anda mungkin melihat perintah seperti `cmd --flag -- --notaflag`. `--` adalah argumen khusus yang memberi tahu program untuk berhenti mengurai flag. Semua yang setelah `--` diperlakukan sebagai argumen positional. Mengapa ini bisa berguna? Coba jalankan `touch -- -myfile` lalu hapus berkas tersebut tanpa `--`.
+1. Anda mungkin pernah melihat perintah seperti `cmd --flag -- --notaflag`. `--` adalah argumen khusus yang meminta program berhenti mem-parse flag. Semua yang ada setelah `--` diperlakukan sebagai argumen posisional. Mengapa ini mungkin berguna? Coba jalankan `touch -- -myfile`, lalu hapus berkas itu tanpa memakai `--`.
 
-1. Baca [`man ls`](https://www.man7.org/linux/man-pages/man1/ls.1.html) dan tulis perintah `ls` yang mencantumkan berkas dengan cara berikut:
-    - Menyertakan semua berkas, termasuk berkas tersembunyi
-    - Ukuran dicantumkan dalam format yang mudah dibaca manusia (misalnya 454M alih-alih 454279954)
-    - Berkas diurutkan berdasarkan kebaruan
-    - Output diberi warna
+1. Baca [`man ls`](https://www.man7.org/linux/man-pages/man1/ls.1.html), lalu tulis perintah `ls` yang menampilkan daftar berkas dengan ketentuan berikut:
+    - Mencakup semua berkas, termasuk berkas tersembunyi
+    - Ukuran ditampilkan dalam format yang mudah dibaca manusia (misalnya 454M, bukan 454279954)
+    - Berkas diurutkan dari yang terbaru
+    - Output-nya berwarna
 
-    Contoh output akan terlihat seperti ini:
+    Contoh output-nya:
 
     ```
     -rw-r--r--   1 user group 1.1M Jan 14 09:53 baz
@@ -839,11 +752,11 @@ Karena Anda mungkin menghabiskan ratusan hingga ribuan jam di terminal Anda, men
 ls -lath --color=auto
 {% endcomment %}
 
-1. Process substitution `<(command)` memungkinkan Anda menggunakan output sebuah perintah seolah-olah itu adalah berkas. Gunakan `diff` dengan process substitution untuk membandingkan output `printenv` dan `export`. Mengapa keduanya berbeda? (Petunjuk: coba `diff <(printenv | sort) <(export | sort)`).
+1. Process substitution `<(command)` memungkinkan Anda memakai output sebuah perintah seolah-olah output itu sebuah berkas. Gunakan `diff` dengan process substitution untuk membandingkan output `printenv` dan `export`. Mengapa berbeda? (Petunjuk: coba `diff <(printenv | sort) <(export | sort)`).
 
 ## Environment Variables
 
-1. Tulis fungsi bash `marco` dan `polo` yang melakukan hal berikut: setiap kali Anda mengeksekusi `marco` current working directory harus disimpan dengan cara tertentu, lalu ketika Anda mengeksekusi `polo`, di direktori mana pun Anda berada, `polo` harus melakukan `cd` kembali ke direktori tempat Anda mengeksekusi `marco`. Untuk memudahkan debugging Anda dapat menulis kodenya di berkas `marco.sh` dan (memuat ulang) definisinya ke shell Anda dengan mengeksekusi `source marco.sh`.
+1. Tulis fungsi bash `marco` dan `polo` yang bekerja sebagai berikut: setiap kali Anda menjalankan `marco`, current working directory disimpan dengan suatu cara; lalu ketika Anda menjalankan `polo`, dari direktori mana pun, `polo` harus melakukan `cd` kembali ke direktori tempat Anda menjalankan `marco`. Supaya mudah di-debug, Anda bisa menulis kodenya di berkas `marco.sh` dan memuat (ulang) definisinya ke shell dengan `source marco.sh`.
 
 {% comment %}
 marco() {
@@ -857,7 +770,7 @@ polo() {
 
 ## Return Codes
 
-1. Misalkan Anda memiliki perintah yang jarang gagal. Untuk men-debug-nya Anda perlu menangkap outputnya tetapi mendapatkan eksekusi yang gagal bisa memakan waktu. Tulis skrip bash yang menjalankan skrip berikut sampai gagal dan menangkap stream standard output serta error-nya ke berkas dan mencetak semuanya di akhir. Poin bonus jika Anda juga dapat melaporkan berapa banyak eksekusi yang diperlukan hingga skrip gagal.
+1. Misalkan Anda punya perintah yang jarang gagal. Untuk men-debug-nya, Anda perlu menangkap output-nya, tetapi menunggu sampai gagal bisa makan waktu. Tulis skrip bash yang menjalankan skrip berikut sampai gagal, menyimpan stream standard output dan error ke berkas, lalu menampilkan semuanya di akhir. Nilai plus jika Anda juga bisa melaporkan berapa kali skrip dijalankan sampai gagal.
 
     ```bash
     #!/usr/bin/env bash
@@ -887,47 +800,47 @@ echo "found error after $count runs"
 cat out.txt
 {% endcomment %}
 
-## Signal dan Job Control
+## Sinyal dan Job Control
 
-1. Mulai job `sleep 10000` di terminal, background-kan dengan `Ctrl-Z` dan lanjutkan eksekusinya dengan `bg`. Sekarang gunakan [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) untuk menemukan pid-nya dan [`pkill`](https://man7.org/linux/man-pages/man1/pgrep.1.html) untuk mematikannya tanpa pernah mengetik pid itu sendiri. (Petunjuk: gunakan flag `-lf`).
+1. Mulai job `sleep 10000` di terminal, pindahkan ke background dengan `Ctrl-Z`, lalu lanjutkan eksekusinya dengan `bg`. Sekarang gunakan [`pgrep`](https://www.man7.org/linux/man-pages/man1/pgrep.1.html) untuk menemukan pid-nya dan [`pkill`](https://man7.org/linux/man-pages/man1/pgrep.1.html) untuk mematikannya tanpa pernah mengetik pid itu sendiri. (Petunjuk: gunakan flag `-lf`).
 
-1. Misalkan Anda tidak ingin memulai sebuah proses sampai proses lain selesai. Bagaimana Anda melakukannya? Pada latihan ini, proses pembatas kita akan selalu `sleep 60 &`. Salah satu cara untuk mencapainya adalah menggunakan perintah [`wait`](https://www.man7.org/linux/man-pages/man1/wait.1p.html). Coba jalankan perintah sleep dan buat `ls` menunggu sampai proses background selesai.
+1. Misalkan Anda tidak ingin memulai sebuah proses sebelum proses lain selesai. Bagaimana caranya? Dalam latihan ini, proses yang ditunggu selalu `sleep 60 &`. Salah satu caranya adalah perintah [`wait`](https://www.man7.org/linux/man-pages/man1/wait.1p.html). Coba jalankan perintah sleep itu dan buat sebuah `ls` menunggu sampai proses background selesai.
 
-    Namun, strategi ini akan gagal jika kita memulai di sesi bash yang berbeda, karena `wait` hanya berfungsi untuk child process. Satu fitur yang tidak kita bahas di catatan adalah bahwa exit status perintah `kill` akan bernilai nol jika berhasil dan bukan nol jika sebaliknya. `kill -0` tidak mengirim sinyal tetapi akan memberikan exit status bukan nol jika proses tidak ada. Tulis fungsi bash bernama `pidwait` yang menerima sebuah pid dan menunggu sampai proses yang diberikan selesai. Anda sebaiknya menggunakan `sleep` agar tidak membuang CPU secara tidak perlu.
+    Namun, cara ini gagal jika kita memulainya dari sesi bash yang berbeda, karena `wait` hanya berfungsi untuk proses anak. Satu hal yang tidak dibahas di catatan: exit status perintah `kill` adalah nol jika berhasil dan bukan nol jika gagal. `kill -0` tidak mengirim sinyal, tetapi memberi exit status bukan nol jika prosesnya tidak ada. Tulis fungsi bash bernama `pidwait` yang menerima sebuah pid dan menunggu sampai proses itu selesai. Gunakan `sleep` supaya CPU tidak terbuang percuma.
 
 ## Berkas dan Permission
 
-1. (Advanced) Tulis perintah atau skrip untuk menemukan berkas yang paling baru dimodifikasi di sebuah direktori secara rekursif. Lebih umum, dapatkah Anda mencantumkan semua berkas berdasarkan kebaruan?
+1. (Lanjutan) Tulis perintah atau skrip untuk mencari secara rekursif berkas yang terakhir diubah di sebuah direktori. Lebih umum lagi, bisakah Anda menampilkan semua berkas terurut dari yang terbaru?
 
 ## Terminal Multiplexers
 
-1. Ikuti [tutorial](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/) `tmux` ini lalu pelajari cara melakukan beberapa kustomisasi dasar mengikuti [langkah-langkah ini](https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/).
+1. Ikuti [tutorial](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/) `tmux` ini, lalu pelajari cara melakukan kustomisasi dasar dengan [langkah-langkah ini](https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/).
 
-## Alias dan Dotfiles
+## Alias dan Dotfile
 
-1. Buat alias `dc` yang bermuara ke `cd` untuk saat Anda salah mengetiknya.
+1. Buat alias `dc` yang mengarah ke `cd` untuk saat Anda salah ketik.
 
-1. Jalankan `history | awk '{$1="";print substr($0,2)}' | sort | uniq -c | sort -n | tail -n 10` untuk mendapatkan 10 perintah paling sering Anda gunakan dan pertimbangkan menulis alias yang lebih pendek untuk perintah tersebut. Catatan: ini berfungsi untuk Bash; jika Anda menggunakan ZSH, gunakan `history 1` alih-alih hanya `history`.
+1. Jalankan `history | awk '{$1="";print substr($0,2)}' | sort | uniq -c | sort -n | tail -n 10` untuk melihat 10 perintah yang paling sering Anda pakai, dan pertimbangkan membuat alias yang lebih pendek untuknya. Catatan: ini berlaku untuk Bash; jika memakai ZSH, gunakan `history 1`, bukan hanya `history`.
 
-1. Buat folder untuk dotfiles Anda dan siapkan version control.
+1. Buat folder untuk dotfile Anda dan siapkan version control-nya.
 
-1. Tambahkan konfigurasi untuk setidaknya satu program, misalnya shell Anda, dengan sedikit kustomisasi (untuk memulai, bisa sesuatu yang sesederhana menyesuaikan prompt shell Anda dengan menetapkan `$PS1`).
+1. Tambahkan konfigurasi untuk setidaknya satu program, misalnya shell Anda, dengan suatu kustomisasi (untuk permulaan, bisa sesederhana mengustomisasi prompt shell dengan mengatur `$PS1`).
 
-1. Siapkan metode untuk memasang dotfiles Anda dengan cepat (dan tanpa usaha manual) di mesin baru. Ini bisa sesederhana skrip shell yang memanggil `ln -s` untuk setiap berkas, atau Anda dapat menggunakan [utility khusus](https://dotfiles.github.io/utilities/).
+1. Siapkan cara untuk memasang dotfile Anda dengan cepat (dan tanpa kerja manual) di mesin baru. Bisa sesederhana skrip shell yang memanggil `ln -s` untuk setiap berkas, atau gunakan [utilitas khusus](https://dotfiles.github.io/utilities/).
 
-1. Uji skrip pemasangan Anda pada virtual machine yang baru.
+1. Uji skrip pemasangan Anda di mesin virtual yang masih bersih.
 
-1. Migrasikan semua konfigurasi tool Anda saat ini ke repositori dotfiles Anda.
+1. Pindahkan semua konfigurasi tool Anda saat ini ke repository dotfile.
 
-1. Publikasikan dotfiles Anda di GitHub.
+1. Publikasikan dotfile Anda di GitHub.
 
 ## Mesin Jarak Jauh (SSH)
 
-Pasang Linux virtual machine (atau gunakan yang sudah ada) untuk latihan-latihan ini. Jika Anda belum familiar dengan virtual machine, lihat [ini](https://hibbard.eu/install-ubuntu-virtual-box/) tutorial untuk memasangnya.
+Pasang mesin virtual Linux (atau pakai yang sudah ada) untuk latihan ini. Jika belum mengenal mesin virtual, lihat tutorial [ini](https://hibbard.eu/install-ubuntu-virtual-box/) untuk memasangnya.
 
-1. Buka `~/.ssh/` dan periksa apakah Anda memiliki pasangan SSH key di sana. Jika tidak, hasilkan dengan `ssh-keygen -a 100 -t ed25519`. Disarankan Anda menggunakan password dan menggunakan `ssh-agent`, info lebih lanjut [di sini](https://www.ssh.com/ssh/agent).
+1. Buka `~/.ssh/` dan periksa apakah Anda punya pasangan SSH key di sana. Jika belum, buat dengan `ssh-keygen -a 100 -t ed25519`. Sebaiknya gunakan password dan `ssh-agent`; info lebih lanjut [di sini](https://www.ssh.com/ssh/agent).
 
-1. Edit `.ssh/config` agar memiliki entri sebagai berikut:
+1. Edit `.ssh/config` supaya memuat entri berikut:
 
     ```bash
     Host vm
@@ -939,10 +852,10 @@ Pasang Linux virtual machine (atau gunakan yang sudah ada) untuk latihan-latihan
 
 1. Gunakan `ssh-copy-id vm` untuk menyalin ssh key Anda ke server.
 
-1. Mulai webserver di VM Anda dengan mengeksekusi `python -m http.server 8888`. Akses webserver VM dengan bernavigasi ke `http://localhost:9999` di mesin Anda.
+1. Jalankan webserver di VM dengan `python -m http.server 8888`. Akses webserver itu dengan membuka `http://localhost:9999` di mesin Anda.
 
-1. Edit konfigurasi server SSH Anda dengan melakukan `sudo vim /etc/ssh/sshd_config` dan nonaktifkan autentikasi password dengan mengedit nilai `PasswordAuthentication`. Nonaktifkan login root dengan mengedit nilai `PermitRootLogin`. Restart layanan `ssh` dengan `sudo service sshd restart`. Coba ssh masuk lagi.
+1. Edit konfigurasi server SSH dengan `sudo vim /etc/ssh/sshd_config`, lalu nonaktifkan autentikasi password dengan mengubah nilai `PasswordAuthentication`. Nonaktifkan login root dengan mengubah nilai `PermitRootLogin`. Restart layanan `ssh` dengan `sudo service sshd restart`. Coba ssh lagi.
 
-1. (Challenge) Pasang [`mosh`](https://mosh.org/) di VM dan bangun koneksi. Lalu putuskan network adapter server/VM tersebut. Dapatkah mosh pulih dengan benar?
+1. (Tantangan) Pasang [`mosh`](https://mosh.org/) di VM dan buat koneksi. Lalu putuskan network adapter server/VM. Bisakah mosh pulih dengan baik?
 
-1. (Challenge) Telaah apa fungsi flag `-N` dan `-f` pada `ssh` dan cari tahu perintah untuk mencapai background port forwarding.
+1. (Tantangan) Cari tahu kegunaan flag `-N` dan `-f` di `ssh`, lalu temukan perintah untuk melakukan port forwarding di background.

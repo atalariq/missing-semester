@@ -11,50 +11,26 @@ lang: id
 permalink: /id/2019/version-control/
 ---
 
-Setiap kali Anda mengerjakan sesuatu yang berubah seiring waktu, berguna
-untuk dapat _melacak_ perubahan tersebut. Ini bisa karena beberapa
-alasan: ini memberi Anda catatan tentang apa yang berubah, cara membatalkannya, siapa
-yang mengubahnya, dan mungkin bahkan mengapa. Version control system (VCS) memberi
-Anda kemampuan itu. VCS memungkinkan Anda _meng-commit_ perubahan pada sekumpulan berkas, beserta
-pesan yang menjelaskan perubahan tersebut, serta melihat dan membatalkan
-perubahan yang pernah Anda buat.
+Saat Anda mengerjakan sesuatu yang berubah seiring waktu, bisa _melacak_ perubahannya itu berguna. Alasannya bisa bermacam-macam: Anda punya catatan tentang apa yang berubah, cara membatalkannya, siapa yang mengubahnya, dan mungkin bahkan alasannya. Version control system (VCS) memberi Anda kemampuan itu. Anda bisa melakukan _commit_ perubahan atas sekumpulan berkas, beserta pesan yang menjelaskan perubahannya, serta melihat dan membatalkan perubahan yang pernah dibuat.
 
-Sebagian besar VCS mendukung berbagi riwayat commit antar beberapa pengguna. Ini
-memungkinkan kolaborasi yang praktis: Anda dapat melihat perubahan yang saya buat,
-dan saya dapat melihat perubahan yang Anda buat. Dan karena VCS melacak
-_perubahan_, VCS sering (meskipun tidak selalu) dapat mencari tahu cara menggabungkan
-perubahan kita selama perubahan tersebut menyentuh hal yang relatif terpisah.
+Sebagian besar VCS mendukung berbagi riwayat commit di antara banyak pengguna. Ini memudahkan kolaborasi: Anda bisa melihat perubahan yang saya buat, dan saya bisa melihat perubahan yang Anda buat. Dan karena VCS melacak _perubahan_, VCS sering (meskipun tidak selalu) bisa mencari cara menggabungkan perubahan kita, selama yang disentuh relatif terpisah.
 
-Ada [_banyak
-sekali_](https://en.wikipedia.org/wiki/Comparison_of_version-control_software)
-VCS di luar sana yang sangat berbeda dalam apa yang didukung, cara
-berfungsinya, dan cara Anda berinteraksi dengannya. Di sini, kita akan memfokuskan pada
-[git](https://git-scm.com/), salah satu yang lebih umum digunakan, tetapi saya
-menyarankan Anda juga menelaah
-[Mercurial](https://www.mercurial-scm.org/).
+Ada [_banyak_](https://en.wikipedia.org/wiki/Comparison_of_version-control_software) VCS yang sangat berbeda dalam hal yang didukung, cara kerja, dan cara berinteraksinya. Di sini kita akan berfokus pada [git](https://git-scm.com/), salah satu yang paling umum dipakai, tetapi saya sarankan Anda juga melihat [Mercurial](https://www.mercurial-scm.org/).
 
-Dengan semua itu dikatakan -- mari ke ringkasannya!
+Setelah semua itu -- mari ke ringkasannya!
 
-## Apakah git itu sihir hitam?
+## Apakah git itu ilmu hitam?
 
-tidak juga.. Anda perlu memahami data model-nya.
-kita akan melewati beberapa detailnya, tetapi secara kasar,
-"hal" _inti_ di git adalah commit.
+Tidak juga.. Anda perlu memahami model datanya. Kita akan melewatkan sebagian detail, tetapi secara garis besar, "benda" _inti_ di git adalah commit.
 
- - setiap commit memiliki nama unik, "revision hash"
-   hash panjang seperti `998622294a6c520db718867354bf98348ae3c7e2`
-   sering dipendekkan menjadi prefiks pendek (cukup unik): `9986222`
- - commit memiliki author + pesan commit
- - juga memiliki hash dari _ancestor commit_ mana pun
-   biasanya hanya hash dari commit sebelumnya
- - commit juga merepresentasikan sebuah _diff_, representasi bagaimana Anda beranjak dari
-   ancestor commit ke commit itu (misalnya, hapus baris ini di
-   berkas ini, tambahkan baris ini ke berkas ini, ganti nama berkas itu, dsb.)
-   - pada kenyataannya, git menyimpan keadaan lengkap sebelum dan sesudah
-   - mungkin Anda tidak ingin menyimpan berkas besar yang berubah!
+ - setiap commit punya nama unik, "revision hash", yaitu hash panjang seperti `998622294a6c520db718867354bf98348ae3c7e2` yang sering dipersingkat menjadi awalan pendek (yang cukup unik): `9986222`
+ - commit punya author + pesan commit
+ - juga punya hash dari _commit leluhur_ mana pun, biasanya hanya hash commit sebelumnya
+ - commit juga merepresentasikan sebuah _diff_, yaitu cara beralih dari leluhur commit ke commit itu (misalnya hapus baris ini di berkas ini, tambahkan baris-baris ini ke berkas ini, ganti nama berkas itu, dan sebagainya)
+   - kenyataannya, git menyimpan keadaan sebelum dan sesudah secara lengkap
+   - sebaiknya jangan menyimpan berkas besar yang berubah-ubah!
 
-awalnya, _repository_ (secara kasar: folder yang dikelola git) tidak
-memiliki konten, dan tidak memiliki commit. mari siapkan itu:
+Awalnya, _repository_ (kira-kira: folder yang dikelola git) tidak punya isi dan tidak punya commit. Mari siapkan:
 
 ```console
 $ git init hackers
@@ -62,109 +38,89 @@ $ cd hackers
 $ git status
 ```
 
-output di sini sebenarnya memberi kita titik awal yang baik. mari selami
-dan pastikan kita memahaminya semua.
+Output-nya sebenarnya memberi titik awal yang bagus. Mari telusuri dan pastikan kita memahami semuanya.
 
-pertama, "On branch master".
+Pertama, "On branch master".
 
- - tidak ingin menggunakan hash sepanjang waktu.
+ - kita tidak ingin selalu memakai hash.
  - branch adalah nama yang menunjuk ke hash.
- - master secara tradisional adalah nama untuk commit "terbaru".
-   setiap kali commit baru dibuat, nama master akan dibuat
-   menunjuk ke hash commit baru tersebut.
- - nama khusus `HEAD` merujuk nama "saat ini"
- - Anda juga dapat membuat nama sendiri dengan `git branch` (atau `git tag`)
-   kita akan kembali ke itu
+ - master secara tradisi adalah nama untuk commit "terbaru". Setiap kali commit baru dibuat, nama master akan diarahkan ke hash commit baru itu.
+ - nama khusus `HEAD` merujuk ke nama "saat ini"
+ - Anda juga bisa membuat nama sendiri dengan `git branch` (atau `git tag`); nanti kita bahas lagi
 
-mari lewati "No commits yet" karena hanya itu isinya.
+Mari lewati "No commits yet" karena artinya memang hanya itu.
 
-lalu, "nothing to commit".
+Lalu, "nothing to commit".
 
- - setiap commit memuat diff dengan semua perubahan yang Anda buat.
-   tetapi bagaimana diff itu dibangun pada awalnya?
- - _bisa_ selalu meng-commit _semua_ perubahan yang Anda buat sejak commit
-   terakhir
-   - kadang Anda ingin hanya meng-commit sebagiannya (misalnya, bukan `TODO`)
-   - kadang Anda ingin memecah sebuah perubahan menjadi beberapa commit untuk
-     memberikan pesan commit terpisah untuk masing-masing
- - git memungkinkan Anda _stage_ perubahan untuk membangun sebuah commit
-   - tambahkan perubahan pada sebuah berkas atau beberapa berkas ke perubahan yang di-stage dengan `git add`
-     - tambahkan hanya sebagian perubahan dalam sebuah berkas dengan `git add -p`
-     - tanpa argumen `git add` beroperasi pada "semua berkas yang diketahui"
-   - hapus sebuah berkas dan stage penghapusannya dengan `git rm`
-   - kosongkan kumpulan perubahan yang di-stage `git reset`
-     - perhatikan bahwa ini *tidak* mengubah berkas Anda!
-       ini *hanya* berarti tidak ada perubahan yang akan disertakan dalam sebuah commit
-     - untuk menghapus hanya sebagian perubahan yang di-stage:
-       `git reset FILE` atau `git reset -p`
-   - periksa perubahan yang di-stage dengan `git diff --staged`
-   - lihat sisa perubahan dengan `git diff`
-   - ketika Anda puas dengan stage-nya, buat commit dengan `git commit`
-     - jika Anda hanya ingin meng-commit *semua* perubahan: `git commit -a`
-     - `git help add` memiliki banyak info berguna lainnya
+ - setiap commit memuat diff dengan semua perubahan yang Anda buat. Namun, bagaimana diff itu disusun?
+ - _bisa saja_ selalu melakukan commit atas _semua_ perubahan sejak commit terakhir
+   - kadang Anda hanya ingin melakukan commit sebagian (misalnya, tanpa `TODO`)
+   - kadang Anda ingin memecah perubahan menjadi beberapa commit supaya masing-masing punya pesan commit sendiri
+ - git memungkinkan Anda melakukan _staging_ perubahan untuk menyusun commit
+   - tambahkan perubahan sebuah atau beberapa berkas ke staging dengan `git add`
+     - tambahkan hanya sebagian perubahan di sebuah berkas dengan `git add -p`
+     - tanpa argumen, `git add` bekerja pada "semua berkas yang dikenal"
+   - hapus sebuah berkas dan masukkan penghapusannya ke staging dengan `git rm`
+   - kosongkan staging dengan `git reset`
+     - perhatikan bahwa ini *tidak* mengubah berkas Anda sama sekali! Ini *hanya* berarti tidak ada perubahan yang akan disertakan dalam commit
+     - untuk mengeluarkan hanya sebagian perubahan dari staging: `git reset FILE` atau `git reset -p`
+   - periksa perubahan di staging dengan `git diff --staged`
+   - lihat perubahan yang tersisa dengan `git diff`
+   - setelah puas dengan isi staging, buat commit dengan `git commit`
+     - jika hanya ingin melakukan commit *semua* perubahan: `git commit -a`
+     - `git help add` punya banyak info lain yang berguna
 
-saat Anda bermain dengan di atas, coba jalankan `git status` untuk melihat apa yang menurut
-git sedang Anda lakukan -- itu ternyata sangat membantu!
+Sambil mencoba hal di atas, jalankan `git status` untuk melihat apa yang menurut git sedang Anda lakukan -- ternyata sangat membantu!
 
-## Sebuah commit, katamu...
+## Commit, ya...
 
-oke, kita punya commit, lalu bagaimana?
+Oke, kita punya commit. Lalu apa?
 
- - kita dapat melihat perubahan terkini: `git log` (atau `git log --oneline`)
- - kita dapat melihat perubahan lengkap: `git log -p`
- - kita dapat menampilkan commit tertentu: `git show master`
+ - kita bisa melihat perubahan terbaru: `git log` (atau `git log --oneline`)
+ - kita bisa melihat perubahan lengkapnya: `git log -p`
+ - kita bisa menampilkan commit tertentu: `git show master`
    - atau dengan `-p` untuk diff/patch lengkap
- - kita dapat kembali ke keadaan pada sebuah commit menggunakan `git checkout NAME`
-   - jika `NAME` adalah hash commit, git mengatakan kita "detached". ini hanya
-     berarti tidak ada `NAME` yang merujuk commit ini, jadi jika kita membuat
-     commit, tidak ada yang akan mengetahuinya.
- - kita dapat membatalkan sebuah perubahan dengan `git revert NAME`
-   - menerapkan diff pada commit di `NAME` secara terbalik.
- - kita dapat membandingkan versi lama dengan versi ini menggunakan `git diff NAME..`
-   - `a..b` adalah _range_ commit. jika salah satu dihilangkan, itu berarti `HEAD`.
- - kita dapat menampilkan semua commit di antaranya menggunakan `git log NAME..`
+ - kita bisa kembali ke keadaan pada sebuah commit dengan `git checkout NAME`
+   - jika `NAME` adalah hash commit, git mengatakan kita "detached". Artinya, tidak ada `NAME` yang merujuk ke commit ini, jadi jika kita membuat commit, tidak ada yang mengetahuinya.
+ - kita bisa membalikkan sebuah perubahan dengan `git revert NAME`
+   - menerapkan diff commit pada `NAME` secara terbalik.
+ - kita bisa membandingkan versi lama dengan versi ini memakai `git diff NAME..`
+   - `a..b` adalah _rentang_ commit. Jika salah satunya dikosongkan, artinya `HEAD`.
+ - kita bisa menampilkan semua commit di antaranya dengan `git log NAME..`
    - `-p` juga berfungsi di sini
- - kita dapat mengubah `master` agar menunjuk ke commit tertentu (secara efektif
-   membatalkan semua sejak itu) dengan `git reset NAME`:
-   - hmm, mengapa? bukankah `reset` untuk mengubah perubahan yang di-stage?
-     reset memiliki bentuk "kedua" (lihat `git help reset`) yang menetapkan `HEAD`
-     ke commit yang ditunjuk nama yang diberikan.
-   - perhatikan bahwa ini tidak mengubah berkas apa pun -- `git diff` sekarang
-     secara efektif menampilkan `git diff NAME..`.
+ - kita bisa mengubah `master` supaya menunjuk ke commit tertentu (yang pada dasarnya membatalkan semua yang terjadi setelahnya) dengan `git reset NAME`:
+   - lho, mengapa? bukankah `reset` untuk mengubah staging? reset punya bentuk "kedua" (lihat `git help reset`) yang mengarahkan `HEAD` ke commit yang ditunjuk nama yang diberikan.
+   - perhatikan bahwa ini tidak mengubah berkas apa pun -- `git diff` sekarang pada dasarnya menampilkan `git diff NAME..`.
 
-## Apa arti sebuah nama?
+## Apalah arti sebuah nama?
 
-jelas, nama itu penting di git. dan nama adalah kunci untuk
-memahami *banyak* dari apa yang terjadi di git. sejauh ini, kita telah membahas
-hash commit, master, dan `HEAD`. tetapi ada lagi!
+Jelas, nama itu penting di git, dan merupakan kunci untuk memahami *banyak* hal yang terjadi di git. Sejauh ini, kita sudah membahas hash commit, master, dan `HEAD`. Namun, masih ada lagi!
 
- - Anda dapat membuat branch sendiri (seperti master) dengan `git branch b`
+ - Anda bisa membuat branch sendiri (seperti master) dengan `git branch b`
    - membuat nama baru, `b`, yang menunjuk ke commit di `HEAD`
-   - Anda masih "on" master, jadi jika Anda membuat commit baru,
-     master akan menunjuk ke commit baru itu, `b` tidak.
-   - beralih ke sebuah branch dengan `git checkout b`
+   - namun, Anda masih "berada di" master, jadi jika Anda membuat commit baru, master akan menunjuk ke commit baru itu, sedangkan `b` tidak.
+   - pindah ke sebuah branch dengan `git checkout b`
      - commit apa pun yang Anda buat sekarang akan memperbarui nama `b`
-     - beralih kembali ke master dengan `git checkout master`
+     - kembali ke master dengan `git checkout master`
        - semua perubahan Anda di `b` disembunyikan
-     - cara yang sangat praktis untuk dapat dengan mudah menguji perubahan
- - tag adalah nama lain yang tidak pernah berubah, dan yang memiliki pesan
-   sendiri. sering digunakan untuk menandai rilis + changelog.
+     - cara yang sangat praktis untuk menguji perubahan dengan mudah
+ - tag adalah nama lain yang tidak pernah berubah dan punya pesannya sendiri. Sering dipakai untuk menandai rilis + changelog.
  - `NAME^` berarti "commit sebelum `NAME`
-   - dapat diterapkan secara rekursif: `NAME^^^`
-   - Anda _kemungkinan besar_ bermaksud `~` ketika Anda menggunakan `~`
-     - `~` bersifat "temporal", sedangkan `^` berjalan berdasarkan ancestor
+   - bisa diterapkan secara rekursif: `NAME^^^`
+   - _kemungkinan besar_ yang Anda maksud adalah `~` ketika Anda memakai `~`
+     - `~` bersifat "temporal", sedangkan `^` mengikuti leluhur
      - `~~` sama dengan `^^`
-     - dengan `~` Anda juga dapat menulis `X~3` untuk "3 commit lebih lama dari `X`
-     - Anda tidak ingin `^3`
+     - dengan `~`, Anda juga bisa menulis `X~3` untuk "3 commit lebih lama daripada `X`
+     - Anda tidak menginginkan `^3`
    - `git diff HEAD^`
  - `-` berarti "nama sebelumnya"
- - sebagian besar perintah beroperasi pada `HEAD` kecuali Anda memberikan argumen lain
+ - sebagian besar perintah bekerja pada `HEAD` kecuali Anda memberi argumen lain
 
-## Rapikan kekacauan Anda
+## Bereskan kekacauan Anda
 
-riwayat commit Anda _sangat_ sering akan berakhir sebagai:
+Riwayat commit Anda _sangat_ sering berakhir seperti ini:
 
- - `add feature x` -- bahkan mungkin dengan pesan commit tentang `x`!
+ - `add feature x` -- mungkin bahkan dengan pesan commit tentang `x`!
  - `forgot to add file`
  - `fix bug`
  - `typo`
@@ -179,145 +135,92 @@ riwayat commit Anda _sangat_ sering akan berakhir sebagai:
  - `x`
  - `x`
 
-itu _tidak masalah_ sejauh git peduli, tetapi tidak terlalu membantu bagi
-diri Anda di masa depan, atau bagi orang lain yang penasaran tentang apa yang telah
-berubah. git memungkinkan Anda merapikan hal-hal ini:
+Bagi git, itu _tidak masalah_, tetapi tidak banyak membantu diri Anda di masa depan atau orang lain yang ingin tahu apa yang berubah. git memungkinkan Anda merapikannya:
 
- - `git commit --amend`: melipat perubahan yang di-stage ke commit sebelumnya
-   - perhatikan bahwa ini _mengubah_ commit sebelumnya, memberinya hash baru!
- - `git rebase -i HEAD~13` itu _ajaib_.
-   untuk setiap commit dari 13 terakhir, pilih apa yang harus dilakukan:
-   - defaultnya adalah `pick`; lakukan apa-apa
-   - `r`: ubah pesan commit
-   - `e`: ubah commit (tambah atau hapus berkas)
-   - `s`: gabungkan commit dengan sebelumnya dan edit pesan commit
-   - `f`: "fixup" -- gabungkan commit dengan sebelumnya; buang pesan commit
-   - di akhir, `HEAD` dibuat menunjuk ke apa yang kini menjadi commit terakhir
+ - `git commit --amend`: menggabungkan perubahan di staging ke commit sebelumnya
+   - perhatikan bahwa ini _mengubah_ commit sebelumnya dan memberinya hash baru!
+ - `git rebase -i HEAD~13` itu _ajaib_. Untuk setiap commit dari 13 terakhir, pilih apa yang akan dilakukan:
+   - default-nya `pick`; tidak melakukan apa-apa
+   - `r`: mengubah pesan commit
+   - `e`: mengubah commit (menambah atau menghapus berkas)
+   - `s`: menggabungkan commit dengan yang sebelumnya dan mengedit pesan commit
+   - `f`: "fixup" -- menggabungkan commit dengan yang sebelumnya; membuang pesan commit
+   - di akhir, `HEAD` diarahkan ke commit yang sekarang menjadi commit terakhir
    - sering disebut _squashing_ commit
-   - apa yang sebenarnya dilakukan: memundurkan `HEAD` ke titik awal rebase, lalu
-     menerapkan ulang commit sesuai urutan seperti yang diarahkan.
- - `git reset --hard NAME`: reset keadaan semua berkas ke keadaan
-   `NAME` (atau `HEAD` jika tidak ada nama yang diberikan). berguna untuk membatalkan perubahan.
+   - yang sebenarnya dilakukan: memundurkan `HEAD` ke titik awal rebase, lalu menerapkan ulang commit secara berurutan sesuai arahan.
+ - `git reset --hard NAME`: mengembalikan keadaan semua berkas ke keadaan `NAME` (atau `HEAD` jika tidak ada nama yang diberikan). Praktis untuk membatalkan perubahan.
 
 ## Bermain dengan orang lain
 
-use case umum untuk version control adalah memungkinkan beberapa orang
-membuat perubahan pada sekumpulan berkas tanpa menginjak kaki satu sama lain.
-atau lebih tepatnya, untuk memastikan bahwa _jika_ mereka menginjak kaki satu sama lain, mereka
-tidak akan diam-diam menimpa perubahan satu sama lain.
+Kegunaan umum version control adalah memungkinkan beberapa orang membuat perubahan pada sekumpulan berkas tanpa saling mengganggu. Atau lebih tepatnya, memastikan bahwa _jika_ mereka saling mengganggu, perubahan orang lain tidak ditimpa diam-diam.
 
-git adalah VCS _terdistribusi_: setiap orang memiliki salinan lokal dari seluruh
-repository (ya, dari semua yang telah dipilih orang lain untuk dipublikasikan). sebagian
-VCS bersifat _terpusat_ (misalnya, subversion): server memiliki semua
-commit, klien hanya memiliki berkas yang telah mereka "check out". pada dasarnya,
-klien hanya memiliki berkas _saat ini_, dan perlu bertanya ke server jika mereka
-menginginkan hal lain.
+git adalah VCS _terdistribusi_: setiap orang punya salinan lokal seluruh repository (tepatnya, semua yang dipilih orang lain untuk dipublikasikan). Beberapa VCS bersifat _terpusat_ (misalnya subversion): server punya semua commit, klien hanya punya berkas yang mereka "checkout". Pada dasarnya, klien hanya punya berkas _saat ini_, dan perlu meminta ke server jika menginginkan yang lain.
 
-setiap salinan repository git dapat dicantumkan sebagai "remote". Anda dapat menyalin
-repository git yang ada menggunakan `git clone ADDRESS` (alih-alih `git
-init`). ini membuat remote bernama _origin_ yang menunjuk ke `ADDRESS`.
-Anda dapat mengambil nama dan commit yang mereka tuju dari remote dengan
-`git fetch REMOTE`. semua nama di remote tersedia bagi Anda sebagai
-`REMOTE/NAME`, dan Anda dapat menggunakannya seperti nama lokal.
+Setiap salinan repository git bisa didaftarkan sebagai "remote". Anda bisa menyalin repository git yang ada dengan `git clone ADDRESS` (sebagai ganti `git
+init`). Ini membuat remote bernama _origin_ yang menunjuk ke `ADDRESS`. Anda bisa mengambil nama beserta commit yang ditunjuknya dari sebuah remote dengan `git fetch REMOTE`. Semua nama di sebuah remote tersedia bagi Anda sebagai `REMOTE/NAME`, dan bisa dipakai seperti nama lokal.
 
-jika Anda memiliki akses tulis ke sebuah remote, Anda dapat mengubah nama di remote
-agar menunjuk ke commit yang Anda buat menggunakan `git push`. misalnya, mari
-buat nama master (branch) di remote `origin` menunjuk ke commit
-yang saat ini ditunjuk branch master kita:
+Jika punya akses tulis ke sebuah remote, Anda bisa mengubah nama di remote supaya menunjuk ke commit yang Anda buat dengan `git push`. Misalnya, mari arahkan nama (branch) master di remote `origin` ke commit yang saat ini ditunjuk branch master kita:
 
    - `git push origin master:master`
-   - untuk kemudahan, Anda dapat menetapkan `origin/master` sebagai target default
-     ketika Anda `git push` dari branch saat ini dengan `-u`
-   - pertimbangkan: apa yang dilakukan ini? `git push origin master:HEAD^`
+   - supaya praktis, Anda bisa menetapkan `origin/master` sebagai target default saat melakukan `git push` dari branch saat ini dengan `-u`
+   - pikirkan: apa yang dilakukan ini? `git push origin master:HEAD^`
 
-sering kali Anda akan menggunakan GitHub, GitLab, BitBucket, atau lainnya sebagai
-remote Anda. tidak ada yang "istimewa" tentang itu sejauh git peduli.
-semuanya hanya nama dan commit. jika seseorang membuat perubahan pada master dan
-memperbarui `github/master` agar menunjuk ke commit mereka (kita akan kembali ke
-itu sebentar lagi), maka ketika Anda `git fetch github`, Anda akan dapat
-melihat perubahan mereka dengan `git log github/master`.
+Anda akan sering memakai GitHub, GitLab, BitBucket, atau yang lain sebagai remote. Bagi git, tidak ada yang "istimewa" dari itu. Semuanya hanya nama dan commit. Jika seseorang membuat perubahan di master dan memperbarui `github/master` supaya menunjuk ke commit mereka (sebentar lagi kita bahas), saat Anda melakukan `git fetch github`, Anda bisa melihat perubahan mereka dengan `git log github/master`.
 
 ## Bekerja dengan orang lain
 
-sejauh ini, branch tampak cukup tidak berguna: Anda dapat membuatnya, mengerjakan
-padanya, tetapi lalu apa? pada akhirnya, Anda akan membuat master menunjuk ke sana
-juga, kan?
+Sejauh ini, branch tampak tidak berguna: Anda bisa membuatnya, bekerja di sana, lalu apa? Pada akhirnya master akan Anda arahkan ke sana juga, bukan?
 
- - bagaimana jika Anda harus memperbaiki sesuatu sambil mengerjakan fitur besar?
- - bagaimana jika orang lain membuat perubahan pada master sementara itu?
+ - bagaimana jika Anda harus memperbaiki sesuatu saat mengerjakan fitur besar?
+ - bagaimana jika sementara itu orang lain membuat perubahan di master?
 
-tak terhindarkan, Anda harus _merge_ perubahan di satu branch dengan perubahan
-di branch lain, entah perubahan itu dibuat oleh Anda atau orang lain. git
-memungkinkan Anda melakukan ini dengan, tidak mengherankan, `git merge NAME`. `merge` akan:
+Cepat atau lambat, Anda harus melakukan _merge_ perubahan di satu branch dengan perubahan di branch lain, baik perubahan itu dibuat oleh Anda maupun orang lain. git memungkinkannya dengan, tentu saja, `git merge NAME`. `merge` akan:
 
- - mencari titik terakhir di mana `HEAD` dan `NAME` berbagi sebuah commit
-   ancestor (yaitu, di mana keduanya bercabang)
- - (mencoba) menerapkan semua perubahan tersebut ke `HEAD` saat ini
- - menghasilkan commit yang memuat semua perubahan tersebut, dan mencantumkan kedua
-   `HEAD` dan `NAME` sebagai ancestor-nya
- - menetapkan `HEAD` ke hash commit tersebut
+ - mencari titik terakhir saat `HEAD` dan `NAME` punya leluhur commit yang sama (yaitu titik tempat keduanya bercabang)
+ - (mencoba) menerapkan semua perubahan itu ke `HEAD` saat ini
+ - menghasilkan commit yang memuat semua perubahan itu, dan mencantumkan `HEAD` dan `NAME` sebagai leluhurnya
+ - mengarahkan `HEAD` ke hash commit itu
 
-setelah fitur besar Anda selesai, Anda dapat merge branch-nya ke
-master, dan git akan memastikan Anda tidak kehilangan perubahan apa pun dari kedua
-branch!
+Setelah fitur besar Anda selesai, Anda bisa melakukan merge branch-nya ke master, dan git akan memastikan tidak ada perubahan yang hilang dari kedua branch!
 
-jika Anda pernah menggunakan git sebelumnya, Anda mungkin mengenali `merge` dengan nama
-berbeda: `pull`. ketika Anda melakukan `git pull REMOTE BRANCH`, itu sama dengan:
+Jika pernah memakai git, Anda mungkin mengenal `merge` dengan nama lain: `pull`. Saat Anda menjalankan `git pull REMOTE BRANCH`, artinya:
 
  - `git fetch REMOTE`
  - `git merge REMOTE/BRANCH`
- - di mana, seperti `push`, `REMOTE` dan `BRANCH` sering dihilangkan dan menggunakan
-   remote branch "tracking" (ingat `-u`?)
+ - seperti pada `push`, `REMOTE` dan `BRANCH` sering dihilangkan dan dipakai branch remote yang "dilacak" (ingat `-u`?)
 
-ini biasanya bekerja _hebat_. selama perubahan pada branch yang di-merge
-tidak tumpang tindih. jika tumpang tindih, Anda mendapatkan _merge conflict_. terdengar
-menakutkan...
+Ini biasanya bekerja _sangat baik_, selama perubahan di branch yang digabungkan saling terpisah. Jika tidak, Anda memperoleh _merge conflict_. Kedengarannya menakutkan...
 
- - merge conflict hanyalah git memberi tahu Anda bahwa ia tidak tahu bagaimana
-   diff akhirnya seharusnya
- - git berhenti dan meminta Anda menyelesaikan staging "merge commit"
- - buka berkas yang berkonflik di editor Anda dan cari banyak tanda kurung
-   sudut (`<<<<<<<`). hal di atas `=======` adalah perubahan yang dibuat di
-   `HEAD` sejak commit ancestor bersama. hal di bawahnya adalah
-   perubahan yang dibuat di `NAME` sejak commit bersama tersebut.
- - `git mergetool` cukup praktis -- membuka diff editor
- - setelah Anda _menyelesaikan_ konflik dengan mencari tahu bagaimana berkas
-   seharusnya terlihat sekarang, stage perubahan tersebut dengan `git add`.
- - ketika semua konflik terselesaikan, selesaikan dengan `git commit`
-   - Anda dapat menyerah dengan `git merge --abort`
+ - merge conflict hanyalah cara git memberi tahu bahwa ia tidak tahu seperti apa seharusnya diff akhirnya
+ - git berhenti sejenak dan meminta Anda menyelesaikan staging untuk "merge commit"
+ - buka berkas yang konflik di editor dan cari deretan kurung sudut (`<<<<<<<`). Bagian di atas `=======` adalah perubahan yang dibuat di `HEAD` sejak commit leluhur bersama. Bagian di bawahnya adalah perubahan yang dibuat di `NAME` sejak commit bersama itu.
+ - `git mergetool` cukup praktis -- membuka editor diff
+ - setelah konflik _diselesaikan_ dengan menentukan seperti apa berkas itu seharusnya, masukkan perubahannya ke staging dengan `git add`.
+ - setelah semua konflik selesai, akhiri dengan `git commit`
+   - Anda bisa menyerah dengan `git merge --abort`
 
-Anda baru saja menyelesaikan merge conflict git pertama Anda! \o/
-sekarang Anda dapat mempublikasikan perubahan Anda yang sudah selesai dengan `git push`
+Anda baru saja menyelesaikan merge conflict git pertama Anda! \o/ Sekarang Anda bisa memublikasikan perubahan yang sudah selesai dengan `git push`
 
-## Ketika dunia bertabrakan
+## Saat dua dunia bertabrakan
 
-ketika Anda `push`, git memeriksa bahwa pekerjaan orang lain tidak hilang jika Anda
-memperbarui nama remote yang Anda push. git melakukan ini dengan memeriksa
-bahwa commit saat ini dari nama remote adalah ancestor dari commit
-yang Anda push. jika ya, git dapat dengan aman hanya memperbarui nama; ini disebut
-_fast-forwarding_. jika tidak, git akan menolak memperbarui
-nama remote, dan memberi tahu Anda bahwa telah ada perubahan.
+Saat Anda melakukan `push`, git memeriksa bahwa tidak ada pekerjaan orang lain yang hilang jika nama remote yang dituju diperbarui. Caranya adalah memeriksa bahwa commit saat ini dari nama remote itu merupakan leluhur commit yang Anda push. Jika ya, git bisa dengan aman memperbarui namanya; ini disebut _fast-forwarding_. Jika tidak, git akan menolak memperbarui nama remote dan memberi tahu bahwa ada perubahan.
 
-jika push Anda ditolak, apa yang Anda lakukan?
+Jika push Anda ditolak, apa yang harus dilakukan?
 
- - merge perubahan remote dengan `git pull` (yaitu `fetch` + `merge`)
+ - lakukan merge perubahan remote dengan `git pull` (yaitu `fetch` + `merge`)
  - paksa push dengan `--force`: ini akan menghilangkan perubahan orang lain!
-   - ada juga `--force-with-lease`, yang hanya akan memaksa perubahan
-     jika nama remote belum berubah sejak terakhir kali Anda fetch
-     dari remote tersebut. jauh lebih aman!
-   - jika Anda telah melakukan rebase pada commit lokal yang sebelumnya Anda push
-     ("history rewriting"; mungkin jangan lakukan ini), Anda harus force
-     push. pikirkan alasannya!
+   - ada juga `--force-with-lease`, yang hanya memaksakan perubahan jika nama remote belum berubah sejak terakhir kali Anda melakukan fetch dari remote itu. Jauh lebih aman!
+   - jika Anda melakukan rebase commit lokal yang sebelumnya sudah di-push ("history rewriting"; sebaiknya jangan dilakukan), Anda harus melakukan force push. Pikirkan alasannya!
  - coba terapkan ulang perubahan Anda "di atas" perubahan yang dibuat di remote
-   - ini adalah `rebase`!
-     - mundurkan semua commit lokal sejak ancestor bersama
+   - inilah `rebase`!
+     - mundurkan semua commit lokal sejak leluhur bersama
      - fast-forward `HEAD` ke commit di nama remote
-     - terapkan commit lokal sesuai urutan
-       - mungkin ada konflik yang harus Anda selesaikan secara manual
+     - terapkan commit lokal secara berurutan
+       - mungkin ada konflik yang harus diselesaikan secara manual
        - `git rebase --continue` atau `--abort`
-     - lebih banyak [di sini](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)
+     - lebih banyak lagi [di sini](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)
    - `git pull --rebase` akan memulai proses ini untuk Anda
-   - apakah Anda sebaiknya merge atau rebase adalah topik hangat! beberapa bacaan bagus:
+   - memilih merge atau rebase adalah topik yang ramai diperdebatkan! beberapa bacaan bagus:
      - [ini](https://www.atlassian.com/git/tutorials/merging-vs-rebasing)
      - [ini](https://web.archive.org/web/20210106220723/https://derekgourlay.com/blog/git-when-to-merge-vs-when-to-rebase/)
      - [ini](https://stackoverflow.com/questions/804115/when-do-you-use-git-rebase-instead-of-git-merge)
@@ -335,26 +238,26 @@ jika push Anda ditolak, apa yang Anda lakukan?
 
 # Latihan
 
-1. Pada sebuah repo coba modifikasi berkas yang sudah ada. Apa yang terjadi ketika Anda melakukan `git stash`? Apa yang Anda lihat saat menjalankan `git log --all --oneline`? Jalankan `git stash pop` untuk membatalkan apa yang Anda lakukan dengan `git stash`. Dalam skenario apa ini mungkin berguna?
+1. Di sebuah repo, coba ubah berkas yang sudah ada. Apa yang terjadi saat Anda menjalankan `git stash`? Apa yang Anda lihat saat menjalankan `git log --all --oneline`? Jalankan `git stash pop` untuk membatalkan apa yang Anda lakukan dengan `git stash`. Dalam skenario apa ini berguna?
 
-1. Kesalahan umum saat mempelajari git adalah meng-commit berkas besar yang seharusnya tidak dikelola git atau menambahkan informasi sensitif. Coba tambahkan sebuah berkas ke repository, buat beberapa commit lalu hapus berkas tersebut dari riwayat (Anda mungkin ingin melihat [ini](https://help.github.com/articles/removing-sensitive-data-from-a-repository/)). Juga jika Anda memang ingin git mengelola berkas besar untuk Anda, telaah [Git-LFS](https://git-lfs.github.com/)
+1. Kesalahan yang umum saat mempelajari git adalah melakukan commit berkas besar yang seharusnya tidak dikelola git atau menambahkan informasi sensitif. Coba tambahkan sebuah berkas ke repository, buat beberapa commit, lalu hapus berkas itu dari riwayat (Anda mungkin ingin melihat [ini](https://help.github.com/articles/removing-sensitive-data-from-a-repository/)). Jika Anda memang ingin git mengelola berkas besar, pelajari [Git-LFS](https://git-lfs.github.com/)
 
-1. Git sangat praktis untuk membatalkan perubahan tetapi seseorang harus familiar bahkan dengan perubahan yang paling tidak mungkin
-   1. Jika sebuah berkas keliru dimodifikasi di suatu commit, berkas itu dapat dikembalikan dengan `git revert`. Namun jika sebuah commit melibatkan beberapa perubahan `revert` mungkin bukan opsi terbaik. Bagaimana kita dapat menggunakan `git checkout` untuk memulihkan versi berkas dari commit tertentu?
-   1. Buat sebuah branch, buat commit di branch tersebut lalu hapus branch itu. Dapatkah Anda masih memulihkan commit tersebut? Coba telaah `git reflog`. (Catatan: Pulihkan hal-hal dangling dengan cepat, git akan secara berkala otomatis membersihkan commit yang tidak ditunjuk apa pun.)
-   1. Jika seseorang terlalu cepat menggunakan `git reset --hard` alih-alih `git reset`, perubahan dapat mudah hilang. Namun karena perubahannya telah di-stage, kita dapat memulihkannya. (telaah `git fsck --lost-found` dan `.git/lost-found`)
+1. Git sangat praktis untuk membatalkan perubahan, tetapi kita perlu mengenal bahkan perubahan yang paling jarang terjadi
+   1. Jika sebuah berkas keliru diubah di suatu commit, perubahannya bisa dibalikkan dengan `git revert`. Namun, jika sebuah commit mencakup beberapa perubahan, `revert` mungkin bukan pilihan terbaik. Bagaimana cara memakai `git checkout` untuk memulihkan versi berkas dari commit tertentu?
+   1. Buat branch, buat commit di branch itu, lalu hapus branch-nya. Masih bisakah Anda memulihkan commit itu? Coba pelajari `git reflog`. (Catatan: segera pulihkan hal yang dangling, karena git secara berkala membersihkan commit yang tidak ditunjuk apa pun.)
+   1. Jika terlalu cepat memakai `git reset --hard` alih-alih `git reset`, perubahan bisa mudah hilang. Namun, karena perubahan itu sudah masuk staging, kita bisa memulihkannya. (pelajari `git fsck --lost-found` dan `.git/lost-found`)
 
-1. Di repo git mana pun lihat di bawah folder `.git/hooks` Anda akan menemukan sekumpulan skrip yang diakhiri `.sample`. Jika Anda mengganti namanya tanpa `.sample`, skrip akan berjalan berdasarkan namanya. Misalnya `pre-commit` akan dieksekusi sebelum melakukan commit. Bereksperimenlah dengannya
+1. Di repo git mana pun, lihat folder `.git/hooks`; Anda akan menemukan sejumlah skrip berakhiran `.sample`. Jika namanya diganti tanpa `.sample`, skrip itu akan berjalan sesuai namanya. Misalnya, `pre-commit` akan dijalankan sebelum commit dilakukan. Bereksperimenlah dengannya
 
-1. Seperti banyak tool command line, `git` menyediakan berkas konfigurasi (atau dotfile) bernama `~/.gitconfig` . Buat alias menggunakan `~/.gitconfig` sehingga ketika Anda menjalankan `git graph` Anda mendapatkan output `git log --oneline --decorate --all --graph` (ini perintah yang baik untuk dengan cepat memvisualisasikan commit graph)
+1. Seperti banyak tool command line, `git` menyediakan berkas konfigurasi (atau dotfile) bernama `~/.gitconfig`. Buat alias di `~/.gitconfig` sehingga saat menjalankan `git graph`, Anda memperoleh output `git log --oneline --decorate --all --graph` (ini perintah yang bagus untuk cepat memvisualisasikan graf commit)
 
-1. Git juga memungkinkan Anda mendefinisikan pola ignore global di `~/.gitignore_global`, ini berguna untuk mencegah kesalahan umum seperti menambahkan RSA key. Buat berkas `~/.gitignore_global` dan tambahkan pola `*rsa`, lalu uji bahwa itu berfungsi di sebuah repo.
+1. Git juga memungkinkan Anda mendefinisikan pola ignore global di `~/.gitignore_global`; ini berguna untuk mencegah kesalahan umum seperti menambahkan kunci RSA. Buat berkas `~/.gitignore_global` dan tambahkan pola `*rsa`, lalu uji bahwa pola itu berfungsi di sebuah repo.
 
-1. Setelah Anda mulai lebih familiar dengan `git`, Anda akan mendapati diri Anda menemui tugas umum, seperti mengedit `.gitignore` Anda. [git extras](https://github.com/tj/git-extras/blob/master/Commands.md) menyediakan banyak utilitas kecil yang terintegrasi dengan `git`. Misalnya `git ignore PATTERN` akan menambahkan pola yang ditentukan ke berkas `.gitignore` di repo Anda dan `git ignore-io LANGUAGE` akan mengambil pola ignore umum untuk bahasa tersebut dari [gitignore.io](https://www.gitignore.io). Pasang `git extras` dan coba gunakan beberapa tool seperti `git alias` atau `git ignore`.
+1. Setelah makin terbiasa dengan `git`, Anda akan sering menemui tugas yang umum, seperti mengedit `.gitignore`. [git extras](https://github.com/tj/git-extras/blob/master/Commands.md) menyediakan sejumlah utilitas kecil yang terintegrasi dengan `git`. Misalnya, `git ignore PATTERN` akan menambahkan pola yang ditentukan ke berkas `.gitignore` di repo Anda, dan `git ignore-io LANGUAGE` akan mengambil pola ignore yang umum untuk bahasa itu dari [gitignore.io](https://www.gitignore.io). Pasang `git extras` dan coba beberapa tool seperti `git alias` atau `git ignore`.
 
-1. Program GUI Git bisa menjadi sumber daya yang hebat kadang. Coba jalankan [gitk](https://git-scm.com/docs/gitk) di sebuah repo git dan jelajahi berbagai bagian antarmukanya. Lalu jalankan `gitk --all` apa perbedaannya?
+1. Program GUI Git kadang sangat membantu. Coba jalankan [gitk](https://git-scm.com/docs/gitk) di sebuah repo git dan jelajahi berbagai bagian antarmukanya. Lalu jalankan `gitk --all`. Apa perbedaannya?
 
-1. Setelah terbiasa dengan aplikasi command line, tool GUI bisa terasa berat/membengkak. Kompromi yang baik antara keduanya adalah tool berbasis ncurses yang dapat dinavigasi dari command line dan tetap menyediakan antarmuka interaktif. Git memiliki [tig](https://github.com/jonas/tig), coba pasang dan jalankan di sebuah repo. Anda dapat menemukan beberapa contoh penggunaan [di sini](https://www.atlassian.com/blog/git/git-tig).
+1. Setelah terbiasa dengan aplikasi command line, tool GUI bisa terasa merepotkan/berat. Jalan tengah yang bagus adalah tool berbasis ncurses, yang bisa dinavigasi dari command line dan tetap menyediakan antarmuka interaktif. Untuk Git ada [tig](https://github.com/jonas/tig); coba pasang dan jalankan di sebuah repo. Beberapa contoh pemakaiannya ada [di sini](https://www.atlassian.com/blog/git/git-tig).
 
 
 {% comment %}
