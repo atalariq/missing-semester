@@ -26,4 +26,6 @@ Validasi lokal memakai Jekyll dari Nix dan membandingkan hasil render dengan bui
 
 Lisensi materi dan adaptasi: CC BY-NC-SA 4.0. Penulis sumber: Anish Athalye, Jon Gjengset, Jose Javier Gonzalez, dan para kontributor. Kredit dan konteks setiap halaman tetap disertakan.
 
+Model branch: `master` mencerminkan upstream tanpa perubahan. Terjemahan, workflow publikasi, dan perbaikan hanya masuk ke branch `indonesian`. Pembaruan upstream masuk melalui merge `upstream/master` ke `indonesian`.
+
 Untuk memperbarui sumber, pilih commit baru secara eksplisit, cocokkan inventaris dan perubahan isi, terjemahkan bagian yang berubah, lakukan review pasangan teks, lalu jalankan pemeriksaan source serta render sebelum menerbitkan. Jadwalkan pemeriksaan pembaruan sekurang-kurangnya setiap tiga bulan. Jangan menandai materi baru sebagai sudah diterjemahkan berdasarkan keberadaan berkas saja.
