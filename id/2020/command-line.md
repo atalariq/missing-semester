@@ -382,10 +382,10 @@ Misalnya, shell `zsh` adalah superset dari `bash` dan langsung menyediakan banya
 
 **Framework** juga bisa menyempurnakan shell Anda. Beberapa framework umum yang populer adalah [prezto](https://github.com/sorin-ionescu/prezto) atau [oh-my-zsh](https://ohmyz.sh/), dan ada juga yang lebih kecil dan berfokus pada fitur tertentu seperti [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) atau [zsh-history-substring-search](https://github.com/zsh-users/zsh-history-substring-search). Shell seperti [fish](https://fishshell.com/) sudah menyertakan banyak fitur ramah pengguna ini secara default. Beberapa fiturnya antara lain:
 
-- Right prompt
-- Command syntax highlighting
-- History substring search
-- manpage based flag completions
+- Prompt di sisi kanan
+- Syntax highlighting untuk perintah
+- Pencarian riwayat dengan sebagian teks perintah
+- Pelengkapan flag berdasarkan manpage
 - Autocompletion yang lebih cerdas
 - Tema prompt
 

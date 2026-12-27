@@ -56,9 +56,9 @@ f7ff9e8b7bb2e09b70935a5d785e0cc5d9d0abf0
 Secara garis besar, hash function bisa dianggap sebagai fungsi yang sulit dibalik dan tampak acak (tetapi deterministik) (dan inilah [model ideal hash function](https://en.wikipedia.org/wiki/Random_oracle)). Hash function punya sifat-sifat berikut:
 
 - Deterministik: input yang sama selalu menghasilkan output yang sama.
-- Tidak bisa dibalik: sulit menemukan input `m` sehingga `hash(m) = h` untuk suatu output `h` yang diinginkan.
-- Target collision resistant: jika diberi input `m_1`, sulit menemukan input berbeda `m_2` sehingga `hash(m_1) = hash(m_2)`.
-- Collision resistant: sulit menemukan dua input `m_1` dan `m_2` sehingga `hash(m_1) = hash(m_2)` (perhatikan bahwa sifat ini lebih kuat daripada target collision resistance).
+- Tidak bisa dibalik: sulit menemukan input `m` yang memenuhi `hash(m) = h` untuk suatu output `h` yang diinginkan.
+- Target collision resistant: jika diberi input `m_1`, sulit menemukan input berbeda `m_2` yang memenuhi `hash(m_1) = hash(m_2)`.
+- Collision resistant: sulit menemukan dua input `m_1` dan `m_2` yang memenuhi `hash(m_1) = hash(m_2)` (perhatikan bahwa sifat ini lebih kuat daripada target collision resistance).
 
 Catatan: meskipun mungkin masih cocok untuk keperluan tertentu, SHA-1 [tidak lagi](https://web.archive.org/web/20260207211148/https://shattered.io/) dianggap sebagai hash function kriptografis yang kuat. Tabel [masa hidup hash function kriptografis](https://valerieaurora.org/hash.html) ini mungkin menarik bagi Anda. Namun, perlu dicatat bahwa merekomendasikan hash function tertentu berada di luar cakupan kuliah ini. Jika Anda mengerjakan hal yang membuat ini penting, Anda perlu pelatihan formal di bidang keamanan/kriptografi.
 
@@ -116,7 +116,7 @@ Fungsi encrypt/decrypt punya sifat yang mirip dengan padanannya di kriptosistem 
 
 Enkripsi simetris dan asimetris bisa dibandingkan dengan kunci fisik. Kriptosistem simetris seperti kunci pintu: siapa pun yang memegang anak kuncinya bisa mengunci dan membukanya. Enkripsi asimetris seperti gembok dengan anak kunci. Anda bisa memberi seseorang gembok yang terbuka (kunci publik), orang itu bisa menaruh pesan di kotak lalu memasang gemboknya, dan setelah itu hanya Anda yang bisa membukanya karena Anda menyimpan anak kuncinya (kunci privat).
 
-Fungsi sign/verify punya sifat yang kita harapkan dari tanda tangan fisik, yaitu sulit dipalsukan. Apa pun pesannya, tanpa kunci _privat_, sulit menghasilkan tanda tangan sehingga `verify(message, signature, public key)` mengembalikan true. Tentu saja, fungsi verify punya sifat kebenaran yang jelas, yaitu `verify(message,
+Fungsi sign/verify punya sifat yang kita harapkan dari tanda tangan fisik, yaitu sulit dipalsukan. Apa pun pesannya, tanpa kunci _privat_, sulit menghasilkan tanda tangan yang membuat `verify(message, signature, public key)` mengembalikan true. Tentu saja, fungsi verify punya sifat kebenaran yang jelas, yaitu `verify(message,
 sign(message, private key), public key) = true`.
 
 ## Penerapan

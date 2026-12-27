@@ -27,7 +27,7 @@ Jenis komentar yang hampir selalu bermanfaat:
 - **Referensi**: Tautkan ke sumber eksternal ketika kode mengimplementasikan algoritma dari sebuah paper, mengadaptasi kode dari tempat lain, atau menerapkan perilaku yang ditetapkan dalam dokumentasi. Gunakan permalink. Catat setiap perbedaan dari referensinya.
 - **Argumen kebenaran**: Jelaskan *mengapa* kode yang tidak sepele memberi hasil yang benar. Kode menunjukkan langkah-langkahnya; komentar menjelaskan mengapa langkah itu berhasil.
 - **Pelajaran yang diperoleh dengan susah payah**: Jika Anda menghabiskan 30+ menit men-debug sesuatu dan perbaikannya ternyata mantra yang tidak jelas alasannya, dokumentasikan. Anda yang dulu tidak menyadari bahwa itu diperlukan; pembaca di masa depan juga tidak akan menyadarinya.
-- **Alasan di balik konstanta**: Angka ajaib perlu dijelaskan. Mengapa 1492? Mengapa 16 bit? Apakah dipilih secara acak, diperoleh dari pengujian, atau diperlukan demi kebenaran? Bahkan "dipilih secara sembarang" adalah informasi yang berguna.
+- **Alasan di balik konstanta**: Magic number perlu dijelaskan. Mengapa 1492? Mengapa 16 bit? Apakah dipilih secara acak, diperoleh dari pengujian, atau diperlukan demi kebenaran? Bahkan "dipilih secara sembarang" adalah informasi yang berguna.
 - **Pilihan yang menentukan**: Jika kebenaran bergantung pada detail implementasi yang tampak sepele (misalnya "must be a BTreeSet because iteration order matters below"), nyatakan secara eksplisit.
 - **"Mengapa tidak"**: Ketika Anda sengaja menghindari pendekatan yang paling lazim terpikir, jelaskan alasannya. Jika tidak, kelak seseorang akan "memperbaikinya" dan malah merusak sesuatu.
 

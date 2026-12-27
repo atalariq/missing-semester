@@ -178,7 +178,7 @@
       "source": "_2019/index.md",
       "destination": "id/2019/index.md",
       "source_sha256": "134707f944e4952a1538ab142b98e54a2b5e2ede27717d2bd3ff39e92ddf5699",
-      "destination_sha256": "36572befef5e0794dd8a384cd26c966b8dd2059f01ed6e3841da9407a559d6f1",
+      "destination_sha256": "2f48aee1bf327243b4a1469c66ac2956ae2c1af4a1e08c1f734b131b097e79a4",
       "status": "translated-independent-ai-reviewed",
       "translation_engine": "hermes (deepseek-v4.1-flash)",
       "ai_self_review": {
@@ -442,7 +442,7 @@
       "source": "_2020/command-line.md",
       "destination": "id/2020/command-line.md",
       "source_sha256": "d39111e935afaa02d06d12ae7c4d38fbd8408d4b98f52a777742dda5625e05a0",
-      "destination_sha256": "672d07ccb6fc71ff32708779a2ebe41d9dcc6425a3b62e3907d2b40c0da81a17",
+      "destination_sha256": "b50ac90e2e018bb74f1bce2b2cd657b842dca29783e5eb1fc1f3679848cb1928",
       "status": "translated-independent-ai-reviewed",
       "translation_engine": "hermes (deepseek-v4.1-flash)",
       "ai_self_review": {
@@ -586,7 +586,7 @@
       "source": "_2020/index.md",
       "destination": "id/2020/index.md",
       "source_sha256": "261dddd9a94fe114589758310e698f06f8042be10709ec3fd09e002e4cc9bc94",
-      "destination_sha256": "5e31e699277f5a60e7588a4b1d787d09fe7c69a2bc729ad391e68ca6dfd65ce1",
+      "destination_sha256": "caa8f493f7a6c95a8797e57b68db6e8006447d806c87c20d72e33c3fb3931e6b",
       "status": "translated-independent-ai-reviewed",
       "translation_engine": "hermes (deepseek-v4.1-flash)",
       "ai_self_review": {
@@ -682,7 +682,7 @@
       "source": "_2020/security.md",
       "destination": "id/2020/security.md",
       "source_sha256": "849faa3f84f5717892c11332b6b5a22b34d8e89b0379133eec4dae16fca1dabb",
-      "destination_sha256": "7b4192bd55d43aa41eb8c333e5231502b01a3fb0ad4f1bb532ad766c61a2d70e",
+      "destination_sha256": "c94893518d6a2de39d763bbec79d5339a18c696e5178ac18f36729d72e5c38ac",
       "status": "translated-independent-ai-reviewed",
       "translation_engine": "hermes (deepseek-v4.1-flash)",
       "ai_self_review": {
@@ -778,7 +778,7 @@
       "source": "_2026/beyond-code.md",
       "destination": "id/2026/beyond-code.md",
       "source_sha256": "127dda7d9ac93dff758ed0c9afe1003d5f5b5d3e16607c44098aad6988998c58",
-      "destination_sha256": "1d6aa76c7cc5531a811fb03a28de905ba822d5352870d069fb589d7c822d1180",
+      "destination_sha256": "245a2e94fd3fda251cf3da2aac783a7dca8bb95a5fff52b14b758daa502447a8",
       "status": "translated-independent-ai-reviewed",
       "translation_engine": "hermes (deepseek-v4.1-flash)",
       "ai_self_review": {
@@ -922,7 +922,7 @@
       "source": "_2026/index.md",
       "destination": "id/2026/index.md",
       "source_sha256": "b8019b3579dba827743d0aa71722fd186abfe90cd3d3aad7b1149f716130df85",
-      "destination_sha256": "953e597f5ff3e8fed9335ae9281863da419ff6298466b0ecbba87b9aa6724f87",
+      "destination_sha256": "2995d6d60db48a32d70fbeb916348c57cd588898e41ffbea235bc6c5eecb8f48",
       "status": "translated-independent-ai-reviewed",
       "translation_engine": "hermes (deepseek-v4.1-flash)",
       "ai_self_review": {

@@ -32,15 +32,15 @@ Sign up for the IAP 2026 class by filling out this [registration form](https://f
 {% endcomment %}
 
 <ul>
-  <li><strong>1/12/26</strong>: <a href="/id/2026/course-shell/">Gambaran Kursus + Pengantar Shell</a></li>
-  <li><strong>1/13/26</strong>: <a href="/id/2026/command-line-environment/">Command-line Environment</a></li>
-  <li><strong>1/14/26</strong>: <a href="/id/2026/development-environment/">Development Environment dan Tool</a></li>
-  <li><strong>1/15/26</strong>: <a href="/id/2026/debugging-profiling/">Debugging dan Profiling</a></li>
-  <li><strong>1/16/26</strong>: <a href="/id/2026/version-control/">Version Control dan Git</a></li>
-  <li><strong>1/20/26</strong>: <a href="/id/2026/shipping-code/">Packaging dan Shipping Code</a></li>
-  <li><strong>1/21/26</strong>: <a href="/id/2026/agentic-coding/">Agentic Coding</a></li>
-  <li><strong>1/22/26</strong>: <a href="/id/2026/beyond-code/">Di Luar Kode</a></li>
-  <li><strong>1/23/26</strong>: <a href="/id/2026/code-quality/">Code Quality</a></li>
+  <li><strong>12 Januari 2026</strong>: <a href="/id/2026/course-shell/">Gambaran Kursus + Pengantar Shell</a></li>
+  <li><strong>13 Januari 2026</strong>: <a href="/id/2026/command-line-environment/">Command-line Environment</a></li>
+  <li><strong>14 Januari 2026</strong>: <a href="/id/2026/development-environment/">Development Environment dan Tool</a></li>
+  <li><strong>15 Januari 2026</strong>: <a href="/id/2026/debugging-profiling/">Debugging dan Profiling</a></li>
+  <li><strong>16 Januari 2026</strong>: <a href="/id/2026/version-control/">Version Control dan Git</a></li>
+  <li><strong>20 Januari 2026</strong>: <a href="/id/2026/shipping-code/">Packaging dan Shipping Code</a></li>
+  <li><strong>21 Januari 2026</strong>: <a href="/id/2026/agentic-coding/">Agentic Coding</a></li>
+  <li><strong>22 Januari 2026</strong>: <a href="/id/2026/beyond-code/">Di Luar Kode</a></li>
+  <li><strong>23 Januari 2026</strong>: <a href="/id/2026/code-quality/">Code Quality</a></li>
 </ul>
 
 ## Topik khusus dari tahun-tahun sebelumnya
@@ -48,16 +48,16 @@ Sign up for the IAP 2026 class by filling out this [registration form](https://f
 Topik yang kami bahas berbeda dari tahun ke tahun. Bagi mahasiswa yang ingin mengetahui semua topik yang pernah kami bahas, berikut topik dari tahun-tahun sebelumnya yang tidak kami bahas pada 2026.
 
 <ul>
-  <li><strong>1/24/19</strong>: <a href="/id/2019/backups/">Backup</a></li>
-  <li><strong>1/24/19</strong>: <a href="/id/2019/automation/">Otomatisasi</a></li>
-  <li><strong>1/24/19</strong>: <a href="/id/2019/machine-introspection/">Introspeksi Mesin</a></li>
-  <li><strong>1/29/19</strong>: <a href="/id/2019/os-customization/">Kustomisasi OS</a></li>
-  <li><strong>1/31/19</strong>: <a href="/id/2019/web/">Web dan Browser</a></li>
-  <li><strong>1/31/19</strong>: <a href="/id/2019/security/">Keamanan dan Privasi</a></li>
-  <li><strong>1/16/20</strong>: <a href="/id/2020/data-wrangling/">Data Wrangling</a></li>
-  <li><strong>1/28/20</strong>: <a href="/id/2020/security/">Keamanan dan Kriptografi</a></li>
-  <li><strong>1/29/20</strong>: <a href="/id/2020/potpourri/">Potpourri</a></li>
-  <li><strong>1/30/20</strong>: <a href="/id/2020/qa/">Q&amp;A</a></li>
+  <li><strong>24 Januari 2019</strong>: <a href="/id/2019/backups/">Backup</a></li>
+  <li><strong>24 Januari 2019</strong>: <a href="/id/2019/automation/">Otomatisasi</a></li>
+  <li><strong>24 Januari 2019</strong>: <a href="/id/2019/machine-introspection/">Introspeksi Mesin</a></li>
+  <li><strong>29 Januari 2019</strong>: <a href="/id/2019/os-customization/">Kustomisasi OS</a></li>
+  <li><strong>31 Januari 2019</strong>: <a href="/id/2019/web/">Web dan Browser</a></li>
+  <li><strong>31 Januari 2019</strong>: <a href="/id/2019/security/">Keamanan dan Privasi</a></li>
+  <li><strong>16 Januari 2020</strong>: <a href="/id/2020/data-wrangling/">Data Wrangling</a></li>
+  <li><strong>28 Januari 2020</strong>: <a href="/id/2020/security/">Keamanan dan Kriptografi</a></li>
+  <li><strong>29 Januari 2020</strong>: <a href="/id/2020/potpourri/">Potpourri</a></li>
+  <li><strong>30 Januari 2020</strong>: <a href="/id/2020/qa/">Q&amp;A</a></li>
 </ul>
 
 {% comment %}

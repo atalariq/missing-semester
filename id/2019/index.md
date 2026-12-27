@@ -7,26 +7,26 @@ permalink: /id/2019/
 lang: id
 ---
 
-<h2>Selasa, 1/15</h2>
+<h2>Selasa, 15 Januari</h2>
 <ul>
   <li><a href="/id/2019/course-overview/">Gambaran Kursus</a></li>
   <li><a href="/id/2019/virtual-machines/">Mesin Virtual dan Container</a></li>
   <li><a href="/id/2019/shell/">Shell dan Scripting</a></li>
 </ul>
 
-<h2>Kamis, 1/17</h2>
+<h2>Kamis, 17 Januari</h2>
 <ul>
   <li><a href="/id/2019/command-line/">Command-line environment</a></li>
   <li><a href="/id/2019/data-wrangling/">Data Wrangling</a></li>
 </ul>
 
-<h2>Selasa, 1/22</h2>
+<h2>Selasa, 22 Januari</h2>
 <ul>
   <li><a href="/id/2019/editors/">Editor</a></li>
   <li><a href="/id/2019/version-control/">Version Control</a></li>
 </ul>
 
-<h2>Kamis, 1/24</h2>
+<h2>Kamis, 24 Januari</h2>
 <ul>
   <li><a href="/id/2019/dotfiles/">Dotfiles</a></li>
   <li><a href="/id/2019/backups/">Backup</a></li>
@@ -34,7 +34,7 @@ lang: id
   <li><a href="/id/2019/machine-introspection/">Introspeksi Mesin</a></li>
 </ul>
 
-<h2>Selasa, 1/29</h2>
+<h2>Selasa, 29 Januari</h2>
 <ul>
   <li><a href="/id/2019/program-introspection/">Introspeksi Program</a></li>
   <li><a href="/id/2019/package-management/">Pengelolaan Paket dan Dependensi</a></li>
@@ -42,7 +42,7 @@ lang: id
   <li><a href="/id/2019/remote-machines/">Mesin Jarak Jauh</a></li>
 </ul>
 
-<h2>Kamis, 1/31</h2>
+<h2>Kamis, 31 Januari</h2>
 <ul>
   <li><a href="/id/2019/web/">Web dan Browser</a></li>
   <li><a href="/id/2019/security/">Keamanan dan Privasi</a></li>

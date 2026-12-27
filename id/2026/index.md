@@ -9,39 +9,39 @@ lang: id
 
 <ul class="double-spaced">
   <li>
-    <strong>1/12</strong>:
+    <strong>12 Januari</strong>:
     <a href="/id/2026/course-shell/">Gambaran Kursus + Pengantar Shell</a>
   </li>
   <li>
-    <strong>1/13</strong>:
+    <strong>13 Januari</strong>:
     <a href="/id/2026/command-line-environment/">Command-line Environment</a>
   </li>
   <li>
-    <strong>1/14</strong>:
+    <strong>14 Januari</strong>:
     <a href="/id/2026/development-environment/">Development Environment dan Tool</a>
   </li>
   <li>
-    <strong>1/15</strong>:
+    <strong>15 Januari</strong>:
     <a href="/id/2026/debugging-profiling/">Debugging dan Profiling</a>
   </li>
   <li>
-    <strong>1/16</strong>:
+    <strong>16 Januari</strong>:
     <a href="/id/2026/version-control/">Version Control dan Git</a>
   </li>
   <li>
-    <strong>1/20</strong>:
+    <strong>20 Januari</strong>:
     <a href="/id/2026/shipping-code/">Packaging dan Shipping Code</a>
   </li>
   <li>
-    <strong>1/21</strong>:
+    <strong>21 Januari</strong>:
     <a href="/id/2026/agentic-coding/">Agentic Coding</a>
   </li>
   <li>
-    <strong>1/22</strong>:
+    <strong>22 Januari</strong>:
     <a href="/id/2026/beyond-code/">Di Luar Kode</a>
   </li>
   <li>
-    <strong>1/23</strong>:
+    <strong>23 Januari</strong>:
     <a href="/id/2026/code-quality/">Code Quality</a>
   </li>
 </ul>

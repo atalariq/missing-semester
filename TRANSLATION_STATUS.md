@@ -8,7 +8,7 @@ Terjemahan dibuat dengan OpenCode dan Hermes, lalu seluruh pasangan teks ditinja
 
 ## Revisi bahasa 2026-12-27
 
-Sumber masih sama dengan upstream (`1d695c9`). Seluruh halaman ditulis ulang atau dirapikan dengan Claude Code dari teks sumbernya supaya lebih wajar dibaca, dengan istilah yang seragam: mahasiswa, berkas, direktori, mesin jarak jauh, mesin virtual. "Kita" dipakai jika pembaca ikut serta dan "kami" hanya untuk pengajar. Judul di daftar kuliah kini mengikuti judul halamannya.
+Sumber masih sama dengan upstream (`1d695c9`). Seluruh halaman ditulis ulang atau dirapikan dengan Claude Code dari teks sumbernya supaya lebih wajar dibaca, dengan istilah yang seragam: mahasiswa, berkas, direktori, mesin jarak jauh, mesin virtual. "Kita" dipakai jika pembaca ikut serta dan "kami" hanya untuk pengajar. Judul di daftar kuliah kini mengikuti judul halamannya. Tanggalnya ditulis lengkap (12 Januari 2026) karena format AS `1/12/26` terbaca 1 Desember.
 
 Agen Claude terpisah membaca semua pasangan halaman dan 3.080 cue subtitle. Hasilnya 81 temuan halaman dan 232 temuan subtitle, tidak ada yang berat; koreksinya sudah diterapkan. Ini review AI, bukan manusia, dan videonya tidak ditonton.
 

@@ -9,47 +9,47 @@ lang: id
 
 <ul class="double-spaced">
   <li>
-    <strong>1/13</strong>:
+    <strong>13 Januari</strong>:
     <a href="/id/2020/course-shell/">Gambaran Kursus + Shell</a>
   </li>
   <li>
-    <strong>1/14</strong>:
+    <strong>14 Januari</strong>:
     <a href="/id/2020/shell-tools/">Shell Tool dan Scripting</a>
   </li>
   <li>
-    <strong>1/15</strong>:
+    <strong>15 Januari</strong>:
     <a href="/id/2020/editors/">Editor (Vim)</a>
   </li>
   <li>
-    <strong>1/16</strong>:
+    <strong>16 Januari</strong>:
     <a href="/id/2020/data-wrangling/">Data Wrangling</a>
   </li>
   <li>
-    <strong>1/21</strong>:
+    <strong>21 Januari</strong>:
     <a href="/id/2020/command-line/">Command-line Environment</a>
   </li>
   <li>
-    <strong>1/22</strong>:
+    <strong>22 Januari</strong>:
     <a href="/id/2020/version-control/">Version Control (Git)</a>
   </li>
   <li>
-    <strong>1/23</strong>:
+    <strong>23 Januari</strong>:
     <a href="/id/2020/debugging-profiling/">Debugging dan Profiling</a>
   </li>
   <li>
-    <strong>1/27</strong>:
+    <strong>27 Januari</strong>:
     <a href="/id/2020/metaprogramming/">Metaprogramming</a>
   </li>
   <li>
-    <strong>1/28</strong>:
+    <strong>28 Januari</strong>:
     <a href="/id/2020/security/">Keamanan dan Kriptografi</a>
   </li>
   <li>
-    <strong>1/29</strong>:
+    <strong>29 Januari</strong>:
     <a href="/id/2020/potpourri/">Potpourri</a>
   </li>
   <li>
-    <strong>1/30</strong>:
+    <strong>30 Januari</strong>:
     <a href="/id/2020/qa/">Q&amp;A</a>
   </li>
 </ul>
