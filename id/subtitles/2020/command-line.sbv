@@ -23,7 +23,7 @@ Di dalamnya ada semua screen recording untuk hal-hal yang kami kerjakan, jadi An
 Kalau Anda bingung karena kami melakukan sesuatu dengan cepat dan, sekali lagi,
 
 0:00:31.440,0:00:37.560
-silakan tanyakan apa pun kepada kami jika ada bagian di lecture notes yang tidak jelas. Kami juga mengirimkan
+silakan tanyakan apa pun kepada kami jika ada bagian di catatan kuliah yang tidak jelas. Kami juga mengirimkan
 
 0:00:37.880,0:00:42.360
 survei agar Anda bisa memberi masukan tentang apa yang tidak jelas,
@@ -41,7 +41,7 @@ buka URL itu dan kami akan sangat
 menghargai masukan tersebut, karena itu akan membuat kursus lebih baik
 
 0:01:00.480,0:01:03.800
-untuk lecture berikutnya dan untuk iterasi kursus di masa depan.
+untuk kuliah berikutnya dan untuk iterasi kursus di masa depan.
 
 0:01:05.080,0:01:07.080
 Setelah itu selesai,
@@ -59,7 +59,7 @@ Setelah itu,
 sekarang saya akan
 
 0:01:21.120,0:01:24.960
-Lecture ini berjudul command-line environment dan kita akan
+Kuliah ini berjudul command-line environment dan kita akan
 
 0:01:25.160,0:01:28.440
 membahas beberapa topik berbeda. Jadi
@@ -89,7 +89,7 @@ terminal multiplexer.
 Lalu saya akan menjelaskan apa itu dotfiles dan cara mengonfigurasi shell Anda.
 
 0:01:57.360,0:02:03.240
-Dan terakhir, cara bekerja secara efisien dengan mesin remote. Jadi kalau ada yang belum
+Dan terakhir, cara bekerja secara efisien dengan mesin jarak jauh. Jadi kalau ada yang belum
 
 0:02:05.110,0:02:07.589
 sepenuhnya jelas, ingatlah struktur ini.
@@ -146,7 +146,7 @@ Dengan mengetik "Ctrl+C"
 Kita bisa melihat bahwa terminal memberi tahu kita,
 
 0:03:18.880,0:03:22.840
-dan ini bagian dari sintaks yang kita bahas di lecture editors / Vim,
+dan ini bagian dari sintaks yang kita bahas di kuliah editors / Vim,
 
 0:03:23.000,0:03:27.200
 bahwa kita mengetik "Ctrl+C" dan itu menghentikan eksekusi proses.
@@ -320,7 +320,7 @@ jika seseorang menekan Ctrl+C pada program Anda, dan program Anda seharusnya mel
 misalnya Anda mungkin ingin menyimpan state antara dari program Anda
 
 0:07:19.320,0:07:21.520
-ke sebuah file, agar bisa Anda pulihkan nanti.
+ke sebuah berkas, agar bisa Anda pulihkan nanti.
 
 0:07:21.600,0:07:25.640
 Beginilah cara menulis handler seperti ini.
@@ -431,7 +431,7 @@ perhatikan bahwa saya menyertakan sebuah "&" di akhir.
 Ini memberi tahu bash bahwa saya ingin program ini mulai berjalan di background.
 
 0:09:52.560,0:09:55.660
-Ini semacam terkait dengan semua
+Ini terkait dengan semua
 
 0:09:55.660,0:09:59.720
 konsep menjalankan program di shell, tetapi di background.
@@ -572,13 +572,13 @@ apa yang akan terjadi jika kita menutup terminal kita sekarang
 adalah job itu tetap berjalan.
 
 0:12:48.660,0:12:52.480
-Seperti NOHUP, yang dilakukannya adalah semacam membungkus
+Seperti NOHUP, yang dilakukannya kurang lebih membungkus
 
 0:12:52.480,0:12:54.480
 perintah apa pun yang Anda eksekusi dan
 
 0:12:54.740,0:12:58.720
-mengabaikannya kapan pun Anda menerima signal hang-up,
+mengabaikan signal hang-up setiap kali signal itu datang,
 
 0:12:58.900,0:13:03.680
 dan mengabaikannya saja supaya perintah itu bisa terus berjalan.
@@ -593,7 +593,7 @@ signal itu tidak bisa diabaikan dan akan membunuh job tersebut, apa pun yang ter
 Dan kita tidak punya job apa pun lagi.
 
 0:13:17.000,0:13:22.540
-Itu semacam menyelesaikan bagian tentang job control.
+Selesai sudah bagian tentang job control.
 
 0:13:22.740,0:13:27.100
 Ada pertanyaan sejauh ini? Ada yang belum sepenuhnya jelas?
@@ -605,7 +605,7 @@ Apa fungsi BG?
 Jadi BG...
 
 0:13:31.800,0:13:36.860
-Ada semacam dua perintah. Kapan pun Anda punya perintah yang telah dipindahkan ke background
+Ada dua perintah. Kapan pun Anda punya perintah yang telah dipindahkan ke background
 
 0:13:37.200,0:13:41.820
 dan dihentikan, Anda bisa menggunakan BG (singkatan dari background)
@@ -614,7 +614,7 @@ dan dihentikan, Anda bisa menggunakan BG (singkatan dari background)
 untuk melanjutkan proses itu berjalan di background.
 
 0:13:44.440,0:13:47.400
-Itu setara dengan semacam mengirimkan
+Itu setara dengan mengirimkan
 
 0:13:47.680,0:13:50.820
 signal continue, sehingga prosesnya terus berjalan.
@@ -653,7 +653,7 @@ yaitu hanya membuka lebih banyak jendela.
 Kita bisa terus membuka jendela terminal.
 
 0:14:37.320,0:14:41.280
-Tetapi faktanya ada solusi yang semacam lebih nyaman untuk ini dan
+Tetapi sebenarnya ada solusi yang lebih nyaman untuk ini dan
 
 0:14:41.280,0:14:43.800
 inilah yang dilakukan terminal multiplexer.
@@ -665,7 +665,7 @@ Terminal multiplexer seperti tmux
 akan memungkinkan Anda membuat workspace berbeda tempat Anda bisa bekerja,
 
 0:14:52.640,0:14:54.280
-dan dengan cepat semacam,
+dan dengan cepat, yah,
 
 0:14:54.280,0:14:56.960
 ini punya beragam fungsi yang sangat banyak,
@@ -683,7 +683,7 @@ perintah yang lebih lama, yang disebut "screen",
 yang mungkin lebih mudah tersedia.
 
 0:15:09.360,0:15:12.200
-Tetapi saya pikir konsepnya semacam berlaku untuk keduanya.
+Tetapi saya pikir konsepnya kurang lebih berlaku untuk keduanya.
 
 0:15:12.600,0:15:15.400
 Kami merekomendasikan tmux, agar Anda mempelajarinya.
@@ -695,13 +695,13 @@ Dan faktanya, kami punya latihan tentang itu.
 Saya akan menunjukkan skenario yang berbeda sekarang.
 
 0:15:20.320,0:15:22.000
-Jadi kapan pun saya berbicara...
+Jadi, waktu saya membahas...
 
 0:15:22.320,0:15:24.880
 Oh, biar saya buat catatan cepat.
 
 0:15:25.200,0:15:28.800
-Ada semacam tiga konsep inti di tmux, yang akan saya bahas dan
+Ada tiga konsep inti di tmux, yang akan saya bahas dan
 
 0:15:30.110,0:15:33.130
 ide utamanya adalah ada yang disebut
@@ -716,10 +716,10 @@ Session punya "window" dan
 window punya "pane".
 
 0:15:45.709,0:15:49.539
-Akan semacam berguna untuk mengingat hierarki ini.
+Ada baiknya Anda mengingat hierarki ini.
 
 0:15:50.760,0:15:57.280
-Anda bisa kurang lebih menyamakan "window" dengan "tab" di editor lain dan lainnya,
+Anda bisa kurang lebih menyamakan "window" dengan "tab" di editor dan program lain,
 
 0:15:57.280,0:16:00.720
 seperti misalnya browser web Anda.
@@ -896,7 +896,7 @@ dan saya bisa mengakhirinya.
 Dan ini sangat bagus karena
 
 0:19:56.340,0:20:00.139
-dengan ini Anda bisa semacam bekerja di proyek yang sepenuhnya berbeda.
+dengan ini Anda bisa bekerja di proyek yang sepenuhnya berbeda.
 
 0:20:00.140,0:20:04.340
 Misalnya, punya dua session tmux berbeda dan
@@ -992,13 +992,13 @@ dan kita bisa menjalankan proses apa pun yang kita mau di sini.
 Kita bisa terus membagi ini, jika kita menekan "Ctrl+A %"
 
 0:22:10.080,0:22:15.000
-itu akan membagi secara vertikal. Dan Anda bisa semacam
+itu akan membagi secara vertikal. Dan Anda bisa
 
 0:22:15.000,0:22:18.220
 menata ulang tab-tab ini menggunakan banyak perintah berbeda.
 
 0:22:18.220,0:22:22.620
-Salah satu yang menurut saya sangat berguna, saat Anda baru mulai dan ini semacam membuat frustrasi,
+Salah satu yang menurut saya sangat berguna, saat Anda baru mulai dan ini agak membuat frustrasi,
 
 0:22:23.540,0:22:26.000
 menata ulangnya.
@@ -1019,7 +1019,7 @@ bernavigasi melalui window yang berbeda, dan menjalankan lagi...
 Saya banyak menjalankan "ls -a"
 
 0:22:47.340,0:22:52.780
-Saya bisa menjalankan "HTOP", yang akan kami jelaskan di lecture debugging and profiling.
+Saya bisa menjalankan "HTOP", yang akan kami jelaskan di kuliah debugging and profiling.
 
 0:22:53.540,0:22:55.920
 Dan kita bisa bernavigasi di antaranya, sekali lagi
@@ -1031,7 +1031,7 @@ seperti untuk menata ulang ada banyak perintah lain,
 Anda akan mempelajari sebagiannya di Exercises
 
 0:23:02.400,0:23:07.160
-"Ctrl+A" spasi cukup rapi, karena akan semacam membagi rata pane yang ada saat ini
+"Ctrl+A" spasi cukup keren, karena akan membagi rata pane yang ada saat ini
 
 0:23:07.160,0:23:10.260
 dan membiarkan Anda mencoba layout yang berbeda.
@@ -1067,7 +1067,7 @@ Ini akan memperluas pane agar mengambil seluruh ruang,
 dan kemudian "Ctrl+A z" lagi akan kembali ke tampilan semula.
 
 0:24:02.760,0:24:08.080
-Ada pertanyaan tentang terminal multiplexer, atau tentang tmux secara konkret?
+Ada pertanyaan tentang terminal multiplexer, atau khususnya tentang tmux?
 
 0:24:14.140,0:24:16.780
 Apakah itu menjalankan hal yang sama?
@@ -1088,7 +1088,7 @@ Keduanya akan berjalan. Tentu saja, saat sampai ke CPU,
 ini akan di-multiplex lagi.
 
 0:24:41.460,0:24:44.400
-Ada semacam mekanisme timesharing yang bekerja di sana
+Ada mekanisme timesharing yang bekerja di sana
 
 0:24:44.480,0:24:45.920
 tetapi tidak ada perbedaan.
@@ -1100,7 +1100,7 @@ tmux hanya membuatnya jauh lebih nyaman digunakan dengan memberi Anda layout vis
 yang bisa Anda manipulasi dengan cepat.
 
 0:24:55.020,0:24:59.860
-Dan salah satu keuntungan utamanya akan muncul ketika kita sampai ke mesin remote
+Dan salah satu keuntungan utamanya akan muncul ketika kita sampai ke mesin jarak jauh
 
 0:24:59.860,0:25:05.300
 karena Anda bisa meninggalkan salah satunya, kita bisa detach dari salah satu sistem tmux ini,
@@ -1124,7 +1124,7 @@ Biar saya menonaktifkan key-caster.
 Jadi sekarang kita akan beralih ke topik dotfiles dan, secara umum,
 
 0:25:38.040,0:25:42.460
-cara semacam mengonfigurasi shell Anda agar melakukan hal-hal yang ingin Anda lakukan
+cara mengonfigurasi shell Anda agar melakukan hal-hal yang ingin Anda lakukan
 
 0:25:42.460,0:25:45.580
 dan terutama cara melakukannya lebih cepat dan dengan cara yang lebih nyaman.
@@ -1133,10 +1133,10 @@ dan terutama cara melakukannya lebih cepat dan dengan cara yang lebih nyaman.
 Saya akan memulainya dengan alias sebagai motivasi.
 
 0:25:49.380,0:25:51.060
-Jadi apa itu alias,
+Jadi, alias itu begini:
 
 0:25:51.060,0:25:54.260
-adalah bahwa sekarang, Anda mungkin mulai melakukan sesuatu seperti
+sekarang ini, Anda mungkin mulai melakukan sesuatu seperti
 
 0:25:54.920,0:26:01.680
 sering kali, saya hanya ingin menjalankan LS pada sebuah direktori dan saya ingin menampilkan semua isinya dalam format daftar
@@ -1151,7 +1151,7 @@ Dan itu tidak masalah. Perintahnya tidak sepanjang itu.
 Tetapi saat Anda mulai menyusun perintah yang semakin panjang,
 
 0:26:10.320,0:26:14.440
-akan semacam merepotkan karena harus mengetiknya berulang kali.
+akan agak merepotkan karena harus mengetiknya berulang kali.
 
 0:26:14.440,0:26:17.540
 Ini salah satu alasan mengapa alias berguna.
@@ -1235,7 +1235,7 @@ Perintah itu sangat panjang, dan saya tidak suka mengetik perintah sepanjang itu
 karena akhirnya Anda menghabiskan banyak waktu.
 
 0:27:49.120,0:27:53.000
-Jadi GS akan menggantikan untuk melakukan git status
+Jadi GS akan menggantikan git status
 
 0:27:53.820,0:27:58.620
 Anda juga bisa menggunakannya untuk membuat alias bagi hal-hal yang sering Anda salah ketik,
@@ -1295,7 +1295,7 @@ dan itu yang digunakan untuk bertanya kepada saya
 "Oh, are you sure you want to overwrite this?"
 
 0:29:07.700,0:29:11.780
-Dan saya bisa menjawab tidak, saya tidak ingin kehilangan file itu.
+Dan saya bisa menjawab tidak, saya tidak ingin kehilangan berkas itu.
 
 0:29:12.180,0:29:15.820
 Terakhir, Anda bisa menggunakan "alias move"
@@ -1322,7 +1322,7 @@ Misalnya, jika saya menutup terminal ini sekarang,
 semua alias ini akan hilang.
 
 0:29:40.160,0:29:43.020
-Dan Anda tidak ingin semacam mengetik ulang perintah-perintah ini
+Dan Anda tidak ingin mengetik ulang perintah-perintah ini
 
 0:29:43.020,0:29:46.760
 dan secara lebih umum, jika Anda mulai mengonfigurasi shell Anda semakin banyak,
@@ -1334,7 +1334,7 @@ Anda ingin semacam cara untuk melakukan bootstrap semua konfigurasi ini.
 Anda akan menemukan bahwa sebagian besar program perintah shell
 
 0:29:56.880,0:30:01.440
-menggunakan semacam file konfigurasi berbasis teks.
+menggunakan berkas konfigurasi berbasis teks.
 
 0:30:01.440,0:30:06.740
 Dan inilah yang biasanya kita sebut "dotfiles", karena mereka diawali dengan titik karena alasan historis.
@@ -1361,7 +1361,7 @@ SL dipetakan ke LS
 Dan saya telah memodifikasinya, dan sekarang saya memulai bash.
 
 0:30:36.540,0:30:40.660
-Bash ini semacam benar-benar belum dikonfigurasi, tetapi sekarang jika saya menjalankan SL...
+Bash ini sama sekali belum dikonfigurasi, tetapi sekarang jika saya menjalankan SL...
 
 0:30:41.360,0:30:44.040
 Hm, itu tidak terduga.
@@ -1370,13 +1370,13 @@ Hm, itu tidak terduga.
 Oh, bagus. Bagus kita menemukannya.
 
 0:30:48.300,0:30:52.200
-Jadi lokasi file config Anda penting,
+Jadi lokasi berkas config Anda penting,
 
 0:30:52.200,0:30:55.260
-file config Anda harus berada di folder home Anda.
+berkas config Anda harus berada di folder home Anda.
 
 0:30:55.640,0:31:00.940
-Jadi file konfigurasi Anda untuk bash akan berada di "~" itu,
+Jadi berkas konfigurasi Anda untuk bash akan berada di "~" itu,
 
 0:31:00.940,0:31:03.940
 yang akan diekspansi menjadi direktori home Anda,
@@ -1400,7 +1400,7 @@ program bash ini dimulai.
 Semua konfigurasi ini dimuat dan Anda tidak hanya bisa menggunakan alias, konfigurasi bisa punya banyak bagian.
 
 0:31:31.390,0:31:35.729
-Jadi misalnya di sini, saya punya prompt yang cukup tidak berguna.
+Jadi misalnya di sini, saya punya prompt yang hampir tidak ada gunanya.
 
 0:31:35.730,0:31:38.429
 Prompt itu hanya memberi saya nama shell, yaitu bash,
@@ -1439,7 +1439,7 @@ kita memanggil bash lagi, ini telah tersimpan. Dan kita bisa terus memodifikasi 
 Jadi mungkin kita ingin menyertakan
 
 0:32:27.880,0:32:29.880
-di mana
+lokasi
 
 0:32:30.370,0:32:32.939
 direktori kerja tempat kita berada, dan
@@ -1454,13 +1454,13 @@ Dan ada sangat banyak pilihan,
 shell sangat, sangat dapat dikonfigurasi, dan
 
 0:32:45.700,0:32:49.920
-bukan hanya shell yang dikonfigurasi melalui file-file ini,
+bukan hanya shell yang dikonfigurasi melalui berkas-berkas ini,
 
 0:32:50.590,0:32:55.740
-ada banyak program lain. Seperti yang kita lihat misalnya di lecture editors, Vim juga
+ada banyak program lain. Seperti yang kita lihat misalnya di kuliah editors, Vim juga
 
 0:32:55.840,0:33:02.900
-dikonfigurasi dengan cara ini. Kami memberi Anda file vimrc ini dan menyuruh Anda meletakkannya di
+dikonfigurasi dengan cara ini. Kami memberi Anda berkas vimrc ini dan menyuruh Anda meletakkannya di
 
 0:33:03.460,0:33:06.380
 home/.vimrc
@@ -1475,7 +1475,7 @@ instruksi yang harus dimuat saat Vim dimulai, sehingga Anda bisa mempertahankan 
 Dan bahkan non...
 
 0:33:21.580,0:33:27.140
-semacam banyak program akan mendukung ini. Misalnya, terminal emulator saya, yang merupakan konsep lain,
+cukup banyak program yang akan mendukung ini. Misalnya, terminal emulator saya, yang merupakan konsep lain,
 
 0:33:27.260,0:33:30.159
 yaitu program yang
@@ -1502,7 +1502,7 @@ jika saya mengubah entri ini dan membuatnya misalnya
 28 dan menulis nilai ini, Anda lihat bahwa ukuran font telah berubah,
 
 0:34:06.820,0:34:12.920
-karena saya mengedit file teks ini yang menentukan bagaimana terminal emulator saya seharusnya bekerja.
+karena saya mengedit berkas teks ini yang menentukan bagaimana terminal emulator saya seharusnya bekerja.
 
 0:34:19.480,0:34:20.900
 Ada pertanyaan sejauh ini?
@@ -1511,7 +1511,7 @@ Ada pertanyaan sejauh ini?
 Tentang dotfiles.
 
 0:34:28.040,0:34:35.940
-Oke, bisa agak menakutkan mengetahui bahwa ada semacam dinding konfigurasi yang tak berujung,
+Oke, bisa agak menakutkan mengetahui bahwa ada dinding konfigurasi yang tak berujung,
 
 0:34:35.940,0:34:40.600
 dan bagaimana cara Anda mempelajari apa saja yang bisa dikonfigurasi?
@@ -1520,13 +1520,13 @@ dan bagaimana cara Anda mempelajari apa saja yang bisa dikonfigurasi?
 Kabar baiknya adalah
 
 0:34:44.640,0:34:48.900
-kami telah menautkan Anda ke sumber daya yang sangat bagus di lecture notes.
+kami telah menautkan Anda ke sumber belajar yang sangat bagus di catatan kuliah.
 
 0:34:48.960,0:34:56.440
-Tetapi ide utamanya adalah banyak orang sangat suka mengonfigurasi alat-alat ini dan telah mengunggah
+Tetapi ide utamanya adalah banyak orang sangat suka mengonfigurasi tool ini dan telah mengunggah
 
 0:34:56.640,0:35:01.140
-file konfigurasi mereka ke GitHub, semacam repositori online lain yang berbeda.
+berkas konfigurasi mereka ke GitHub atau berbagai repositori online lain.
 
 0:35:01.140,0:35:03.300
 Jadi misalnya, di sini kita berada di GitHub,
@@ -1535,7 +1535,7 @@ Jadi misalnya, di sini kita berada di GitHub,
 kita mencari dotfiles, dan bisa melihat bahwa ada
 
 0:35:06.780,0:35:12.540
-ribuan repositori orang yang membagikan file konfigurasi mereka. Kami juga...
+ribuan repositori orang yang membagikan berkas konfigurasi mereka. Kami juga...
 
 0:35:12.540,0:35:15.460
 Misalnya, para pengajar kelas telah menautkan dotfiles kami.
@@ -1553,13 +1553,13 @@ Anda juga bisa bertanya kepada kami.
 Jika kita pergi misalnya ke repositori ini
 
 0:35:27.210,0:35:30.649
-kita bisa melihat bahwa ada sangat banyak file yang bisa Anda konfigurasi.
+kita bisa melihat bahwa ada sangat banyak berkas yang bisa Anda konfigurasi.
 
 0:35:30.650,0:35:37.520
 Misalnya, ada satu untuk bash, beberapa yang pertama untuk git, yang mungkin akan dibahas di
 
 0:35:38.610,0:35:40.819
-lecture version control besok.
+kuliah version control besok.
 
 0:35:41.400,0:35:48.500
 Jika kita pergi misalnya ke bash profile, yang merupakan bentuk berbeda dari apa yang kita lihat di bashrc,
@@ -1586,10 +1586,10 @@ dan bagaimana itu membantu alur kerja mereka.
 Di sini bisa kita lihat bahwa orang ini telah mengaktifkan globbing yang tidak peka huruf besar-kecil.
 
 0:36:17.320,0:36:21.220
-Kita membahas globbing sebagai semacam ekspansi nama file
+Kita membahas globbing, trik ekspansi nama berkas,
 
 0:36:22.100,0:36:25.760
-trik di shell scripting and tools.
+di kuliah shell tools dan scripting.
 
 0:36:25.900,0:36:28.800
 Dan di sini Anda mengatakan tidak, saya tidak ingin ini menjadi masalah,
@@ -1619,7 +1619,7 @@ Katakanlah kita pergi, misalnya, ke vimrc. Ini bisa sangat, sangat informatif,
 menelusuri ini dan mencoba mengekstrak informasi yang berguna.
 
 0:36:59.000,0:37:06.420
-Kami tidak menyarankan sekadar mengambil satu blok besar ini dan menyalinnya ke file config Anda,
+Kami tidak menyarankan sekadar mengambil satu blok besar ini dan menyalinnya ke berkas config Anda,
 
 0:37:07.110,0:37:12.439
 karena mungkin tampilannya lebih cantik, tetapi Anda mungkin tidak benar-benar memahami apa yang terjadi.
@@ -1628,16 +1628,16 @@ karena mungkin tampilannya lebih cantik, tetapi Anda mungkin tidak benar-benar m
 Terakhir, satu hal yang ingin saya sebutkan tentang dotfiles adalah bahwa
 
 0:37:20.460,0:37:23.390
-orang tidak hanya mencoba mendorong
+orang tidak hanya melakukan push
 
 0:37:24.660,0:37:28.849
-file-file ini ke GitHub supaya orang lain bisa membacanya, itu
+atas berkas-berkas ini ke GitHub supaya orang lain bisa membacanya, itu
 
 0:37:29.400,0:37:33.319
 salah satu alasannya. Mereka juga benar-benar memastikan bisa
 
 0:37:34.140,0:37:39.440
-mereproduksi setup mereka. Dan untuk itu mereka menggunakan banyak alat berbeda.
+mereproduksi setup mereka. Dan untuk itu mereka menggunakan banyak tool berbeda.
 
 0:37:39.440,0:37:41.280
 Ups, tadi terlalu jauh.
@@ -1649,13 +1649,13 @@ Jadi GNU Stow misalnya adalah salah satunya
 dan trik yang mereka lakukan adalah
 
 0:37:50.280,0:37:54.520
-mereka semacam menaruh semua dotfiles mereka di sebuah folder dan mereka
+mereka menaruh semua dotfiles mereka di sebuah folder dan mereka
 
 0:37:55.200,0:37:59.520
-memalsukan ke sistem, menggunakan alat yang disebut symlink,
+mengelabui sistem, menggunakan tool yang disebut symlink,
 
 0:37:59.520,0:38:02.440
-bahwa file-file itu sebenarnya berada di tempat yang bukan sebenarnya. Saya akan
+seolah-olah berkas-berkas itu berada di tempat lain. Saya akan
 
 0:38:03.150,0:38:05.150
 menggambar dengan cepat apa maksudnya.
@@ -1691,7 +1691,7 @@ dan lalu mereka punya entri di sini untuk
 bashrc dan vimrc mereka. Dan di sinilah sebenarnya
 
 0:38:47.820,0:38:49.820
-file-file itu berada
+berkas-berkas itu berada
 
 0:38:50.100,0:38:52.400
 dan yang mereka lakukan adalah mereka hanya
@@ -1700,7 +1700,7 @@ dan yang mereka lakukan adalah mereka hanya
 memberi tahu OS untuk meneruskan, kapan pun ada orang
 
 0:38:56.760,0:39:01.849
-ingin membaca file ini atau menulis ke file ini, teruskan saja ke file lain ini.
+ingin membaca berkas ini atau menulis ke berkas ini, teruskan saja ke berkas lain ini.
 
 0:39:03.000,0:39:05.719
 Ini adalah konsep yang disebut symlink
@@ -1709,10 +1709,10 @@ Ini adalah konsep yang disebut symlink
 dan ini berguna dalam skenario ini,
 
 0:39:08.630,0:39:12.600
-tetapi secara umum ini adalah alat yang sangat berguna di UNIX
+tetapi secara umum ini adalah tool yang sangat berguna di UNIX
 
 0:39:12.700,0:39:14.700
-yang belum kita bahas sejauh ini di lecture
+yang belum kita bahas sejauh ini di kuliah
 
 0:39:14.960,0:39:16.740
 tetapi Anda mungkin...
@@ -1724,7 +1724,7 @@ yang sebaiknya Anda kenali.
 Dan secara umum, sintaksnya adalah "ln -s"
 
 0:39:22.840,0:39:29.980
-untuk menentukan symbolic link dan kemudian Anda meletakkan path ke file
+untuk menentukan symbolic link dan kemudian Anda meletakkan path ke berkas
 
 0:39:30.570,0:39:33.049
 yang ingin Anda buat dan kemudian
@@ -1736,7 +1736,7 @@ symlink yang ingin Anda buat.
 Dan
 
 0:39:41.880,0:39:45.619
-Semua alat-alat canggih yang kita lihat terdaftar di sini,
+Semua tool canggih yang kita lihat terdaftar di sini,
 
 0:39:45.810,0:39:52.159
 semuanya pada dasarnya melakukan semacam trik ini, sehingga Anda bisa menyimpan semua dotfiles Anda dengan rapi
@@ -1769,22 +1769,22 @@ Itulah tempat program akan mencarinya.
 Yang Anda lakukan saat membuat symlink adalah, Anda menempatkan "home/.bashrc"
 
 0:40:40.200,0:40:44.900
-itu hanyalah file yang semacam file khusus di UNIX,
+itu sebenarnya berkas khusus di UNIX,
 
 0:40:45.150,0:40:49.609
-yang mengatakan oh, kapan pun Anda ingin membaca file ini, pergilah ke file lain ini.
+yang mengatakan oh, kapan pun Anda ingin membaca berkas ini, pergilah ke berkas lain ini.
 
 0:40:51.500,0:40:53.440
 Tidak ada isinya, seperti tidak ada...
 
 0:40:53.600,0:40:58.099
-alias Anda bukan bagian dari dotfile ini. File itu hanya semacam pointer, yang mengatakan sekarang Anda harus
+alias Anda bukan bagian dari dotfile ini. Berkas itu hanya semacam pointer, yang mengatakan sekarang Anda harus
 
 0:40:58.100,0:40:59.400
 pergi ke arah lain itu.
 
 0:40:59.400,0:41:02.600
-Dan dengan melakukan itu Anda bisa menaruh file Anda yang lain
+Dan dengan melakukan itu Anda bisa menaruh berkas Anda yang lain
 
 0:41:02.600,0:41:04.400
 di folder lain itu.
@@ -1805,16 +1805,16 @@ Jadi Anda tidak perlu folder dotfiles berada di direktori home, kan?
 Karena Anda bisa menggunakan symlink, yang menunjuk ke tempat lain.
 
 0:41:23.960,0:41:29.760
-Selama Anda punya cara agar path default bisa resolve ke mana pun file itu berada, ya.
+Selama Anda punya cara agar path default bisa resolve ke mana pun berkas itu berada, ya.
 
 0:41:35.100,0:41:38.000
-Hal terakhir yang ingin saya bahas di lecture ini...
+Hal terakhir yang ingin saya bahas di kuliah ini...
 
 0:41:38.000,0:41:40.380
 Oh, maaf, ada pertanyaan lain tentang dotfiles?
 
 0:41:49.200,0:41:52.580
-Hal terakhir yang ingin saya bahas di lecture ini adalah bekerja dengan mesin remote,
+Hal terakhir yang ingin saya bahas di kuliah ini adalah bekerja dengan mesin jarak jauh,
 
 0:41:52.580,0:41:55.549
 yang merupakan hal yang akan Anda temui,
@@ -1823,7 +1823,7 @@ yang merupakan hal yang akan Anda temui,
 cepat atau lambat.
 
 0:41:56.900,0:42:02.238
-Dan ada beberapa hal yang akan membuat hidup Anda jauh lebih mudah saat berhadapan dengan mesin remote
+Dan ada beberapa hal yang akan membuat hidup Anda jauh lebih mudah saat berhadapan dengan mesin jarak jauh
 
 0:42:03.180,0:42:05.180
 jika Anda mengetahuinya.
@@ -1847,10 +1847,10 @@ environment kerja lokal lalu memiliki semacam production server yang benar-benar
 kode, jadi sangat baik untuk membiasakan diri
 
 0:42:24.480,0:42:26.749
-tentang cara bekerja di/dengan mesin remote.
+tentang cara bekerja di/dengan mesin jarak jauh.
 
 0:42:27.420,0:42:35.180
-Jadi perintah utama untuk bekerja dengan mesin remote adalah SSH.
+Jadi perintah utama untuk bekerja dengan mesin jarak jauh adalah SSH.
 
 0:42:37.760,0:42:43.900
 SSH itu seperti secure shell, ia akan bertanggung jawab untuk
@@ -1865,7 +1865,7 @@ dan mencoba membuka session di sana.
 Jadi di sini sintaksnya:
 
 0:42:53.130,0:42:56.660
-"JJGO" adalah user yang ingin saya gunakan di mesin remote,
+"JJGO" adalah user yang ingin saya gunakan di mesin jarak jauh,
 
 0:42:56.660,0:42:58.430
 dan ini karena user-nya
@@ -1928,19 +1928,19 @@ Dan sekarang kita di sana. Kita punya...
 kita masih di terminal emulator yang sama
 
 0:44:02.630,0:44:09.529
-tetapi sekarang SSH semacam meneruskan seluruh tampilan virtual untuk menampilkan apa yang
+tetapi sekarang SSH seolah meneruskan seluruh tampilan virtual untuk menampilkan apa yang
 
 0:44:09.869,0:44:14.358
 ditampilkan shell remote. Dan kita bisa mengeksekusi perintah di sini dan
 
 0:44:15.630,0:44:17.630
-kita akan melihat file-file remote
+kita akan melihat berkas-berkas remote
 
 0:44:18.390,0:44:22.819
 Beberapa hal praktis yang perlu diketahui tentang SSH, yang sempat dibahas di
 
 0:44:23.220,0:44:27.080
-lecture data wrangling, adalah bahwa SSH tidak hanya berguna untuk
+kuliah data wrangling, adalah bahwa SSH tidak hanya berguna untuk
 
 0:44:28.280,0:44:33.760
 membuka koneksi. Ini juga memungkinkan Anda menjalankan perintah secara remote.
@@ -1958,7 +1958,7 @@ Dan ia mengeksekusi perintah ini
 lalu kembali ke terminal saya
 
 0:44:43.420,0:44:47.420
-dan menyalurkan output dari perintah itu, di mesin remote,
+dan menyalurkan output dari perintah itu, di mesin jarak jauh,
 
 0:44:47.420,0:44:50.480
 melalui standard output di shell saya saat ini.
@@ -1973,7 +1973,7 @@ Saya bisa menaruh ini dalam pipe, dan
 ini akan bekerja dan kita akan
 
 0:45:03.600,0:45:06.100
-membuang semua output ini lalu memiliki pipe lokal
+mengeluarkan semua output ini lalu punya pipe lokal
 
 0:45:06.100,0:45:07.879
 tempat saya bisa terus bekerja.
@@ -2030,7 +2030,7 @@ yang merujuk kembali ke konsep yang sama yang kita bahas sebelumnya tentang memi
 dotfiles. Misalnya ".ssh" adalah folder yang berisi banyak
 
 0:46:13.320,0:46:16.540
-file konfigurasi untuk bagaimana Anda ingin SSH berperilaku.
+berkas konfigurasi untuk bagaimana Anda ingin SSH berperilaku.
 
 0:46:17.060,0:46:19.420
 Jadi ia akan meminta passphrase kepada kita.
@@ -2054,22 +2054,22 @@ Sedangkan jika Anda menambahkan passphrase,
 mereka harus mengetahui passphrase-nya untuk benar-benar bisa menggunakan key tersebut.
 
 0:46:40.800,0:46:51.740
-Ini telah membuat key pair. Kita bisa memeriksa bahwa kedua file ini sekarang ada di bawah ssh.
+Ini telah membuat key pair. Kita bisa memeriksa bahwa kedua berkas ini sekarang ada di bawah ssh.
 
 0:46:51.740,0:46:53.920
 Dan kita bisa melihat...
 
 0:46:57.720,0:47:02.960
-Kita punya dua file ini: kita punya 25519 dan public key.
+Kita punya dua berkas ini: kita punya 25519 dan public key.
 
 0:47:03.320,0:47:06.300
 Dan jika kita menjalankan "cat" pada outputnya,
 
 0:47:06.300,0:47:09.760
-key itu ternyata bukan file biner yang canggih, ini
+key itu ternyata bukan berkas biner yang canggih, ini
 
 0:47:15.430,0:47:20.760
-hanya file teks yang berisi isi public key dan beberapa
+hanya berkas teks yang berisi isi public key dan beberapa
 
 0:47:23.050,0:47:26.729
 nama alias untuknya, sehingga kita bisa tahu public key ini apa.
@@ -2078,7 +2078,7 @@ nama alias untuknya, sehingga kita bisa tahu public key ini apa.
 Cara kita memberi tahu server bahwa kita berwenang untuk SSH ke sana
 
 0:47:32.260,0:47:38.400
-adalah dengan benar-benar menyalin file ini, misalnya menyalin string ini ke sebuah file,
+adalah dengan benar-benar menyalin berkas ini, misalnya menyalin string ini ke sebuah berkas,
 
 0:47:38.400,0:47:41.540
 yaitu ".ssh/authorized_keys".
@@ -2087,7 +2087,7 @@ yaitu ".ssh/authorized_keys".
 Jadi di sini yang saya lakukan adalah saya
 
 0:47:46.960,0:47:49.770
-menjalankan cat pada output file ini
+menjalankan cat pada output berkas ini
 
 0:47:49.800,0:47:53.920
 yang isinya hanya satu baris teks ini yang ingin kita salin
@@ -2120,7 +2120,7 @@ tetapi Anda bisa mengaturnya agar tersimpan di session
 dan kita tidak perlu benar-benar mengetik key untuk server.
 
 0:48:34.840,0:48:36.840
-Dan saya bisa semacam menunjukkan itu lagi.
+Dan saya bisa menunjukkannya sekali lagi.
 
 0:48:45.820,0:48:47.540
 Hal lain yang berguna.
@@ -2135,7 +2135,7 @@ Jika perintah itu terasa agak janggal,
 Anda sebenarnya bisa menggunakan perintah yang memang dibuat untuk ini,
 
 0:48:55.000,0:49:00.640
-jadi Anda tidak perlu semacam merangkai perintah "ssh t" ini.
+jadi Anda tidak perlu merangkai sendiri perintah "ssh t" ini.
 
 0:49:00.640,0:49:03.800
 Perintah itu disebut "ssh-copy-id".
@@ -2159,7 +2159,7 @@ atau password apa pun.
 Hal lainnya.
 
 0:49:21.520,0:49:23.520
-Kita mungkin akan ingin menyalin file.
+Kita mungkin akan ingin menyalin berkas.
 
 0:49:23.740,0:49:25.310
 Anda tidak bisa menggunakan "CP"
@@ -2168,10 +2168,10 @@ Anda tidak bisa menggunakan "CP"
 tetapi Anda bisa menggunakan "SCP", untuk "SSH copy".
 
 0:49:29.720,0:49:34.500
-Dan di sini kita bisa menentukan bahwa kita ingin menyalin file lokal bernama notes ini
+Dan di sini kita bisa menentukan bahwa kita ingin menyalin berkas lokal bernama notes ini
 
 0:49:34.500,0:49:36.880
-dan sintaksnya semacam mirip.
+dan sintaksnya kurang lebih mirip.
 
 0:49:36.880,0:49:39.760
 Kita ingin menyalin ke remote ini dan
@@ -2195,7 +2195,7 @@ Dan jika kita melakukannya, itu telah dieksekusi
 dan ia memberi tahu kita bahwa semua isinya telah disalin ke sana.
 
 0:49:59.540,0:50:02.200
-Jika Anda akan menyalin banyak file,
+Jika Anda akan menyalin banyak berkas,
 
 0:50:02.200,0:50:05.100
 ada perintah yang lebih baik yang sebaiknya Anda gunakan
@@ -2207,13 +2207,13 @@ yaitu "RSYNC". Misalnya, di sini
 hanya dengan menentukan tiga flag ini,
 
 0:50:10.820,0:50:15.960
-saya memberi tahu RSYNC untuk semacam mempertahankan semua permission jika memungkinkan
+saya memberi tahu RSYNC untuk mempertahankan semua permission jika memungkinkan
 
 0:50:16.240,0:50:19.740
-untuk mencoba memeriksa apakah file sudah pernah disalin.
+dan untuk memeriksa apakah berkas sudah pernah disalin.
 
 0:50:19.740,0:50:24.100
-Misalnya, SCP akan mencoba menyalin file yang sudah ada di sana.
+Misalnya, SCP akan mencoba menyalin berkas yang sudah ada di sana.
 
 0:50:24.200,0:50:26.440
 Ini akan terjadi misalnya jika Anda mencoba menyalin
@@ -2222,7 +2222,7 @@ Ini akan terjadi misalnya jika Anda mencoba menyalin
 dan koneksi terputus di tengahnya.
 
 0:50:29.120,0:50:32.060
-SCP akan memulai dari awal sekali, mencoba menyalin setiap file,
+SCP akan memulai dari awal sekali, mencoba menyalin setiap berkas,
 
 0:50:32.080,0:50:36.600
 sedangkan RSYNC akan melanjutkan dari tempat ia berhenti.
@@ -2261,10 +2261,10 @@ saya ingin merujuk, dengan nama user yang spesifik,
 saya bisa punya sesuatu di sini yang mengatakan
 
 0:51:33.160,0:51:35.680
-ini adalah username-nya, ini adalah hostname-nya, bahwa
+ini adalah username-nya, ini adalah hostname
 
 0:51:36.860,0:51:40.540
-host ini merujuk ke itu dan Anda sebaiknya menggunakan identity file ini.
+yang dirujuk host ini, dan Anda sebaiknya menggunakan identity file ini.
 
 0:51:41.460,0:51:43.960
 Dan jika saya menyalin ini,
@@ -2297,10 +2297,10 @@ karena program lain seperti SCP dan RSYNC
 juga mengetahui dotfiles untuk SSH dan akan menggunakannya kapan pun ada.
 
 0:52:22.820,0:52:30.400
-Hal terakhir yang ingin saya bahas tentang mesin remote adalah di sini, misalnya, kita akan punya tmux dan kita bisa,
+Hal terakhir yang ingin saya bahas tentang mesin jarak jauh adalah di sini, misalnya, kita akan punya tmux dan kita bisa,
 
 0:52:31.760,0:52:35.780
-seperti yang saya katakan sebelumnya, kita bisa mulai mengedit sebuah file
+seperti yang saya katakan sebelumnya, kita bisa mulai mengedit sebuah berkas
 
 0:52:39.160,0:52:44.500
 dan kita bisa mulai menjalankan sebuah job.
@@ -2327,10 +2327,10 @@ semuanya seperti saat Anda tinggalkan, seolah tidak ada yang benar-benar berubah
 Dan jika ada hal yang dieksekusi di sana di background, hal itu akan terus dieksekusi.
 
 0:53:17.500,0:53:23.300
-Saya pikir itu kurang lebih mengakhiri semua yang ingin saya sampaikan tentang alat ini.
+Saya pikir itu kurang lebih mengakhiri semua yang ingin saya sampaikan tentang tool ini.
 
 0:53:23.300,0:53:26.420
-Ada pertanyaan terkait mesin remote?
+Ada pertanyaan terkait mesin jarak jauh?
 
 0:53:32.860,0:53:36.780
 Itu pertanyaan yang sangat bagus. Jadi yang saya lakukan untuk itu,
@@ -2342,7 +2342,7 @@ Oh, ya, maaf.
 Jadi pertanyaannya adalah, bagaimana Anda menangani keinginan menggunakan tmux di mesin lokal Anda,
 
 0:53:44.880,0:53:47.640
-dan juga mencoba menggunakan tmux di mesin remote?
+dan juga mencoba menggunakan tmux di mesin jarak jauh?
 
 0:53:48.400,0:53:50.760
 Ada beberapa trik untuk menangani itu.
@@ -2357,10 +2357,10 @@ Jadi yang saya lakukan, misalnya, adalah
 di mesin lokal saya, prefix saya ubah dari "Ctrl+B" menjadi "Ctrl+A" dan
 
 0:54:00.220,0:54:02.580
-lalu di mesin remote ini masih "Ctrl+B".
+lalu di mesin jarak jauh ini masih "Ctrl+B".
 
 0:54:02.800,0:54:05.580
-Jadi saya bisa semacam berganti-ganti,
+Jadi saya bisa berganti-ganti,
 
 0:54:05.580,0:54:09.840
 jika saya ingin melakukan sesuatu pada tmux lokal saya akan menekan "Ctrl+A"
@@ -2414,10 +2414,10 @@ jika Anda memiliki session bersarang. Selain itu, tmux akan,
 jika Anda berada di host yang sama dan Anda mencoba menjalankan tmux di dalam session tmux,
 
 0:55:15.290,0:55:18.759
-ia akan semacam mencegah Anda melakukannya agar Anda tidak mengalami masalah.
+ia akan mencegah Anda melakukannya agar Anda tidak mengalami masalah.
 
 0:55:21.700,0:55:25.400
-Ada pertanyaan lain terkait, semacam, semua topik yang telah kita bahas.
+Ada pertanyaan lain terkait semua topik yang telah kita bahas.
 
 0:55:29.100,0:55:32.720
 Jawaban lain untuk pertanyaan itu juga, jika Anda mengetik prefix dua kali,

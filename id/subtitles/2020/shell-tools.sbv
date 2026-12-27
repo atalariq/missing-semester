@@ -2,7 +2,7 @@
 Baik, selamat datang kembali.
 
 0:00:02.860,0:00:05.920
-Hari ini kita akan membahas beberapa
+Hari ini kita akan membahas beberapa hal,
 
 0:00:05.920,0:00:07.620
 dua topik utama yang terkait dengan shell.
@@ -11,13 +11,13 @@ dua topik utama yang terkait dengan shell.
 Pertama, kita akan membahas semacam shell scripting, terutama terkait bash,
 
 0:00:11.240,0:00:14.160
-yaitu shell yang akan sebagian besar dari Anda gunakan mulai
+yaitu shell yang pertama kali dipakai sebagian besar dari Anda
 
 0:00:14.160,0:00:18.520
 di Mac, atau di sebagian besar sistem Linux; itu adalah shell default.
 
 0:00:18.520,0:00:22.720
-Dan itu juga semacam kompatibel mundur melalui shell lain seperti zsh; itu cukup menyenangkan.
+Dan bash juga kurang lebih kompatibel dengan shell lain seperti zsh; itu cukup menyenangkan.
 
 0:00:22.740,0:00:25.940
 Lalu kita akan membahas beberapa shell tool lain yang sangat praktis,
@@ -29,7 +29,7 @@ agar Anda menghindari mengerjakan tugas yang sangat berulang,
 seperti mencari sepotong kode
 
 0:00:31.580,0:00:33.420
-atau file yang sulit ditemukan.
+atau berkas yang sulit ditemukan.
 
 0:00:33.420,0:00:36.160
 Dan sudah ada perintah bawaan yang sangat bagus
@@ -38,7 +38,7 @@ Dan sudah ada perintah bawaan yang sangat bagus
 yang benar-benar akan membantu Anda melakukan hal-hal itu.
 
 0:00:40.960,0:00:43.260
-Jadi kemarin kami sudah semacam memperkenalkan
+Jadi kemarin kami sudah memperkenalkan
 
 0:00:43.260,0:00:46.160
 shell dan beberapa keunikannya kepada Anda,
@@ -104,13 +104,13 @@ yang terjadi adalah kita memanggil program foo
 dengan argumen pertama "=" dan argumen kedua "bar".
 
 0:01:57.520,0:02:03.880
-Dan secara umum, setiap kali Anda mengalami masalah, misalnya file dengan spasi
+Dan secara umum, setiap kali Anda mengalami masalah, misalnya berkas dengan spasi
 
 0:02:03.880,0:02:06.160
 Anda perlu berhati-hati soal itu.
 
 0:02:06.160,0:02:10.620
-Anda perlu berhati-hati dalam mengutip string.
+Anda perlu berhati-hati saat memberi tanda kutip pada string.
 
 0:02:10.640,0:02:16.480
 Jadi, masuk ke situ, bagaimana Anda membuat string di bash. Ada dua cara untuk mendefinisikan string:
@@ -164,10 +164,10 @@ seperti for loop, while loop, dan satu hal utama adalah Anda bisa mendefinisikan
 Kita bisa mengakses function yang telah saya definisikan di sini.
 
 0:03:28.220,0:03:34.220
-Di sini kita punya function MCD yang telah didefinisikan, dan masalahnya
+Di sini kita punya function MCD yang telah didefinisikan, dan begini,
 
 0:03:34.220,0:03:38.400
-sejauh ini, kita baru semacam melihat cara mengeksekusi beberapa perintah dengan piping
+sejauh ini, kita baru melihat cara mengeksekusi beberapa perintah dengan piping
 
 0:03:38.400,0:03:40.720
 ke dalamnya; sekilas sudah kita lihat kemarin.
@@ -176,7 +176,7 @@ ke dalamnya; sekilas sudah kita lihat kemarin.
 Tetapi sering kali Anda ingin melakukan satu hal dulu, lalu hal lain.
 
 0:03:44.980,0:03:47.580
-Dan itu semacam
+Dan itulah
 
 0:03:47.740,0:03:50.880
 eksekusi berurutan yang kita dapatkan di sini.
@@ -221,7 +221,7 @@ yang merupakan pola cukup umum yang akan Anda lihat.
 Kita akan benar-benar mengetik ini langsung ke shell kita, dan itu akan bekerja dan
 
 0:04:39.120,0:04:45.260
-akan mendefinisikan function ini. Tetapi kadang lebih baik menulis sesuatu di file.
+akan mendefinisikan function ini. Tetapi kadang lebih baik menulis sesuatu di berkas.
 
 0:04:45.260,0:04:50.040
 Yang bisa kita lakukan adalah kita bisa source ini. Dan itu akan
@@ -527,7 +527,7 @@ Itu hanya diekspansi sebagai string.
 Tool lain yang canggih dan kurang dikenal adalah process substitution,
 
 0:11:17.640,0:11:20.540
-yang semacam serupa. Yang akan dilakukannya...
+yang agak mirip. Yang akan dilakukannya...
 
 0:11:24.360,0:11:30.041
 ia akan, di sini misalnya, "<(", suatu perintah dan tanda kurung penutup,
@@ -536,19 +536,19 @@ ia akan, di sini misalnya, "<(", suatu perintah dan tanda kurung penutup,
 yang akan dilakukannya adalah: itu akan mengeksekusi, mengambil output menjadi
 
 0:11:34.840,0:11:39.120
-semacam file sementara dan memberikan file handle itu kepada perintah.
+berkas sementara dan memberikan file handle itu kepada perintah.
 
 0:11:39.120,0:11:42.020
 Jadi di sini yang kita lakukan adalah mengambil...
 
 0:11:42.020,0:11:45.760
-kita menjalankan LS pada direktori, memasukkannya ke file sementara,
+kita menjalankan LS pada direktori, memasukkannya ke berkas sementara,
 
 0:11:45.760,0:11:48.040
 melakukan hal yang sama untuk folder induknya, lalu
 
 0:11:48.040,0:11:51.310
-kita menggabungkan kedua file. Dan ini
+kita menggabungkan kedua berkas. Dan ini
 
 0:11:51.310,0:11:55.520
 akan, mungkin sangat berguna, karena beberapa perintah tidak mengharapkan
@@ -557,7 +557,7 @@ akan, mungkin sangat berguna, karena beberapa perintah tidak mengharapkan
 input berasal dari stdin, tetapi mengharapkan sesuatu
 
 0:11:59.500,0:12:03.560
-berasal dari file yang menjadi sebagian argumennya.
+berasal dari berkas yang menjadi sebagian argumennya.
 
 0:12:04.700,0:12:07.620
 Jadi kita mendapatkan keduanya tergabung.
@@ -626,10 +626,10 @@ jika kita tidak tahu berapa argumennya, kita bisa menaruh semua argumen itu di s
 Dan itu diberikan ke sebuah for loop. Dan for loop
 
 0:13:33.670,0:13:39.020
-akan, seiring waktu, mengambil variabel file
+akan, secara bergiliran, mengisi variabel "file"
 
 0:13:39.020,0:13:43.880
-dan memberikannya satu per satu dari setiap argumen.
+dengan setiap argumen, satu per satu.
 
 0:13:43.880,0:13:47.529
 Jadi yang kita lakukan adalah, untuk setiap argumen yang kita berikan.
@@ -638,19 +638,19 @@ Jadi yang kita lakukan adalah, untuk setiap argumen yang kita berikan.
 Lalu, di baris berikutnya kita menjalankan
 
 0:13:51.699,0:13:56.920
-perintah grep yang sekadar mencari substring di suatu file, dan kita
+perintah grep yang sekadar mencari substring di suatu berkas, dan kita
 
 0:13:56.920,0:14:01.380
-mencari string foobar di dalam file itu.
+mencari string foobar di dalam berkas itu.
 
 0:14:01.380,0:14:06.490
-Di sini kita menaruh variabel yang diambil file itu, agar diekspansi.
+Di sini kita menaruh variabel yang berisi berkas itu, supaya diekspansi.
 
 0:14:06.490,0:14:11.559
 Dan kemarin kita melihat bahwa jika kita peduli pada output sebuah program, kita bisa
 
 0:14:11.560,0:14:15.680
-mengalihkannya ke suatu tempat, untuk menyimpannya atau menghubungkannya ke file lain.
+mengalihkannya ke suatu tempat, untuk menyimpannya atau menghubungkannya ke berkas lain.
 
 0:14:15.680,0:14:18.939
 Tetapi kadang Anda ingin sebaliknya.
@@ -704,16 +704,16 @@ Anda duga sekarang, ini untuk mengalihkan
 standard error, karena kedua
 
 0:15:08.589,0:15:11.709
-stream itu terpisah, dan Anda semacam harus
+stream itu terpisah, dan Anda harus
 
 0:15:11.709,0:15:14.639
 memberi tahu bash apa yang harus dilakukan dengan masing-masingnya.
 
 0:15:14.639,0:15:17.529
-Jadi di sini, kita menjalankan, kita memeriksa apakah file memiliki
+Jadi di sini, kita menjalankan, kita memeriksa apakah berkas memiliki
 
 0:15:17.529,0:15:20.649
-foobar, dan jika file memiliki foobar maka ia
+foobar, dan jika berkas memiliki foobar maka ia
 
 0:15:20.649,0:15:22.959
 akan memiliki kode nol. Jika
@@ -761,7 +761,7 @@ kita hanya memeriksa apakah dua nilai, dua nilai integer, sama. Atau
 misalnya di sini, pemeriksaan "-F" akan
 
 0:16:08.380,0:16:10.420
-memberi tahu kita apakah sebuah file ada, yang merupakan
+memberi tahu kita apakah sebuah berkas ada, yang merupakan
 
 0:16:10.420,0:16:12.220
 hal yang akan sangat,
@@ -773,7 +773,7 @@ sangat sering Anda temui. Saya kembali ke
 contoh. Lalu, apa yang terjadi ketika kita
 
 0:16:24.400,0:16:28.600
-jika file tidak memiliki foobar, yaitu ada
+jika berkas tidak memiliki foobar, yaitu ada
 
 0:16:28.600,0:16:31.990
 error code bukan nol, maka kita mencetak
@@ -788,25 +788,25 @@ kita akan menambahkan satu". Dan yang kita lakukan adalah
 kita echo "# foobar" ini, berharap ini
 
 0:16:40.750,0:16:43.200
-menjadi komentar pada file itu, lalu kita
+menjadi komentar pada berkas itu, lalu kita
 
 0:16:43.200,0:16:47.620
 menggunakan operator ">>" untuk menambahkan di akhir
 
 0:16:47.620,0:16:50.800
-file. Di sini karena file
+berkas. Di sini karena berkas
 
 0:16:50.800,0:16:54.490
 diumpankan melalui script, dan kita tidak tahu sebelumnya, kita harus mensubstitusi
 
 0:16:54.490,0:17:03.430
-variabel nama file. Kita sebenarnya bisa menjalankan ini. Kita sudah punya
+variabel nama berkas. Kita sebenarnya bisa menjalankan ini. Kita sudah punya
 
 0:17:03.430,0:17:05.260
 izin yang benar pada script ini dan
 
 0:17:05.260,0:17:10.540
-kita bisa memberikan beberapa contoh. Kita punya beberapa file di folder ini, "mcd" adalah
+kita bisa memberikan beberapa contoh. Kita punya beberapa berkas di folder ini, "mcd" adalah
 
 0:17:10.540,0:17:12.760
 yang kita lihat di awal untuk function
@@ -842,19 +842,19 @@ ia memberi tahu kita bahwa MCD tidak memiliki
 foobar, jadi kita menambahkan yang baru,
 
 0:17:48.169,0:17:50.450
-dan file script ini juga tidak
+dan berkas script ini juga tidak
 
 0:17:50.450,0:17:52.970
 memilikinya. Jadi sekarang misalnya mari lihat MCD
 
 0:17:52.970,0:17:55.820
-dan file itu memiliki komentar yang kita cari.
+dan berkas itu memiliki komentar yang kita cari.
 
 0:17:59.000,0:18:05.619
 Satu hal lain yang perlu diketahui saat mengeksekusi script adalah bahwa
 
 0:18:05.619,0:18:07.759
-di sini kita punya seperti tiga
+di sini kita punya tiga
 
 0:18:07.759,0:18:10.279
 argumen yang sepenuhnya berbeda, tetapi sangat sering
@@ -1013,7 +1013,7 @@ yang berbeda di antara kedua [direktori] ini, kita
 bisa kembali mendemonstrasikan process substitution yang kita lihat
 
 0:21:55.890,0:21:59.610
-tadi. Katakanlah kita ingin memeriksa file apa yang berbeda di antara
+tadi. Katakanlah kita ingin memeriksa berkas apa yang berbeda di antara
 
 0:21:59.610,0:22:03.400
 kedua folder ini. Bagi kita jelas, kita baru melihatnya, yaitu X dan Y,
@@ -1073,7 +1073,7 @@ hal yang sangat konyol, yaitu melakukan iterasi
 atas "sys.argv[1:]".
 
 0:23:06.440,0:23:12.809
-"sys.argv" semacam mirip dengan yang di bash kita dapatkan sebagai $0, $1, &c.
+"sys.argv" mirip dengan yang di bash kita dapatkan sebagai $0, $1, &c.
 
 0:23:12.809,0:23:16.649
 Yaitu vektor argumennya, dan kita mencetaknya dalam urutan terbalik.
@@ -1106,13 +1106,13 @@ dapat dieksekusi dari shell? Cara
 shell mengetahui bahwa ia harus menggunakan python sebagai
 
 0:23:44.190,0:23:48.450
-interpreter untuk menjalankan file ini adalah menggunakan
+interpreter untuk menjalankan berkas ini adalah menggunakan
 
 0:23:48.450,0:23:52.440
 baris pertama itu. Dan baris pertama itu
 
 0:23:52.440,0:23:56.620
-memberinya path ke tempat hal itu berada.
+memberinya path tempat interpreter itu berada.
 
 0:23:58.500,0:23:59.600
 Namun, Anda mungkin tidak tahu.
@@ -1169,7 +1169,7 @@ akan mencari di path itu binary Python
 lalu menggunakannya untuk
 
 0:24:48.620,0:24:50.480
-menginterpretasi file ini. Dan itu akan membuat
+menginterpretasi berkas ini. Dan itu akan membuat
 
 0:24:50.480,0:24:52.490
 ini lebih portabel sehingga bisa dijalankan di
@@ -1184,7 +1184,7 @@ Hal lain adalah bash tidak
 benar-benar modern; ia
 
 0:25:14.300,0:25:16.340
-dikembangkan beberapa waktu lalu. Dan kadang
+dikembangkan sudah cukup lama. Dan kadang
 
 0:25:16.340,0:25:18.890
 itu bisa sulit di-debug. Secara
@@ -1208,19 +1208,19 @@ tool yang sangat canggih yang telah
 kami tautkan di catatan kuliah, bernama
 
 0:25:34.310,0:25:37.580
-"shellcheck", yang akan semacam memberi Anda
+"shellcheck", yang akan memberi Anda
 
 0:25:37.580,0:25:40.010
 peringatan sekaligus error sintaksis
 
 0:25:40.010,0:25:43.250
-dan hal lain seperti yang mungkin tidak Anda kutip dengan benar,
+dan hal lain, misalnya tanda kutip yang mungkin kurang tepat,
 
 0:25:43.250,0:25:46.040
 atau salah menempatkan spasi di
 
 0:25:46.040,0:25:50.060
-file Anda. Jadi misalnya untuk file "mcd.sh" yang sangat sederhana
+berkas Anda. Jadi misalnya untuk berkas "mcd.sh" yang sangat sederhana
 
 0:25:50.060,0:25:51.980
 kita mendapatkan beberapa
@@ -1301,10 +1301,10 @@ ini. Satu catatan terakhir yang ingin saya sampaikan
 adalah bahwa saat Anda menulis bash script
 
 0:27:05.090,0:27:07.159
-atau function dalam hal ini,
+atau juga function,
 
 0:27:07.159,0:27:09.080
-ada semacam perbedaan antara
+ada sedikit perbedaan antara
 
 0:27:09.080,0:27:12.590
 menulis bash script secara terpisah sebagai
@@ -1319,7 +1319,7 @@ yang akan Anda muat ke shell Anda.
 Kita akan melihat sebagian ini di kuliah
 
 0:27:19.850,0:27:23.090
-command line environment, di mana kita akan semacam
+command line environment, dan di sana kita akan
 
 0:27:23.090,0:27:29.059
 mengutak-atik bashrc dan sshrc. Tetapi secara umum, jika Anda membuat
@@ -1370,7 +1370,7 @@ Bagaimana Anda mengetahui flag apa, atau
 perintah persisnya apa. Misalnya bagaimana saya
 
 0:28:15.320,0:28:21.889
-harus tahu bahwa LS minus L akan menampilkan file dalam format daftar, atau bahwa
+harus tahu bahwa LS minus L akan menampilkan berkas dalam format daftar, atau bahwa
 
 0:28:21.889,0:28:25.789
 jika saya melakukan "move - i", itu akan meminta
@@ -1379,7 +1379,7 @@ jika saya melakukan "move - i", itu akan meminta
 konfirmasi. Untuk itu yang Anda punya adalah perintah
 
 0:28:28.639,0:28:30.730
-"man". Dan perintah man akan semacam
+"man". Dan perintah man akan
 
 0:28:30.730,0:28:33.590
 memiliki banyak informasi tentang bagaimana
@@ -1439,7 +1439,7 @@ semacam dokumentasi dan
 deskripsi semua hal yang dapat dilakukan tool
 
 0:29:32.679,0:29:35.860
-lakukan. Kadang ia punya
+itu. Kadang ia punya
 
 0:29:35.860,0:29:37.720
 contoh, kadang tidak, dan kadang
@@ -1457,7 +1457,7 @@ adalah "convert" atau "ffmpeg", yang masing-masing menangani image dan video, da
 man page-nya sangat besar. Jadi ada
 
 0:29:52.419,0:29:54.850
-satu tool rapi bernama "tldr" yang
+satu tool keren bernama "tldr" yang
 
 0:29:54.850,0:29:58.240
 bisa Anda pasang dan Anda akan mendapatkan
@@ -1469,10 +1469,10 @@ beberapa contoh penjelasan yang bagus
 tentang cara Anda ingin menggunakan perintah ini. Dan Anda
 
 0:30:05.470,0:30:07.840
-selalu bisa mencarinya di Google, tetapi saya merasa
+selalu bisa mencarinya di Google, tetapi dengan ini
 
 0:30:07.840,0:30:10.120
-hemat untuk tidak masuk ke
+saya tidak perlu membuka
 
 0:30:10.120,0:30:12.640
 browser, mencari beberapa contoh, lalu
@@ -1520,10 +1520,10 @@ yang berbeda. Itulah cara Anda
 mencari lebih banyak tentang tool ini. Tentang topik mencari, mari coba
 
 0:30:54.850,0:30:58.690
-mempelajari cara menemukan file. Anda
+mempelajari cara menemukan berkas. Anda
 
 0:30:58.690,0:31:03.100
-selalu bisa "ls", dan Anda bisa seperti
+selalu bisa "ls", dan Anda bisa menjalankan
 
 0:31:03.100,0:31:05.950
 "ls project1", dan
@@ -1562,7 +1562,7 @@ namanya "src" dan kita ingin tipenya direktori. Dan dengan mengetik itu, ia
 akan secara rekursif menelusuri direktori
 
 0:31:49.870,0:31:52.330
-saat ini dan mencari semua file ini,
+saat ini dan mencari semua berkas ini,
 
 0:31:52.330,0:31:58.659
 atau folder dalam kasus ini, yang cocok dengan pola ini. Find punya banyak
@@ -1595,7 +1595,7 @@ berjaga-jaga sebenarnya, tetapi kita memeriksa
 bahwa itu juga bertipe F, yang berarti
 
 0:32:24.460,0:32:28.710
-file. Kita mendapatkan semua file ini.
+berkas. Kita mendapatkan semua berkas ini.
 
 0:32:28.710,0:32:32.169
 Anda juga bisa menggunakan flag berbeda untuk hal
@@ -1616,7 +1616,7 @@ dimodifikasi dalam satu hari terakhir, yang akan
 berarti hampir semuanya. Jadi ini akan mencetak
 
 0:32:46.659,0:32:49.029
-banyak file yang kita buat dan file
+banyak berkas yang kita buat dan berkas
 
 0:32:49.029,0:32:51.850
 yang sudah ada sebelumnya. Anda bahkan bisa
@@ -1634,31 +1634,31 @@ ampuh adalah, "find" bisa menemukan sesuatu
 tetapi juga bisa melakukan sesuatu ketika Anda
 
 0:33:04.269,0:33:10.690
-menemukan file itu. Jadi kita bisa mencari semua
+menemukan berkas itu. Jadi kita bisa mencari semua
 
 0:33:10.690,0:33:14.080
-file yang memiliki ekstensi TMP,
+berkas yang memiliki ekstensi TMP,
 
 0:33:14.080,0:33:18.160
 yaitu ekstensi sementara, dan
 
 0:33:18.160,0:33:22.720
-lalu kita bisa memberi tahu "find" bahwa untuk setiap file itu,
+lalu kita bisa memberi tahu "find" bahwa untuk setiap berkas itu,
 
 0:33:22.720,0:33:26.350
-jalankan saja perintah "rm" untuk file tersebut. Dan
+jalankan saja perintah "rm" untuk berkas tersebut. Dan
 
 0:33:26.350,0:33:29.050
 itu hanya akan memanggil "rm" dengan semua
 
 0:33:29.050,0:33:32.350
-file ini. Jadi mari kita eksekusi dulu
+berkas ini. Jadi mari kita eksekusi dulu
 
 0:33:32.350,0:33:35.760
 tanpanya, lalu kita eksekusi dengannya.
 
 0:33:35.760,0:33:38.950
-Sekali lagi, seperti pada filsafat
+Sekali lagi, sesuai filosofi
 
 0:33:38.950,0:33:41.470
 command line, terlihat tidak ada
@@ -1673,7 +1673,7 @@ telah terjadi — hanya saja semuanya berjalan
 benar dan semuanya baik-baik saja. Dan sekarang,
 
 0:33:51.490,0:33:57.810
-jika kita mencari file itu, mereka sudah tidak ada lagi.
+jika kita mencari berkas itu, mereka sudah tidak ada lagi.
 
 0:33:57.810,0:34:02.950
 Hal lain yang menyenangkan tentang shell secara umum adalah ada
@@ -1730,7 +1730,7 @@ Perintah lain yang perlu diingat adalah seperti
 bertanya-tanya, "find" mungkin hanya
 
 0:35:04.300,0:35:06.520
-benar-benar menelusuri struktur
+menelusuri struktur
 
 0:35:06.520,0:35:09.580
 direktori dan mencari sesuatu, tetapi
@@ -1772,13 +1772,13 @@ melakukan sesuatu seperti "missing-semester".
 Ini akan memakan waktu, tetapi
 
 0:35:53.950,0:35:56.109
-ia menemukan semua file ini yang berada di suatu tempat
+ia menemukan semua berkas ini yang berada di suatu tempat
 
 0:35:56.109,0:35:57.730
 di file system saya, dan karena ia telah
 
 0:35:57.730,0:36:01.750
-membangun index untuk file itu, ini jauh
+membangun index untuk berkas itu, ini jauh
 
 0:36:01.750,0:36:05.680
 lebih cepat. Lalu, untuk menjaganya tetap mutakhir,
@@ -1787,19 +1787,19 @@ lebih cepat. Lalu, untuk menjaganya tetap mutakhir,
 menggunakan perintah "updatedb" yang berjalan melalui cron,
 
 0:36:13.840,0:36:18.490
-untuk memperbarui database ini. Menemukan file, sekali lagi, sangat
+untuk memperbarui database ini. Menemukan berkas, sekali lagi, sangat
 
 0:36:18.490,0:36:23.230
-berguna. Kadang Anda sebenarnya peduli bukan pada file-nya sendiri,
+berguna. Kadang Anda sebenarnya peduli bukan pada berkas-nya sendiri,
 
 0:36:23.230,0:36:26.740
-tetapi isi file-nya. Untuk itu
+tetapi isi berkas-nya. Untuk itu
 
 0:36:26.740,0:36:31.420
 Anda bisa menggunakan perintah grep yang
 
 0:36:31.420,0:36:33.880
-yang telah kita lihat sejauh ini. Jadi Anda bisa melakukan
+telah kita lihat sejauh ini. Jadi Anda bisa melakukan
 
 0:36:33.880,0:36:37.740
 sesuatu seperti grep foobar di MCD, hasilnya ada.
@@ -1808,7 +1808,7 @@ sesuatu seperti grep foobar di MCD, hasilnya ada.
 Bagaimana jika Anda ingin, sekali lagi, mencari secara rekursif melalui
 
 0:36:43.690,0:36:45.760
-struktur saat ini dan mencari lebih banyak file, bukan?
+struktur saat ini dan mencari lebih banyak berkas, bukan?
 
 0:36:45.760,0:36:48.700
 Kita tidak ingin melakukannya secara manual.
@@ -1853,7 +1853,7 @@ tahu di mana. Tetapi Anda bisa mencarinya dengan cepat.
 Jadi misalnya, saya bisa mencari dengan cepat
 
 0:37:35.660,0:37:40.320
-semua file Python yang saya miliki di
+semua berkas Python yang saya miliki di
 
 0:37:40.329,0:37:45.460
 folder scratch saya tempat saya menggunakan library request.
@@ -1862,7 +1862,7 @@ folder scratch saya tempat saya menggunakan library request.
 Dan jika saya menjalankan ini, ia memberi saya
 
 0:37:47.589,0:37:50.890
-semua file ini, beserta tepat di
+semua berkas ini, beserta tepat di
 
 0:37:50.890,0:37:53.650
 baris mana ia ditemukan. Dan di sini
@@ -1874,16 +1874,16 @@ alih-alih menggunakan grep, yang juga tidak masalah,
 Anda juga bisa melakukan ini; saya menggunakan "ripgrep",
 
 0:37:58.930,0:38:05.260
-yang semacam ide yang sama tetapi berusaha menghadirkan lebih banyak
+yang idenya kurang lebih sama, tetapi berusaha menghadirkan lebih banyak
 
 0:38:05.260,0:38:09.730
 kemudahan seperti kode warna atau pemrosesan
 
 0:38:09.730,0:38:16.480
-file dan hal lain. Sepertinya ia juga punya dukungan unicode. Ia juga cukup
+berkas dan hal lain. Sepertinya ia juga punya dukungan unicode. Ia juga cukup
 
 0:38:16.480,0:38:22.829
-cepat sehingga Anda tidak harus menukar kecepatan dengan kelambatan, dan
+cepat jadi semua kemudahan itu tidak membuatnya lebih lambat, dan
 
 0:38:22.829,0:38:25.420
 ada banyak flag berguna. Anda
@@ -1919,13 +1919,13 @@ kita bisa mencari, misalnya di sini,.
 Penggunaan yang lebih canggih, kita bisa menuliskan,
 
 0:39:04.840,0:39:11.580
-"-u" berarti jangan abaikan file tersembunyi; kadang
+"-u" berarti jangan abaikan berkas tersembunyi; kadang
 
 0:39:12.520,0:39:16.359
-Anda ingin mengabaikan file tersembunyi, kecuali jika Anda ingin
+Anda ingin mengabaikan berkas tersembunyi, kecuali jika Anda ingin
 
 0:39:16.359,0:39:23.500
-mencari config file yang secara default tersembunyi. Lalu, alih-alih mencetak
+mencari config berkas yang secara default tersembunyi. Lalu, alih-alih mencetak
 
 0:39:23.500,0:39:28.400
 kecocokannya, kita meminta melakukan sesuatu yang menurut saya agak sulit
@@ -1934,7 +1934,7 @@ kecocokannya, kita meminta melakukan sesuatu yang menurut saya agak sulit
 dilakukan dengan grep, setahu saya, yaitu
 
 0:39:31.390,0:39:34.569
-"saya ingin Anda mencetak semua file yang
+"saya ingin Anda mencetak semua berkas yang
 
 0:39:34.569,0:39:37.750
 tidak cocok dengan pola yang saya berikan", yang
@@ -1958,16 +1958,16 @@ di awal baris ada
 Dengan begitu, kita mencari di sini semua
 
 0:39:53.470,0:39:56.650
-file yang tidak memiliki shebang
+berkas yang tidak memiliki shebang
 
 0:39:56.650,0:39:59.369
 lalu kita memberinya, di sini,
 
 0:39:59.369,0:40:02.470
-sebuah "-t sh" untuk hanya mencari file
+sebuah "-t sh" untuk hanya mencari berkas
 
 0:40:02.470,0:40:07.660
-"sh", karena mungkin semua file Python atau teks Anda baik-baik saja
+"sh", karena mungkin semua berkas Python atau teks Anda baik-baik saja
 
 0:40:07.660,0:40:10.000
 tanpa shebang. Dan di sini ia memberi tahu kita
@@ -1991,7 +1991,7 @@ ia akan mendapatkan semua hasil ini tetapi juga memberi tahu kita informasi tent
 hal yang dicarinya. Misalnya,
 
 0:40:35.410,0:40:40.390
-jumlah kecocokan yang ditemukan, jumlah baris, file yang dicari,
+jumlah kecocokan yang ditemukan, jumlah baris, berkas yang dicari,
 
 0:40:40.390,0:40:44.040
 jumlah byte yang dicetak, &c.
@@ -2030,7 +2030,7 @@ menggunakan hal ini dengan tool tersebut bisa
 cukup berguna. Terakhir, saya ingin membahas
 
 0:41:15.549,0:41:19.780
-bagaimana Anda, bukan menemukan file atau kode, tetapi bagaimana Anda
+bagaimana Anda, bukan menemukan berkas atau kode, tetapi bagaimana Anda
 
 0:41:19.780,0:41:22.540
 menemukan perintah yang sudah
@@ -2054,7 +2054,7 @@ Ada perintah "history", yang akan
 mencetak riwayat Anda. Di sini saya di zsh dan ia hanya mencetak sebagian riwayat saya, tetapi
 
 0:41:49.180,0:41:54.069
-jika saya meminta mencetak semuanya sejak awal waktu, ia akan mencetak
+jika saya meminta mencetak semuanya dari paling awal, ia akan mencetak
 
 0:41:54.069,0:41:58.220
 semuanya sejak awal dari apa pun riwayat ini.
@@ -2066,7 +2066,7 @@ Dan karena ini banyak hasilnya,
 mungkin kita peduli pada yang
 
 0:42:02.589,0:42:08.490
-menggunakan perintah "convert" untuk mengubah dari suatu jenis file ke jenis file lain.
+menggunakan perintah "convert" untuk mengubah dari suatu jenis berkas ke jenis berkas lain.
 
 0:42:08.490,0:42:12.940
 Semacam image, maaf. Lalu, kita mendapatkan semua
@@ -2099,7 +2099,7 @@ perintah yang baru kita ketik. Dan jika kita
 terus menekan "Ctrl+R", ia akan
 
 0:42:38.619,0:42:41.740
-semacam menelusuri kecocokan ini dan
+menelusuri kecocokan ini dan
 
 0:42:41.740,0:42:44.260
 itu akan memungkinkan Anda mengeksekusinya kembali
@@ -2126,7 +2126,7 @@ grep interaktif. Kita bisa melakukan
 misalnya ini, di mana kita bisa cat
 
 0:43:06.369,0:43:10.030
-perintah example.sh kita, yang akan mencetak
+perintah example.sh kita, yang akan
 
 0:43:10.030,0:43:11.680
 mencetak ke standard output, lalu kita
@@ -2183,22 +2183,22 @@ ini, yaitu "history substring search", di mana
 saat saya mengetik di shell saya,
 
 0:44:15.670,0:44:19.630
-dan keduanya F gagal disebutkan, tetapi keduanya face
+(yang lupa saya sebutkan, shell fish
 
 0:44:19.630,0:44:22.760
-yang menurut saya awalnya memperkenalkan konsep ini, lalu
+menurut saya awalnya memperkenalkan konsep ini, lalu
 
 0:44:22.760,0:44:25.760
 zsh punya implementasi yang sangat bagus)
 
 0:44:25.760,0:44:26.800
-yang akan memungkinkannya lakukan adalah
+yang dilakukannya adalah,
 
 0:44:26.800,0:44:31.300
 saat Anda mengetik perintah, ia akan secara dinamis mencari ke belakang di
 
 0:44:31.300,0:44:34.420
-riwayat Anda perintah yang sama yang memiliki prefix umum,
+riwayat Anda perintah dengan awalan yang sama,
 
 0:44:34.980,0:44:36.900
 lalu, jika Anda...
@@ -2246,13 +2246,13 @@ Tetapi kita bisa lebih jauh dari itu. Ada tool yang sangat bagus
 seperti yang baru, bernama "broot", yang melakukan hal yang sama tetapi di sini
 
 0:46:04.580,0:46:07.300
-misalnya alih-alih melakukan hal mencantumkan
+misalnya alih-alih menampilkan
 
 0:46:07.300,0:46:09.160
-setiap file, misalnya di bar
+setiap berkas, misalnya di bar
 
 0:46:09.160,0:46:11.400
-kita punya file "a" hingga "j" ini,
+kita punya berkas "a" hingga "j" ini,
 
 0:46:11.400,0:46:14.260
 ia akan mengatakan "oh, ada lebih banyak, tidak tercantum di sini".
@@ -2261,7 +2261,7 @@ ia akan mengatakan "oh, ada lebih banyak, tidak tercantum di sini".
 Saya sebenarnya bisa mulai mengetik dan ia akan kembali
 
 0:46:18.200,0:46:21.540
-kembali mencocokkan dengan mudah file yang ada di sana
+mencocokkan dengan mudah berkas yang ada di sana
 
 0:46:21.540,0:46:24.800
 dan saya bisa memilihnya dengan cepat serta bernavigasi di antaranya.
@@ -2273,7 +2273,7 @@ Jadi, sekali lagi, baik untuk mengetahui bahwa
 hal-hal ini ada sehingga Anda tidak kehilangan banyak waktu
 
 0:46:34.240,0:46:36.180
-mencari file-file ini.
+mencari berkas-berkas ini.
 
 0:46:37.880,0:46:40.500
 Ada juga, sepertinya saya sudah memasangnya,
@@ -2294,13 +2294,13 @@ Mungkin berlebihan, tetapi Anda akan terkejut betapa cepatnya Anda bisa
 memahami struktur direktori hanya dengan bernavigasi di dalamnya.
 
 0:47:07.840,0:47:12.780
-Dan hampir semua tool ini memungkinkan Anda mengedit, menyalin file...
+Dan hampir semua tool ini memungkinkan Anda mengedit, menyalin berkas...
 
 0:47:12.780,0:47:16.880
 jika Anda mencari opsinya.
 
 0:47:17.600,0:47:20.100
-Tambahan terakhir adalah semacam berpindah tempat.
+Tambahan terakhir adalah soal berpindah tempat.
 
 0:47:20.100,0:47:24.480
 Kita punya "cd", dan "cd" itu bagus; ia akan membawa Anda
@@ -2363,7 +2363,7 @@ pertanyaan terkait hal ini, saya akan dengan senang hati menjawabnya,
 jika ada yang masih belum jelas.
 
 0:48:37.509,0:48:42.859
-Selain itu, ada banyak latihan yang kami tulis, semacam
+Kalau tidak ada, kami sudah menulis banyak latihan yang
 
 0:48:42.859,0:48:46.549
 menyinggung topik ini, dan kami mendorong Anda mencobanya dan

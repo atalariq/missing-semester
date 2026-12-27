@@ -68,10 +68,10 @@ Anda mengimplementasikan kernel atau semacamnya, atau Anda ingin
 sekadar mengutak-atik kernel Linux.
 
 0:01:22.811,0:01:24.751
-Selain itu jarang Anda perlu bekerja dengan
+Di luar itu, jarang Anda perlu berurusan
 
 0:01:24.751,0:01:27.711
-terutama hal seperti virtual memory dan interrupt dan sebagainya sendiri
+sendiri, terutama dengan hal seperti virtual memory, interrupt, dan sebagainya
 
 0:01:27.851,0:01:32.071
 process, menurut saya, adalah konsep yang lebih umum yang sudah sedikit kita bahas di
@@ -98,7 +98,7 @@ pada dasarnya Anda membangun dan mengembangkan operating system sendiri berdasar
 yang diberikan kepada Anda, dan semua lab itu tersedia untuk publik, begitu juga semua
 
 0:01:58.631,0:02:01.601
-sumber daya untuk kelas tersebut tersedia untuk publik, jadi itu cara yang baik untuk
+bahan untuk kelas tersebut tersedia untuk publik, jadi itu cara yang baik untuk
 
 0:02:01.601,0:02:04.001
 benar-benar mempelajarinya, yaitu dengan mengerjakannya sendiri.
@@ -110,16 +110,16 @@ Ada juga berbagai
 tutorial online yang pada dasarnya memandu Anda tentang cara menulis kernel
 
 0:02:11.201,0:02:15.431
-dari nol. Tidak harus yang sangat rumit, bukan yang Anda ingin
+dari nol. Tidak harus yang sangat rumit, bukan yang akan Anda pakai
 
 0:02:15.431,0:02:20.561
-jalankan perangkat lunak sungguhan di atasnya, tetapi hanya untuk mengajarkan dasar-dasarnya, jadi itu
+untuk menjalankan perangkat lunak sungguhan, tetapi hanya untuk mengajarkan dasar-dasarnya, jadi itu
 
 0:02:20.561,0:02:21.930
 hal lain yang bisa Anda cari.
 
 0:02:21.930,0:02:24.131
-Seperti, bagaimana cara menulis kernel dengan lalu bahasa
+Misalnya, cari "cara menulis kernel dengan" lalu bahasa
 
 0:02:24.131,0:02:27.611
 pilihan Anda. Anda mungkin tidak akan menemukan yang memungkinkan Anda melakukannya dengan Python
@@ -176,13 +176,13 @@ Tool apa saja yang akan Anda prioritaskan untuk dipelajari lebih dulu?
 Tool yang perlu diprioritaskan untuk dipelajari lebih dulu?
 
 0:03:31.713,0:03:36.451
-Menurut saya, mempelajari editor Anda dengan baik akan berguna dalam segala kapasitas
+Menurut saya, mempelajari editor Anda dengan baik akan berguna dalam segala hal
 
 0:03:36.511,0:03:40.511
-misalnya efisien dalam menyunting file, itu saja sudah mencakup sebagian besar
+misalnya efisien dalam menyunting berkas, itu saja sudah mencakup sebagian besar
 
 0:03:40.511,0:03:45.041
-dari apa yang akan Anda habiskan waktu untuk melakukannya. Dan secara umum, cukup gunakan
+waktu kerja Anda. Dan secara umum, cukup gunakan
 
 0:03:45.041,0:03:49.211
 keyboard lebih banyak dan mouse lebih sedikit. Artinya Anda bisa menghabiskan lebih banyak
@@ -275,7 +275,7 @@ pikir version control adalah salah satu hal pertama yang layak dipelajari dengan
 ya, saya setuju, menurut saya mempelajari tool seperti Git akan
 
 0:05:46.871,0:05:49.691
-menyelamatkan Anda dari banyak kekecewaan di kemudian hari
+menyelamatkan Anda dari banyak kerepotan di kemudian hari
 
 0:05:49.691,0:05:51.431
 selain itu, untuk menambahkan pada hal itu
@@ -317,10 +317,10 @@ Bagi saya, khususnya untuk bash script
 bash script itu untuk
 
 0:06:28.891,0:06:33.430
-mengotomatiskan menjalankan sekumpulan perintah, Anda tidak ingin menulis
+mengotomatiskan sekumpulan perintah, Anda tidak ingin menulis
 
 0:06:33.430,0:06:35.411
-logika bisnis semacam itu di bash
+hal lain seperti logika bisnis di bash
 
 0:06:35.411,0:06:39.011
 itu hanya untuk, saya ingin menjalankan perintah-perintah ini
@@ -344,7 +344,7 @@ gunakan bahasa yang lebih serius
 sebagai bahasa pemrograman daripada bash
 
 0:07:01.091,0:07:03.451
-bash sebenarnya untuk semacam script pendek sekali pakai
+bash sebenarnya untuk script pendek sekali pakai
 
 0:07:03.461,0:07:10.211
 atau yang kasus penggunaannya sangat jelas di terminal
@@ -377,7 +377,7 @@ jika saya sudah memecahkan sebagian subproblem yang mencakup bagian dari masalah
 saya merasa jauh lebih mudah menyusun solusi sebelumnya yang saya temukan di
 
 0:07:40.631,0:07:45.731
-Python daripada sekadar mencoba menggunakan ulang kode bash, yang menurut saya tidak sefleksibel Python
+Python daripada sekadar mencoba menggunakan ulang kode bash, yang menurut saya tidak semudah Python untuk dipakai ulang
 
 0:07:45.731,0:07:49.600
 Dan dengan cara yang sama, cukup menyenangkan bahwa banyak orang telah menulis sesuatu
@@ -449,7 +449,7 @@ dan memang benar
 keduanya pada akhirnya akan mengeksekusi baris-baris kode yang ada di dalam script
 
 0:09:12.191,0:09:16.571
-cara keduanya berbeda adalah bahwa sourcing sebuah script berarti memberi tahu
+bedanya, sourcing sebuah script berarti memberi tahu
 
 0:09:16.571,0:09:22.991
 bash script Anda saat ini, sesi bash Anda saat ini, untuk mengeksekusi program tersebut
@@ -608,7 +608,7 @@ Sebaliknya di BSD, /usr/local/bin sering jauh lebih banyak digunakan
 ya, jadi
 
 0:12:57.231,0:13:01.111
-Yang kami bahas sejauh ini, semua ini adalah cara file dan folder
+Yang kami bahas sejauh ini, semua ini adalah cara berkas dan folder
 
 0:13:01.111,0:13:05.071
 ditata di Linux; hal-hal Linux atau BSD sedikit berbeda antara
@@ -632,7 +632,7 @@ apa pun yang mengandung \lib berisi library, yaitu hal-hal yang
 dapat di-link oleh program, lalu beberapa hal lain yang berguna untuk diketahui adalah
 
 0:13:25.081,0:13:29.431
-ada /etc di banyak sistem, yang berisi file konfigurasi, dan
+ada /etc di banyak sistem, yang berisi berkas konfigurasi, dan
 
 0:13:29.431,0:13:34.311
 lalu ada /home, yang di bawah direktori itu berisi home directory setiap user
@@ -653,19 +653,19 @@ beberapa lainnya, misalnya /tmp biasanya direktori sementara yang
 dihapus saat Anda reboot, tidak selalu tetapi kadang-kadang; Anda sebaiknya memeriksanya di sistem Anda
 
 0:13:51.731,0:13:59.211
-Ada /var yang sering menyimpan file yang berubah seiring waktu, jadi
+Ada /var yang sering menyimpan berkas yang berubah seiring waktu, jadi
 
 0:13:59.211,0:14:06.151
 ini biasanya hal-hal seperti lock file untuk package manager
 
 0:14:06.151,0:14:12.431
-biasanya berupa log file, file untuk melacak process ID
+biasanya berupa berkas log, berkas untuk melacak process ID
 
 0:14:12.431,0:14:16.471
 lalu ada /dev yang menampilkan device, jadi
 
 0:14:16.471,0:14:20.551
-biasanya ini file khusus yang berkorespondensi dengan device di sistem Anda; kami
+biasanya ini berkas khusus yang berkorespondensi dengan device di sistem Anda; kami
 
 0:14:20.551,0:14:27.391
 telah membahas /sys, Anish menyebut /etc
@@ -704,7 +704,7 @@ itu, atau pip install package tersebut
 jadi ini pertanyaan bagus yang menurut saya pada
 
 0:15:13.890,0:15:17.310
-tingkat yang lebih tinggi menanyakan: apakah saya sebaiknya menggunakan package manager sistem saya
+dasarnya menanyakan: apakah saya sebaiknya menggunakan package manager sistem saya
 
 0:15:17.310,0:15:20.850
 untuk memasang sesuatu, atau sebaiknya saya menggunakan package manager lain. Seperti dalam kasus ini
@@ -713,7 +713,7 @@ untuk memasang sesuatu, atau sebaiknya saya menggunakan package manager lain. Se
 yang lebih spesifik untuk bahasa tertentu. Dan jawabannya di sini juga
 
 0:15:25.021,0:15:28.590
-semacam tergantung; kadang menyenangkan mengelola sesuatu menggunakan system package
+tergantung; kadang menyenangkan mengelola sesuatu menggunakan system package
 
 0:15:28.590,0:15:31.950
 manager sehingga semuanya bisa dipasang dan di-upgrade di satu tempat, tetapi
@@ -806,13 +806,13 @@ mereka sedikit tertinggal, dan ketika Anda memasang sesuatu secara system-wide A
 hanya bisa... tergantung sistem Anda, tetapi sering kali Anda hanya punya satu versi
 
 0:17:44.691,0:17:49.711
-apa yang pip memungkinkan Anda lakukan, terutama jika dikombinasikan dengan sesuatu seperti virtualenv Python,
+yang bisa Anda lakukan dengan pip, terutama jika dikombinasikan dengan sesuatu seperti virtualenv Python,
 
 0:17:49.711,0:17:54.531
-dan konsep serupa ada untuk bahasa lain, di mana Anda bisa semacam mengatakan
+dan konsep serupa ada untuk bahasa lain, adalah mengatakan
 
 0:17:54.531,0:17:59.660
-saya ingin (NPM juga melakukan hal yang sama dengan node module-nya, misalnya), di mana
+saya ingin (NPM juga melakukan hal yang sama dengan node module-nya, misalnya),
 
 0:17:59.660,0:18:05.991
 saya akan mengompilasi dependensi package ini di semacam subdirektori
@@ -881,22 +881,22 @@ dan tool ini memungkinkan Anda menjalankan program Anda dan
 mengukur berapa lama semuanya berjalan dan semua call stack, seperti
 
 0:19:38.741,0:19:42.521
-function mana memanggil function mana, dan hasil akhirnya adalah anotasi yang sangat rapi
+function mana memanggil function mana, dan hasil akhirnya adalah anotasi yang sangat bagus
 
 0:19:42.521,0:19:47.081
 pada seluruh source program Anda dengan tingkat panas setiap baris, pada dasarnya
 
 0:19:47.081,0:19:51.761
-berapa banyak waktu yang dihabiskan di sana. Tool ini memperlambat program Anda sekitar satu orde
+berapa banyak waktu yang dihabiskan di sana. Tool ini memperlambat program Anda sekitar sepuluh kali
 
 0:19:51.761,0:19:56.021
-magnitudo atau lebih, dan tidak benar-benar mendukung thread, tetapi sangat
+lipat atau lebih, dan tidak benar-benar mendukung thread, tetapi sangat
 
 0:19:56.021,0:20:01.121
 berguna jika Anda bisa menggunakannya. Jika tidak bisa, maka tool seperti perf atau tool serupa
 
 0:20:01.121,0:20:05.201
-untuk bahasa lain yang biasanya melakukan semacam sampling profiling, seperti yang kami
+untuk bahasa lain yang biasanya melakukan semacam sampling profiling, seperti
 
 0:20:05.201,0:20:09.811
 yang kami bahas di kuliah profiler, bisa memberi Anda data yang cukup berguna dengan cepat,
@@ -941,19 +941,19 @@ atau jika Anda menggunakan Go, misalnya, Go punya profiler bawaan yang sangat ba
 Satu hal terakhir untuk ditambahkan
 
 0:21:04.251,0:21:09.951
-Kadang Anda mungkin menemukan bahwa saat melakukan binary search atas waktu ini, Anda semacam
+Kadang Anda mungkin menemukan bahwa saat melakukan binary search atas waktu ini, Anda
 
 0:21:09.961,0:21:14.351
 menemukan ke mana waktu pergi, tetapi waktu itu kadang terpakai karena
 
 0:21:14.351,0:21:18.461
-Anda menunggu jaringan, atau menunggu suatu file, dan dalam kasus itu
+Anda menunggu jaringan, atau menunggu suatu berkas, dan dalam kasus itu
 
 0:21:18.461,0:21:23.440
 Anda ingin memastikan bahwa waktu itu, jika saya ingin menulis
 
 0:21:23.440,0:21:27.310
-file 1 gigabyte atau membaca file 1 gigabyte dan memasukkannya ke memori
+berkas 1 gigabyte atau membaca berkas 1 gigabyte dan memasukkannya ke memori
 
 0:21:27.310,0:21:32.260
 Anda ingin memeriksa bahwa waktu sebenarnya di situ adalah jumlah waktu minimum
@@ -1034,7 +1034,7 @@ Saya berusaha menggunakan sesedikit mungkin
 karena saya tidak suka ada banyak hal di browser saya, tetapi ada beberapa
 
 0:23:25.991,0:23:30.311
-yang semacam wajib. Yang pertama adalah uBlock Origin.
+yang bisa dibilang wajib. Yang pertama adalah uBlock Origin.
 
 0:23:30.311,0:23:36.611
 Jadi uBlock Origin adalah salah satu dari banyak ad blocker, tetapi sedikit lebih dari sekadar ad blocker.
@@ -1058,13 +1058,13 @@ Anda bisa mematikan pada dasarnya semua network request. Tetapi bukan hanya netw
 juga seperti saya telah menonaktifkan semua inline script di setiap halaman dan semua
 
 0:24:07.430,0:24:11.540
-gambar dan resource pihak ketiga, lalu Anda bisa semacam membuat whitelist
+gambar dan resource pihak ketiga, lalu Anda bisa membuat whitelist
 
 0:24:11.540,0:24:16.351
-untuk setiap halaman, jadi ini memberi Anda tool tingkat rendah tentang cara
+untuk setiap halaman, jadi ini memberi Anda tool tingkat rendah untuk
 
 0:24:16.351,0:24:20.331
-cara meningkatkan keamanan browsing Anda. Tetapi Anda juga bisa mengaturnya bukan dalam
+meningkatkan keamanan browsing Anda. Tetapi Anda juga bisa mengaturnya bukan dalam
 
 0:24:20.331,0:24:23.991
 advanced mode, dan kemudian ia melakukan sebagian besar hal yang sama seperti ad blocker biasa
@@ -1085,16 +1085,16 @@ Menurut saya mungkin yang paling aktif saya gunakan
 adalah yang bernama Stylus. Itu memungkinkan Anda mengubah CSS atau stylesheet
 
 0:24:50.391,0:24:54.560
-yang dimiliki halaman web. Dan itu cukup rapi, karena kadang Anda
+yang dimiliki halaman web. Dan itu cukup keren, karena kadang Anda
 
 0:24:54.560,0:24:58.550
-melihat sebuah website dan ingin menyembunyikan sebagian bagian dari website itu
+melihat sebuah website dan ingin menyembunyikan bagian tertentu dari website itu
 
 0:24:58.550,0:25:04.211
 yang tidak Anda pedulikan. Mungkin iklan, mungkin sidebar yang tidak berguna bagi Anda
 
 0:25:04.211,0:25:06.290
-Masalahnya, pada akhirnya hal-hal ini
+Soalnya, pada akhirnya hal-hal ini
 
 0:25:06.290,0:25:09.591
 ditampilkan di browser Anda, dan Anda memiliki kendali atas kode apa yang
@@ -1109,7 +1109,7 @@ tanpa batas, dan yang saya punya untuk banyak halaman web, misalnya sembunyikan 
 juga mencoba membuat dark mode untuk halaman itu; Anda bisa mengubah hampir semua
 
 0:25:23.390,0:25:26.810
-warna untuk setiap website. Dan yang sebenarnya cukup rapi adalah ada
+warna untuk setiap website. Dan yang sebenarnya cukup keren adalah ada
 
 0:25:26.810,0:25:31.461
 semacam repository online berisi orang-orang yang telah menyumbangkan stylesheet
@@ -1151,7 +1151,7 @@ Firefox adalah multi account containers
 (Oh ya, itu fantastis)
 
 0:26:10.831,0:26:12.291
-Yang semacam memungkinkan Anda
+Yang memungkinkan Anda
 
 0:26:12.291,0:26:16.670
 Secara default banyak web browser, misalnya Chrome, memiliki
@@ -1160,10 +1160,10 @@ Secara default banyak web browser, misalnya Chrome, memiliki
 konsep bahwa ada session yang Anda miliki, tempat semua cookie Anda berada
 
 0:26:20.601,0:26:24.560
-dan semuanya semacam dibagikan dari berbagai website berbeda dalam arti
+dan semuanya dipakai bersama oleh berbagai website, dalam arti
 
 0:26:24.560,0:26:30.811
-Anda terus membuka tab baru dan kecuali Anda masuk ke incognito, Anda semacam memiliki profil yang sama
+Anda terus membuka tab baru dan kecuali Anda masuk ke incognito, Anda tetap memakai profil yang sama
 
 0:26:30.811,0:26:34.190
 Dan profil itu sama untuk semua website, ada
@@ -1187,7 +1187,7 @@ session terpisah yang terisolasi. Jadi misalnya, Anda ingin menyatakan
 saya punya session terpisah setiap kali saya mengunjungi Google atau setiap kali saya mengunjungi Amazon
 
 0:26:58.851,0:27:01.791
-dan itu bisa cukup rapi, karena kemudian Anda bisa
+dan itu bisa cukup keren, karena kemudian Anda bisa
 
 0:27:01.791,0:27:08.171
 Pada level browser, itu memastikan tidak ada pertukaran informasi antara keduanya
@@ -1259,10 +1259,10 @@ dengan akun online, dan memiliki integrasi browser dengan password manager Anda
 bisa menghemat banyak waktu Anda; Anda bisa membuka sebuah website lalu ia bisa
 
 0:28:34.410,0:28:37.381
-mengisi otomatis informasi login Anda untuk Anda, dan Anda lalu menyalin dan menempelkannya
+mengisi otomatis informasi login Anda, jadi Anda tidak perlu menyalin dan menempelkannya
 
 0:28:37.381,0:28:40.320
-bolak-balik antara program terpisah jika tidak terintegrasi dengan
+bolak-balik dari program terpisah, seperti kalau tidak terintegrasi dengan
 
 0:28:40.320,0:28:43.410
 web browser Anda, dan integrasi ini juga bisa menyelamatkan Anda dari serangan
@@ -1310,7 +1310,7 @@ Jadi di kuliah kemarin, saya menyebut curl, jadi curl adalah tool fantastis untu
 request dan menampilkan hasilnya di terminal Anda. Anda juga bisa menggunakannya untuk hal
 
 0:29:35.811,0:29:41.191
-seperti mengunggah file, yang sangat berguna.
+seperti mengunggah berkas, yang sangat berguna.
 
 0:29:41.191,0:29:48.431
 Di latihan kuliah itu kami juga membahas JQ dan pup, yaitu tool command line yang memungkinkan Anda
@@ -1361,7 +1361,7 @@ Anda mendapatkan kolom yang tersusun rapi; itu, dan head serta tail, tetapi kedu
 Saya pikir ada beberapa tambahan untuk itu yang sering saya gunakan
 
 0:31:13.791,0:31:19.881
-salah satunya vim. Vim bisa cukup berguna untuk data wrangling itu sendiri
+salah satunya vim. Vim saja sudah cukup berguna untuk data wrangling
 
 0:31:19.881,0:31:22.461
 Kadang Anda mungkin menemukan bahwa operasi yang ingin Anda lakukan
@@ -1370,10 +1370,10 @@ Kadang Anda mungkin menemukan bahwa operasi yang ingin Anda lakukan
 sulit diungkapkan dalam bentuk piping berbagai operator, tetapi jika Anda
 
 0:31:27.711,0:31:32.531
-bisa cukup membuka file dan merekam
+bisa cukup membuka berkas dan merekam
 
 0:31:32.531,0:31:37.301
-beberapa vim macro cepat untuk melakukan yang Anda inginkan, itu mungkin jauh
+beberapa vim macro cepat untuk melakukan yang Anda inginkan, itu mungkin
 
 0:31:37.301,0:31:42.311
 jauh lebih mudah. Itu satu, lalu yang lainnya, jika Anda berurusan dengan data
@@ -1388,7 +1388,7 @@ lalu grouping dan kemudian menghitung semacam statistik, saya pikir sebagian bes
 beban kerja itu akhirnya saya tangani hanya dengan Python dan pandas karena memang dibuat untuk itu
 
 0:31:55.951,0:32:00.190
-Dan salah satu fitur yang cukup rapi yang juga sering saya gunakan adalah bahwa ia
+Dan salah satu fitur yang cukup keren yang juga sering saya gunakan adalah bahwa ia
 
 0:32:00.190,0:32:03.931
 dapat mengekspor ke banyak format berbeda. Jadi keadaan perantara ini
@@ -1412,7 +1412,7 @@ dua tool data wrangling yang paling sering saya gunakan. Untuk vim, tahun lalu k
 di seri catatan kuliah, tetapi kami tidak membahasnya di kelas; kami punya
 
 0:32:31.841,0:32:38.051
-demo mengubah file XML menjadi versi JSON dari data yang sama hanya dengan vim macro
+demo mengubah berkas XML menjadi versi JSON dari data yang sama hanya dengan vim macro
 
 0:32:38.051,0:32:40.331
 Dan menurut saya itu justru cara yang akan saya pakai dalam praktik
@@ -1436,10 +1436,10 @@ Tool ketiga yang saya sebutkan, saya tidak ingat apakah kami
 membahasnya di kuliah data wrangling atau di tempat lain
 
 0:32:55.361,0:32:58.751
-adalah tool bernama pandoc yang bisa melakukan transformasi antar berbagai format teks
+adalah tool bernama pandoc yang bisa melakukan transformasi antar berbagai
 
 0:32:58.751,0:33:02.981
-format dokumen, jadi Anda bisa mengonversi dari plaintext ke HTML atau HTML ke markdown
+format dokumen teks, jadi Anda bisa mengonversi dari plaintext ke HTML atau HTML ke markdown
 
 0:33:02.981,0:33:07.361
 atau LaTeX ke HTML atau banyak format lain; sebenarnya ia mendukung daftar
@@ -1469,7 +1469,7 @@ ada library untuk R bernama ggplot yang benar-benar menakjubkan
 ggplot2 kalau secara teknis. Itu hebat, menghasilkan
 
 0:33:46.551,0:33:51.431
-visualisasi yang sangat bagus dan memungkinkan Anda, sangat mudah melakukan hal seperti
+visualisasi yang sangat bagus dan dengan sangat mudah melakukan hal seperti
 
 0:33:51.431,0:33:57.561
 Jika Anda punya dataset yang memiliki banyak facet, bukan hanya X dan Y
@@ -1535,7 +1535,7 @@ ingat bahwa isolasinya juga agak lebih lemah karena Anda berbagi
 kernel di antara keduanya; jika Anda menjalankan virtual machine, satu-satunya hal yang
 
 0:35:30.831,0:35:35.931
-dibagikan adalah semacam hardware dan sampai batas tertentu hypervisor, sedangkan
+dipakai bersama adalah hardware dan, sampai batas tertentu hypervisor, sedangkan
 
 0:35:35.931,0:35:40.791
 dengan container Docker Anda berbagi kernel penuh, dan itu adalah
@@ -1592,7 +1592,7 @@ Jadi ide utamanya adalah saya ingin menjalankan perangkat lunak tertentu dan
 saya mengambil image dan ia berjalan, dan jika Anda ingin memiliki penyimpanan
 
 0:36:45.671,0:36:50.081
-persisten apa pun yang terhubung ke host system, Anda harus semacam menentukannya secara manual
+persisten apa pun yang terhubung ke host system, Anda harus menentukannya secara manual
 
 0:36:50.081,0:36:56.051
 sedangkan virtual machine menggunakan semacam virtual disk yang disediakan
@@ -1616,7 +1616,7 @@ Saya akan mengatakan bahwa untuk sangat banyak tugas,
 distribusi Linux spesifik yang Anda jalankan tidak begitu penting
 
 0:37:20.171,0:37:23.731
-masalahnya, itu hanya soal jenis
+yang perlu hanyalah
 
 0:37:23.731,0:37:27.651
 mengetahui bahwa ada berbagai jenis atau kelompok distribusi,
@@ -1625,10 +1625,10 @@ mengetahui bahwa ada berbagai jenis atau kelompok distribusi,
 Jadi misalnya, ada beberapa distribusi yang pembaruannya sangat sering
 
 0:37:32.251,0:37:38.971
-tetapi semacam lebih mudah rusak. Jadi misalnya Arch Linux memiliki model pembaruan rolling
+tetapi lebih mudah rusak. Jadi misalnya Arch Linux memiliki model pembaruan rolling
 
 0:37:38.971,0:37:43.511
-dalam mendorong pembaruan, di mana berbagai hal mungkin rusak, tetapi mereka tidak masalah dengan hal
+dalam merilis pembaruan, sehingga berbagai hal mungkin rusak, tetapi mereka tidak masalah dengan hal
 
 0:37:43.511,0:37:47.891
 itu. Sedangkan mungkin ketika Anda punya web server yang sangat penting
@@ -1643,7 +1643,7 @@ memiliki cara pembaruan yang jauh lebih stabil. Jadi itulah misalnya mengapa And
 akan melihat distribusi seperti Debian bersikap
 
 0:37:58.121,0:38:02.951
-jauh lebih konservatif tentang apa yang mereka dorong, bahkan misalnya Ubuntu membedakan
+jauh lebih konservatif tentang apa yang mereka rilis, bahkan misalnya Ubuntu membedakan
 
 0:38:02.951,0:38:07.001
 antara Long Term Release yang hanya diperbarui setiap
@@ -1652,7 +1652,7 @@ antara Long Term Release yang hanya diperbarui setiap
 dua tahun dan rilis yang lebih berkala; ada
 
 0:38:12.281,0:38:16.661
-sekitar dua per tahun yang mereka buat. Jadi, semacam mengetahui bahwa ada
+sekitar dua per tahun yang mereka buat. Jadi, ketahui saja bahwa ada
 
 0:38:16.661,0:38:21.341
 perbedaan; selain itu beberapa distribusi memiliki cara berbeda
@@ -1670,13 +1670,13 @@ repository resmi mereka, sedangkan menurut saya Ubuntu tidak masalah dengan seba
 dari itu; selain itu menurut saya banyak dari yang menjadi inti sebagian besar
 
 0:38:42.491,0:38:47.411
-distro Linux semacam dibagikan di antara mereka, dan ada banyak pembelajaran di
+distro Linux kurang lebih sama, dan ada banyak pembelajaran di
 
 0:38:47.411,0:38:51.431
 titik temu itu. Jadi Anda tidak perlu khawatir tentang hal-hal spesifik
 
 0:38:52.391,0:38:56.351
-Sesuai tema kelas ini yang agak cenderung berpendirian, saya akan langsung mengatakan
+Sesuai tema kelas ini yang agak suka berpendapat, saya akan langsung mengatakan
 
 0:38:56.351,0:39:00.041
 bahwa jika Anda menggunakan Linux, terutama untuk pertama kalinya, pilihlah sesuatu seperti
@@ -1730,7 +1730,7 @@ bahwa di BSD, ketika Anda memasang BSD, Anda mendapatkan operating system penuh,
 Jadi banyak program dipelihara oleh tim yang sama yang memelihara kernel
 
 0:40:07.541,0:40:11.351
-dan semuanya semacam di-upgrade bersama-sama, yang sedikit berbeda
+dan semuanya di-upgrade bersama-sama, yang sedikit berbeda
 
 0:40:11.351,0:40:13.271
 dari cara hal-hal bekerja di dunia Linux; itu
@@ -1739,7 +1739,7 @@ dari cara hal-hal bekerja di dunia Linux; itu
 berarti hal-hal sering bergerak sedikit lebih lambat. Saya juga tidak akan menggunakannya untuk hal
 
 0:40:16.751,0:40:21.791
-seperti gaming, karena dukungan driver-nya biasa saja. Tetapi itu lingkungan
+seperti gaming, karena dukungan driver-nya kurang bagus. Tetapi itu lingkungan
 
 0:40:21.791,0:40:30.661
 yang menarik untuk diamati. Lalu untuk hal seperti macOS dan Windows, saya pikir
@@ -1820,7 +1820,7 @@ Pertanyaan berikutnya
 Ada tips atau trik untuk aplikasi machine learning?
 
 0:42:19.271,0:42:22.351
-Menurut saya, seperti mengetahui cara
+Menurut saya, mengetahui cara memakai
 
 0:42:22.361,0:42:24.791
 banyak tool ini, terutama data wrangling
@@ -1847,7 +1847,7 @@ Anda memberi nama folder untuk memahami eksperimen
 Mungkin layak memiliki, misalnya,
 
 0:42:53.251,0:42:55.931
-yang saya lakukan adalah memiliki semacam file JSON yang menjelaskan
+yang saya lakukan adalah memiliki berkas JSON yang menjelaskan
 
 0:42:55.931,0:43:00.371
 seluruh eksperimen; saya tahu semua parameter yang ada di dalamnya, lalu saya bisa
@@ -1868,19 +1868,19 @@ hal-hal untuk melatih aplikasi machine learning dan Anda
 belum menggunakan semacam cluster, misalnya dari universitas atau
 
 0:43:23.981,0:43:28.301
-yang disediakan perusahaan Anda, dan Anda semacam melakukan ssh secara manual, seperti banyak
+yang disediakan perusahaan Anda, dan Anda hanya melakukan ssh secara manual, seperti banyak
 
 0:43:28.301,0:43:31.231
-lab lakukan, karena itu semacam cara yang mudah
+lab lakukan, karena itu cara yang mudah
 
 0:43:31.231,0:43:36.671
-Layak mengotomatiskan banyak pekerjaan itu karena mungkin tidak terlihat, tetapi
+Layak mengotomatiskan banyak pekerjaan itu karena mungkin tidak terasa, tetapi
 
 0:43:36.671,0:43:40.601
 melakukan banyak operasi ini secara manual menghabiskan banyak waktu Anda dan juga
 
 0:43:40.601,0:43:45.031
-semacam energi mental Anda untuk menjalankan hal-hal itu
+energi mental Anda untuk menjalankan hal-hal itu
 
 0:43:48.551,0:43:51.691
 Ada tips vim lagi?
@@ -1916,10 +1916,10 @@ Satu hal untuk ditambahkan: saya rasa kami tidak membahasnya secara detail di
 kuliah; koreksi saya jika salah. Yaitu membiasakan diri dengan leader key
 
 0:44:31.571,0:44:35.021
-Yaitu semacam tombol khusus yang akan banyak program,
+Yaitu semacam tombol khusus yang dipakai banyak program,
 
 0:44:35.021,0:44:39.081
-terutama plugin, tautkan, dan untuk banyak operasi umum
+terutama plugin. Untuk banyak operasi umum
 
 0:44:39.081,0:44:44.661
 vim punya cara singkat untuk melakukannya, tetapi Anda bisa mencari cara yang lebih cepat
@@ -1988,7 +1988,7 @@ tetapi mengetahui bahwa ia ada dan mengetahui cara menggunakannya akan menghemat
 banyak waktu Anda. Yang lain adalah sesuatu bernama marks. Jadi di vim Anda bisa
 
 0:46:09.501,0:46:13.491
-menekan m lalu huruf apa pun di keyboard untuk membuat mark di file itu, dan
+menekan m lalu huruf apa pun di keyboard untuk membuat mark di berkas itu, dan
 
 0:46:13.491,0:46:18.021
 lalu Anda bisa menekan apostrof, kemudian huruf yang sama untuk melompat kembali ke
@@ -2003,7 +2003,7 @@ antara dua bagian kode yang berbeda, misalnya. Anda bisa menandai satu sebagai A
 satu sebagai B, lalu melompat di antara keduanya dengan tick A dan tick B.
 
 0:46:29.611,0:46:34.851
-Ada juga Ctrl+O yang melompat ke tempat sebelumnya Anda berada di file, apa pun
+Ada juga Ctrl+O yang melompat ke tempat sebelumnya Anda berada di berkas, apa pun
 
 0:46:34.851,0:46:40.611
 yang menyebabkan Anda berpindah. Jadi misalnya jika saya di suatu baris lalu saya melompat
@@ -2024,10 +2024,10 @@ stack itu. Jadi saya bisa melakukan pencarian, lalu menelusuri hasilnya
 dan mengubahnya, lalu Ctrl+O kembali sampai ke pencarian
 
 0:47:00.801,0:47:06.201
-Ctrl+O juga memungkinkan Anda berpindah antar file, jadi jika saya pergi dari satu file ke tempat lain di
+Ctrl+O juga memungkinkan Anda berpindah antar berkas, jadi jika saya pergi dari satu berkas ke tempat lain di
 
 0:47:06.201,0:47:09.681
-file berbeda dan ke tempat lain di file pertama, Ctrl+O akan memindahkan saya kembali
+berkas berbeda dan ke tempat lain di berkas pertama, Ctrl+O akan memindahkan saya kembali
 
 0:47:09.681,0:47:15.261
 melalui stack itu, dan ada Ctrl+I untuk bergerak maju dalam
@@ -2039,13 +2039,13 @@ stack itu, jadi bukan berarti Anda mem-pop-nya lalu hilang selamanya
 Perintah colon earlier sangat berguna. Jadi, colon earlier memberi Anda versi
 
 0:47:26.541,0:47:32.870
-lebih awal dari file yang sama, dan ia melakukannya berdasarkan waktu, bukan berdasarkan aksi
+lebih awal dari berkas yang sama, dan ia melakukannya berdasarkan waktu, bukan berdasarkan aksi
 
 0:47:32.870,0:47:36.651
 jadi misalnya jika Anda menekan banyak undo dan redo lalu membuat beberapa perubahan
 
 0:47:36.651,0:47:42.561
-dan sebagainya, earlier akan mengambil versi file Anda yang secara harfiah lebih awal dalam waktu
+dan sebagainya, earlier akan mengambil versi berkas Anda yang secara harfiah lebih awal dalam waktu
 
 0:47:42.561,0:47:46.971
 dan memulihkannya ke buffer Anda. Ini kadang berguna jika Anda melakukan undo lalu
@@ -2093,7 +2093,7 @@ dan ia akan menghapus hingga kecocokan berikutnya dari pola itu; ini sangat berg
 dan saya menggunakannya sepanjang waktu
 
 0:48:58.500,0:49:03.520
-Satu tambahan rapi lagi tentang undo yang menurut saya sangat berharga dalam
+Satu tambahan keren lagi tentang undo yang menurut saya sangat berharga dalam
 
 0:49:03.520,0:49:08.201
 keseharian adalah bahwa salah satu fungsi bawaan vim
@@ -2105,13 +2105,13 @@ adalah Anda bisa menentukan undo directory, dan jika Anda telah menentukan
 undo directory; secara default vim, jika Anda tidak mengaktifkannya, setiap kali Anda
 
 0:49:17.620,0:49:23.091
-masuk ke sebuah file, riwayat undo Anda bersih, tidak ada apa-apa di sana
+masuk ke sebuah berkas, riwayat undo Anda bersih, tidak ada apa-apa di sana
 
 0:49:23.091,0:49:26.371
-dan saat Anda membuat perubahan lalu meng-undo-nya, Anda semacam menciptakan
+dan saat Anda membuat perubahan lalu meng-undo-nya, Anda membentuk
 
 0:49:26.380,0:49:32.800
-riwayat ini, tetapi begitu Anda keluar dari file, itu hilang. Maaf, begitu
+riwayat ini, tetapi begitu Anda keluar dari berkas, itu hilang. Maaf, begitu
 
 0:49:32.800,0:49:37.181
 Anda keluar dari vim, itu hilang. Namun jika Anda memiliki undodir, vim akan
@@ -2126,10 +2126,10 @@ Anda masuk dan keluar, riwayat itu tetap tersimpan, dan itu sangat
 membantu karena bahkan
 
 0:49:48.191,0:49:50.290
-itu bisa sangat membantu untuk beberapa file yang sering Anda ubah
+itu bisa sangat membantu untuk beberapa berkas yang sering Anda ubah
 
 0:49:50.290,0:49:54.760
-karena kemudian Anda bisa semacam menjaga alurnya. Tetapi kadang juga sangat
+karena kemudian Anda bisa menjaga alurnya. Tetapi kadang juga sangat
 
 0:49:54.760,0:50:00.010
 membantu jika Anda mengubah bashrc Anda dan sesuatu rusak sekitar lima hari kemudian lalu
@@ -2153,7 +2153,7 @@ yang digunakan vim. Jadi misalnya jika Anda ingin copy/paste, itu sebenarnya
 masuk ke register tertentu, dan jika Anda ingin misalnya menggunakan clipboard OS
 
 0:50:26.201,0:50:30.040
-seperti clipboard OS, Anda sebaiknya menyalin atau yanking
+Anda sebaiknya menyalin, atau melakukan yank,
 
 0:50:30.040,0:50:36.250
 menyalin dan menempel dari register berbeda, dan jumlahnya banyak, dan ya
@@ -2198,7 +2198,7 @@ berbasis SMS. Ada sesuatu yang berbasis one-time pass code yang
 harus Anda ketik. Kami tidak punya waktu untuk masuk ke detail mengapa beberapa metode
 
 0:51:28.810,0:51:32.020
-lebih baik daripada yang lain, tetapi pada tingkat tinggi gunakan U2F, dan internet punya
+lebih baik daripada yang lain, tetapi singkatnya, gunakan U2F, dan internet punya
 
 0:51:32.020,0:51:37.560
 banyak penjelasan mengapa metode lain bukan ide yang bagus
@@ -2252,7 +2252,7 @@ Oh, ada browser baru yang keren bernama flow
 yang belum bisa digunakan untuk hal berguna apa pun, tetapi mereka sebenarnya menulis
 
 0:53:05.500,0:53:08.693
-browser engine mereka sendiri, dan itu benar-benar rapi
+browser engine mereka sendiri, dan itu benar-benar keren
 
 0:53:08.693,0:53:14.951
 Firefox juga punya proyek bernama servo, yaitu mereka benar-benar mengimplementasikan browser engine mereka
@@ -2270,7 +2270,7 @@ ke gecko atau mengintegrasikannya dengan gecko, yaitu browser engine utama
 untuk Firefox, hanya untuk mendapatkan percepatan itu juga di sana
 
 0:53:32.221,0:53:37.031
-dan itu hal yang sangat rapi yang bisa Anda perhatikan
+dan itu hal yang sangat keren untuk Anda ikuti
 
 0:53:39.231,0:53:41.851
 Itu semua pertanyaannya, hei kita berhasil. Bagus

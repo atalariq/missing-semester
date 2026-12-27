@@ -8,7 +8,7 @@ Sebelum saya masuk ke topiknya, kami akan mengingatkan lagi untuk mengisi survei
 Salah satu hal utama yang ingin kami dapatkan dari Anda adalah pertanyaan, karena hari terakhir
 
 0:00:14.820,0:00:18.080
-akan berisi pertanyaan dari kalian: tentang hal-hal yang
+akan berisi pertanyaan dari Anda: tentang hal-hal yang
 
 0:00:18.080,0:00:22.020
 belum kami bahas, atau yang Anda ingin kami bahas lebih mendalam.
@@ -20,13 +20,13 @@ Semakin banyak pertanyaan yang kami terima, semakin menarik bagian itu bisa kami
 jadi silakan isi surveinya.
 
 0:00:28.900,0:00:35.660
-Jadi lecture hari ini akan mencakup banyak topik. Semua topik berkisar pada konsep
+Jadi kuliah hari ini akan mencakup banyak topik. Semua topik berkisar pada konsep
 
 0:00:35.820,0:00:39.920
 apa yang Anda lakukan ketika Anda punya program yang memiliki bug.
 
 0:00:39.920,0:00:42.520
-Yang mana terjadi sebagian besar waktu, misalnya saat Anda memprogram, Anda semacam memikirkan
+Dan itu hampir selalu terjadi, misalnya saat Anda memprogram, Anda memikirkan
 
 0:00:42.720,0:00:47.400
 bagaimana Anda mengimplementasikan sesuatu dan ada semacam half-life dalam memperbaiki semua masalah yang
@@ -95,7 +95,7 @@ Anda tidak selalu membuat log karena ada masalah spesifik yang ingin Anda perbai
 terutama karena Anda telah membangun
 
 0:02:12.480,0:02:16.840
-sistem software yang lebih kompleks dan Anda ingin mencatat kapan peristiwa tertentu terjadi.
+sistem software yang lebih kompleks dan Anda ingin membuat log saat peristiwa tertentu terjadi.
 
 0:02:17.360,0:02:21.560
 Salah satu keuntungan inti menggunakan library logging adalah bahwa
@@ -116,7 +116,7 @@ Kita hanya akan
 mengambil sampel angka acak dan, tergantung nilai angka tersebut,
 
 0:02:41.120,0:02:44.720
-yang bisa kita tafsirkan sebagai semacam "seberapa salah keadaan berjalan".
+yang bisa kita tafsirkan sebagai ukuran "seberapa parah masalahnya".
 
 0:02:44.740,0:02:48.760
 Kita akan mencatat nilai angka tersebut dan kemudian
@@ -134,7 +134,7 @@ Dan jika kita mengeksekusi kode itu apa adanya,
 kita hanya mendapat output dan kita terus mendapat output yang semakin banyak.
 
 0:03:07.420,0:03:13.599
-Tetapi Anda harus semacam menatapnya dan memahami apa yang terjadi, dan kita tidak tahu
+Tetapi Anda harus menatapnya lama-lama dan memahami apa yang terjadi, dan kita tidak tahu
 
 0:03:13.600,0:03:19.629
 berapa waktu relatif antara printf, kita tidak benar-benar tahu apakah ini hanya pesan informasi
@@ -194,7 +194,7 @@ sekarang jika kita menjalankan ini lagi, kita hanya akan mendapat
 error tersebut di output, dan kita bisa menelusurinya untuk memahami apa yang terjadi.
 
 0:04:28.920,0:04:33.320
-Alat lain yang sangat berguna saat Anda berhadapan dengan log adalah
+Tool lain yang sangat berguna saat Anda berhadapan dengan log adalah
 
 0:04:34.130,0:04:36.670
 Saat Anda melihat ini,
@@ -227,7 +227,7 @@ merah pudar; dan ketika critical, saya punya merah tebal yang menandakan ada ses
 Dan di sini outputnya sangat pendek, tetapi saat Anda mulai memiliki ribuan dan ribuan baris log,
 
 0:05:22.620,0:05:26.380
-yang bukan tidak realistis dan terjadi setiap hari di banyak aplikasi,
+dan itu wajar saja, terjadi setiap hari di banyak aplikasi,
 
 0:05:27.140,0:05:32.500
 menelusuri dengan cepat dan mengidentifikasi di mana error atau bagian merahnya berada
@@ -251,7 +251,7 @@ yang punya semua warna canggih ini. Bagaimana mereka memberi tahu terminal bahwa
 Ini bukan sesuatu yang sangat canggih,
 
 0:05:59.440,0:06:03.440
-yang dilakukan alat-alat ini adalah sesuatu seperti ini.
+yang dilakukan tool ini adalah sesuatu seperti ini.
 
 0:06:03.740,0:06:04.540
 Di sini kita punya...
@@ -293,7 +293,7 @@ Hal lain adalah mungkin Anda tidak menikmati atau tidak menganggap
 log benar-benar cocok untuk Anda.
 
 0:06:58.620,0:07:02.480
-Masalahnya, banyak sistem lain yang mungkin mulai Anda gunakan akan menggunakan log.
+Nah, banyak sistem lain yang mungkin mulai Anda gunakan akan menggunakan log.
 
 0:07:02.840,0:07:05.360
 Saat Anda mulai membangun sistem yang semakin besar,
@@ -332,10 +332,10 @@ System log, yang berisi banyak informasi tentang sistem,
 kita bisa mendapat informasi tentang apa yang terjadi.
 
 0:08:04.120,0:08:06.780
-Demikian pula, ada alat yang memungkinkan Anda
+Demikian pula, ada tool yang memungkinkan Anda
 
 0:08:07.460,0:08:13.090
-menelusuri output ini dengan lebih waras. Tetapi di sini, melihat system log,
+menelusuri output ini dengan lebih nyaman. Tetapi di sini, melihat system log,
 
 0:08:13.090,0:08:15.520
 saya bisa melihat ini, dan berkata:
@@ -362,13 +362,13 @@ log sendiri, tetapi semakin populer untuk memiliki system log terpadu tempat sem
 Hampir semua aplikasi bisa mencatat ke system log, tetapi alih-alih dalam format teks biasa,
 
 0:08:49.300,0:08:52.380
-isinya akan dikompresi dalam beberapa format khusus.
+isinya akan dikompresi dalam suatu format khusus.
 
 0:08:52.380,0:08:56.460
-Contohnya adalah apa yang kita bahas di lecture data wrangling.
+Contohnya adalah apa yang kita bahas di kuliah data wrangling.
 
 0:08:56.520,0:08:59.900
-Di lecture data wrangling kita menggunakan "journalctl",
+Di kuliah data wrangling kita menggunakan "journalctl",
 
 0:09:00.200,0:09:04.280
 yang mengakses log dan mengeluarkan semua output itu.
@@ -398,7 +398,7 @@ Mungkin kita bisa menemukan error tentang semacam masalah sistem di sini.
 Sekali lagi, isinya cukup verbose, jadi Anda mungkin ingin melatih teknik data wrangling Anda di sini,
 
 0:09:46.920,0:09:50.440
-misalnya 10 detik setara dengan sekitar 500 baris log, jadi Anda bisa semacam
+misalnya 10 detik setara dengan sekitar 500 baris log, jadi Anda bisa
 
 0:09:50.960,0:09:54.960
 mendapat gambaran berapa baris per detik yang Anda dapatkan.
@@ -407,7 +407,7 @@ mendapat gambaran berapa baris per detik yang Anda dapatkan.
 Log tidak hanya berguna untuk mengetahui output program lain,
 
 0:10:01.060,0:10:05.619
-tetapi juga berguna untuk Anda, jika Anda ingin mencatat ke sana alih-alih ke file Anda sendiri.
+tetapi juga berguna untuk Anda, jika Anda ingin mencatat ke sana alih-alih ke berkas Anda sendiri.
 
 0:10:05.779,0:10:11.319
 Jadi dengan menggunakan perintah "logger", di linux maupun mac,
@@ -431,7 +431,7 @@ karena isinya akan cukup baru, dan melakukan grep untuk "Hello" itu
 kita menemukan entri kita. Entri yang cukup baru, yang baru saja kita buat dan bertuliskan "Hello Logs".
 
 0:10:39.220,0:10:46.840
-Saat Anda semakin akrab dengan alat-alat ini, Anda akan mendapati diri Anda menggunakan
+Saat Anda semakin akrab dengan tool ini, Anda akan mendapati diri Anda menggunakan
 
 0:10:48.800,0:10:51.279
 log semakin sering, karena
@@ -458,7 +458,7 @@ misalnya Hello Logs ini mengatakan bahwa Anda melakukan sesuatu dengan Hello pad
 Ya, misalnya, saya bisa menulis skrip bash yang mendeteksi...
 
 0:11:25.060,0:11:29.480
-Yah, yang memeriksa setiap kali jaringan Wi-Fi apa yang sedang saya sambungkan.
+Nah, itu setiap kali memeriksa saya sedang tersambung ke jaringan Wi-Fi apa.
 
 0:11:29.480,0:11:34.150
 Dan setiap kali mendeteksi bahwa itu berubah, ia membuat entri di log dan berkata
@@ -467,7 +467,7 @@ Dan setiap kali mendeteksi bahwa itu berubah, ia membuat entri di log dan berkat
 Oh sekarang sepertinya kita telah berganti jaringan Wi-Fi.
 
 0:11:37.440,0:11:41.400
-dan kemudian Anda mungkin menelusuri kembali log dan mengambil, oke
+dan kemudian Anda mungkin menelusuri kembali log dan melihat, oke,
 
 0:11:41.510,0:11:47.559
 Kapan komputer saya berganti dari satu jaringan Wi-Fi ke jaringan lain. Dan ini hanyalah semacam contoh sederhana
@@ -509,16 +509,16 @@ alternatif terbaik setelah itu adalah menggunakan...
 Jadi, menggunakan debugger.
 
 0:12:30.580,0:12:37.620
-Jadi debugger adalah alat yang membungkus kode Anda dan memungkinkan Anda menjalankan kode Anda,
+Jadi debugger adalah tool yang membungkus kode Anda dan memungkinkan Anda menjalankan kode Anda,
 
 0:12:38.120,0:12:40.480
-tetapi ia semacam mempertahankan kendali atasnya.
+tetapi ia tetap memegang kendali atasnya.
 
 0:12:40.480,0:12:42.500
-Jadi ia memungkinkan Anda melangkah
+Jadi ia memungkinkan Anda menjalankan
 
 0:12:42.500,0:12:47.080
-melalui kode dan mengeksekusinya serta menetapkan breakpoint.
+kode langkah demi langkah, mengeksekusinya, dan menetapkan breakpoint.
 
 0:12:47.080,0:12:50.020
 Anda mungkin pernah melihat debugger dalam suatu bentuk, jika Anda
@@ -527,7 +527,7 @@ Anda mungkin pernah melihat debugger dalam suatu bentuk, jika Anda
 pernah menggunakan sesuatu seperti IDE, karena IDE punya semacam tampilan canggih: tetapkan breakpoint di sini, eksekusi, ...
 
 0:12:56.080,0:12:59.040
-Tetapi pada akhirnya, yang digunakan alat-alat ini hanyalah
+Tetapi pada akhirnya, yang digunakan tool ini hanyalah
 
 0:12:59.040,0:13:04.740
 debugger command line ini dan mereka hanya menyajikannya dalam format yang sangat canggih.
@@ -590,7 +590,7 @@ di mana kita diberi tahu bahwa kita berada di sini, di baris paling awal program
 Dan kita bisa...
 
 0:14:15.980,0:14:20.380
-"L" adalah singkatan dari "List", jadi seperti banyak alat ini
+"L" adalah singkatan dari "List", jadi seperti banyak tool ini
 
 0:14:21.140,0:14:24.400
 ada semacam bahasa operasi yang bisa Anda lakukan,
@@ -602,10 +602,10 @@ dan sering kali bersifat mnemonic, seperti halnya di VIM atau TMUX.
 Jadi di sini, "L" adalah untuk "Listing" kode, dan kita bisa melihat seluruh kodenya.
 
 0:14:34.540,0:14:38.880
-"S" adalah untuk "Step" dan memungkinkan kita semacam satu
+"S" adalah untuk "Step" dan memungkinkan kita, satu
 
 0:14:38.880,0:14:42.180
-baris setiap kali, menelusuri eksekusinya.
+baris demi satu baris, menelusuri eksekusinya.
 
 0:14:42.300,0:14:47.360
 Masalahnya, kita baru memicu error itu beberapa saat kemudian.
@@ -614,7 +614,7 @@ Masalahnya, kita baru memicu error itu beberapa saat kemudian.
 Jadi
 
 0:14:48.710,0:14:55.150
-kita bisa memulai ulang program dan alih-alih mencoba melangkah sampai kita mencapai masalahnya,
+kita bisa memulai ulang program dan alih-alih maju langkah demi langkah sampai menemukan masalahnya,
 
 0:14:55.150,0:15:00.820
 kita bisa meminta program untuk continue, yaitu perintah "C" dan
@@ -683,7 +683,7 @@ Kita kehilangan entri dari list kita,
 jadi ada semacam masalah perilaku yang kita temui di sini.
 
 0:16:27.920,0:16:32.409
-Sekali lagi, kita bisa mulai menggunakan printf debugging tetapi semacam firasat sekarang
+Sekali lagi, kita bisa mulai menggunakan printf debugging, tetapi firasat saya sekarang
 
 0:16:32.409,0:16:37.940
 adalah bahwa mungkin cara kita menukar entri di program bubble sort salah.
@@ -746,19 +746,19 @@ Oh,
 dan saya mengidentifikasi masalahnya: saya menukar satu item setiap kali, bukan secara bersamaan,
 
 0:17:57.020,0:18:01.840
-jadi itulah yang memicu fakta bahwa kita kehilangan variabel saat kita menelusurinya.
+jadi itulah yang membuat kita kehilangan nilai variabel di sepanjang proses.
 
 0:18:03.200,0:18:06.729
 Itu semacam contoh yang sangat sederhana, tetapi
 
 0:18:07.490,0:18:09.050
-debugger benar-benar kuat.
+debugger benar-benar ampuh.
 
 0:18:09.050,0:18:13.320
 Sebagian besar bahasa pemrograman akan memberi Anda semacam debugger,
 
 0:18:13.540,0:18:19.920
-dan ketika Anda masuk ke debugging yang lebih low level Anda mungkin menemui alat seperti...
+dan ketika Anda masuk ke debugging yang lebih low level Anda mungkin menemui tool seperti...
 
 0:18:19.920,0:18:21.920
 Anda mungkin ingin menggunakan sesuatu seperti
@@ -791,7 +791,7 @@ Jadi kita mendapat stack trace, kita melihat kita berada di fungsi nanosleep ini
 kita bisa melihat nilai semua register hardware di mesin Anda. Jadi
 
 0:19:12.300,0:19:17.160
-Anda bisa mendapat banyak detail low level menggunakan alat-alat ini.
+Anda bisa mendapat banyak detail low level menggunakan tool ini.
 
 0:19:18.560,0:19:22.520
 Saya pikir itu semua yang ingin saya bahas tentang debugger.
@@ -800,7 +800,7 @@ Saya pikir itu semua yang ingin saya bahas tentang debugger.
 Ada pertanyaan terkait itu?
 
 0:19:33.520,0:19:39.040
-Alat menarik lainnya saat Anda mencoba debug adalah kadang Anda ingin melakukan debug seolah-olah
+Tool menarik lainnya saat Anda mencoba debug adalah kadang Anda ingin melakukan debug seolah-olah
 
 0:19:39.480,0:19:42.220
 program Anda adalah kotak hitam.
@@ -818,7 +818,7 @@ Jadi ini di sistem UNIX,
 ada gagasan tentang user level code dan kernel level code.
 
 0:19:58.060,0:20:03.180
-Dan ketika Anda mencoba melakukan beberapa operasi seperti membaca file atau membaca koneksi jaringan
+Dan ketika Anda mencoba melakukan beberapa operasi seperti membaca berkas atau membaca koneksi jaringan
 
 0:20:03.340,0:20:06.020
 Anda harus melakukan sesuatu yang disebut system call.
@@ -836,10 +836,10 @@ Jadi misalnya, jika Anda punya semacam fungsi Python
 yang seharusnya hanya melakukan operasi matematika dan Anda menjalankannya melalui program ini,
 
 0:20:26.660,0:20:28.460
-dan ternyata ia membaca file,
+dan ternyata ia membaca berkas,
 
 0:20:28.460,0:20:31.940
-Mengapa ia membaca file? Ia seharusnya tidak membaca file. Jadi, mari kita lihat.
+Mengapa ia membaca berkas? Ia seharusnya tidak membaca berkas. Jadi, mari kita lihat.
 
 0:20:34.520,0:20:37.200
 Ini adalah "strace".
@@ -869,13 +869,13 @@ Yang telah
 dieksekusi oleh LS. Anda akan melihat banyak OPEN, Anda akan melihat FSTAT.
 
 0:21:08.150,0:21:14.170
-Dan misalnya, karena ia harus menampilkan semua properti file yang ada di folder ini, kita bisa
+Dan misalnya, karena ia harus menampilkan semua properti berkas yang ada di folder ini, kita bisa
 
 0:21:15.110,0:21:20.410
-memeriksa panggilan LSTAT. Jadi panggilan LSTAT akan memeriksa properti file dan
+memeriksa panggilan LSTAT. Jadi panggilan LSTAT akan memeriksa properti berkas dan
 
 0:21:21.020,0:21:27.420
-kita bisa melihat bahwa, memang, semua file dan folder yang ada di direktori ini
+kita bisa melihat bahwa, memang, semua berkas dan folder yang ada di direktori ini
 
 0:21:27.700,0:21:31.540
 telah diakses melalui system call, melalui LS.
@@ -923,13 +923,13 @@ Masalahnya, jika kita mencoba menjalankan program ini,
 itu akan memakan 60 detik, karena kita harus menunggu sampai fungsi time.sleep ini selesai. Di sini, sleep hanya untuk
 
 0:22:37.790,0:22:42.070
-memotivasi contohnya tetapi secara umum Anda mungkin memuat dataset yang memakan waktu sangat lama
+memberi alasan bagi contohnya, tetapi secara umum Anda mungkin memuat dataset yang memakan waktu sangat lama
 
 0:22:42.140,0:22:44.740
 karena Anda harus menyalin semuanya ke memori.
 
 0:22:44.740,0:22:48.780
-Dan masalahnya, ada program yang menerima source code sebagai input,
+Nah, ada program yang menerima source code sebagai input,
 
 0:22:49.340,0:22:54.940
 akan memprosesnya dan berkata, oh mungkin ada yang salah dengan potongan kode ini. Jadi di Python,
@@ -959,7 +959,7 @@ Dan yang lainnya adalah seperti oh, Anda mendefinisikan ulang
 nama variabel FOO di baris itu.
 
 0:23:27.540,0:23:31.400
-Jadi di sini kita punya fungsi FOO dan kemudian kita semacam
+Jadi di sini kita punya fungsi FOO dan kemudian kita
 
 0:23:31.400,0:23:34.620
 menutupi fungsi itu dengan menggunakan variabel loop di sini.
@@ -974,7 +974,7 @@ dan kemudian jika kita mencoba memanggilnya setelahnya, kita akan mendapat error
 Ada jenis lain dari
 
 0:23:46.250,0:23:53.170
-Static Analysis tool. MYPY adalah yang berbeda. MYPY akan melaporkan dua error yang sama, tetapi ia juga
+Static Analysis tool. MYPY contoh yang lain. MYPY akan melaporkan dua error yang sama, tetapi ia juga
 
 0:23:53.840,0:24:00.160
 akan mengeluh tentang type checking. Jadi ia akan berkata, oh di sini Anda mengalikan int dengan float dan
@@ -986,13 +986,13 @@ jika Anda peduli tentang type checking kode Anda, Anda seharusnya tidak mencampu
 bisa jadi agak tidak nyaman, harus menjalankan ini, melihat barisnya, kembali ke
 
 0:24:12.800,0:24:17.409
-VIM atau editor Anda, dan mencari tahu error itu cocok dengan apa.
+VIM atau editor Anda, dan mencari tahu error itu merujuk ke bagian mana.
 
 0:24:18.380,0:24:21.190
 Sudah ada solusi untuk itu. Salah
 
 0:24:22.340,0:24:27.069
-satunya adalah Anda bisa mengintegrasikan sebagian besar editor dengan alat-alat ini dan di sini..
+satunya adalah Anda bisa mengintegrasikan sebagian besar editor dengan tool ini dan di sini..
 
 0:24:28.279,0:24:34.059
 Anda bisa melihat ada semacam highlighting merah pada bash, dan ia akan membaca baris terakhir di sini.
@@ -1013,7 +1013,7 @@ Atau seperti di sini ada yang lain yang mengatakan redefinition of unused foo.
 Dan
 
 0:24:53.080,0:24:56.060
-bahkan, ada beberapa keluhan gaya.
+bahkan, ada beberapa keluhan soal gaya penulisan.
 
 0:24:56.060,0:24:58.060
 Jadi, oh, saya mengharapkan dua baris kosong.
@@ -1025,7 +1025,7 @@ Jadi seperti di Python, Anda seharusnya memiliki dua baris kosong di antara defi
 Ada...
 
 0:25:07.009,0:25:09.280
-ada sumber daya di lecture notes
+ada sumbernya di catatan kuliah
 
 0:25:09.280,0:25:13.160
 tentang kurang lebih static analyzer untuk banyak bahasa pemrograman berbeda.
@@ -1073,7 +1073,7 @@ Misalnya, jika Anda melakukan web development,
 Firefox dan Chrome sama-sama
 
 0:26:13.740,0:26:20.600
-punya seperangkat alat yang benar-benar sangat bagus untuk melakukan debugging untuk website.
+punya seperangkat tool yang benar-benar sangat bagus untuk melakukan debugging untuk website.
 
 0:26:20.600,0:26:23.880
 Jadi di sini kita pergi dan mengatakan inspect element,
@@ -1127,19 +1127,19 @@ Karena pada akhirnya, browser-lah yang merender ini untuk kita.
 Kita bisa memeriksa cookies, tetapi ada banyak operasi berbeda.
 
 0:27:21.799,0:27:27.619
-Ada juga debugger bawaan untuk JavaScript, jadi Anda bisa melangkah melalui kode JavaScript.
+Ada juga debugger bawaan untuk JavaScript, jadi Anda bisa menjalankan kode JavaScript langkah demi langkah.
 
 0:27:27.620,0:27:34.020
-Jadi semacam intinya adalah, tergantung apa yang Anda lakukan, Anda mungkin ingin mencari alat apa
+Jadi intinya, tergantung apa yang Anda lakukan, Anda mungkin ingin mencari tool apa
 
 0:27:34.320,0:27:36.820
 yang telah dibuat programmer untuk itu.
 
 0:27:44.880,0:27:47.630
-Sekarang saya akan beralih dan
+Sekarang saya akan pindah topik dan
 
 0:27:48.200,0:27:51.800
-berhenti membahas debugging, yang semacam menemukan masalah pada kode, kan?
+berhenti membahas debugging, yaitu menemukan masalah pada kode, kan?
 
 0:27:51.800,0:27:54.200
 lebih tentang perilakunya, dan kemudian mulai membahas
@@ -1157,7 +1157,7 @@ Mungkin karena Anda ingin mengoptimalkan CPU, memori, jaringan, ...
 Ada banyak alasan berbeda mengapa Anda ingin mengoptimalkannya.
 
 0:28:10.440,0:28:14.000
-Seperti halnya debugging, pendekatan tingkat pertama
+Seperti halnya debugging, pendekatan paling awal
 
 0:28:14.000,0:28:16.680
 yang sudah banyak dialami orang adalah
@@ -1172,13 +1172,13 @@ Biar saya buat ini lebih besar. Kita bisa
 mengambil waktu saat ini di sini,
 
 0:28:28.110,0:28:34.610
-lalu kita bisa memeriksa, kita bisa melakukan beberapa eksekusi dan kemudian kita bisa mengambil waktunya lagi dan
+lalu kita bisa memeriksa, menjalankan sesuatu, lalu mengambil waktunya lagi dan
 
 0:28:35.060,0:28:37.320
 menguranginya dari waktu awal.
 
 0:28:37.320,0:28:39.320
-Dan dengan melakukan ini Anda bisa semacam mempersempit
+Dan dengan melakukan ini Anda bisa mempersempit
 
 0:28:39.540,0:28:46.040
 dan membatasi beberapa bagian kode Anda dan mencoba mencari tahu berapa waktu yang dihabiskan di antara dua bagian itu.
@@ -1190,7 +1190,7 @@ Dan itu bagus. Tetapi kadang hasilnya bisa menarik. Jadi di sini, kita sleep sel
 0.5 detik dan outputnya mengatakan, oh ini 0.5 ditambah waktu tambahan,
 
 0:28:59.810,0:29:05.929
-yang semacam menarik. Dan jika kita terus menjalankannya, kita melihat ada semacam error kecil dan masalahnya
+dan itu cukup menarik. Dan jika kita terus menjalankannya, kita melihat ada semacam error kecil dan masalahnya
 
 0:29:06.240,0:29:11.680
 di sini, yang sebenarnya kita ukur adalah apa yang biasanya disebut "real time".
@@ -1211,7 +1211,7 @@ Tetapi masalahnya, di komputer Anda bukan hanya program Anda yang berjalan.
 Ada banyak program lain yang berjalan pada saat yang sama dan itu mungkin
 
 0:29:27.760,0:29:34.640
-yang sedang mengambil CPU. Jadi, untuk mencoba memahami itu,
+yang sedang memakai CPU. Jadi, untuk mencoba memahami itu,
 
 0:29:35.790,0:29:39.259
 Banyak... Anda akan melihat banyak program
@@ -1223,7 +1223,7 @@ menggunakan terminologi
 real time, user time dan system time.
 
 0:29:46.760,0:29:51.460
-Real time adalah yang saya jelaskan, yaitu semacam seluruh durasi waktu dari awal sampai akhir.
+Real time adalah yang saya jelaskan, yaitu seluruh durasi dari awal sampai akhir.
 
 0:29:51.840,0:29:59.780
 Lalu ada user time, yaitu jumlah waktu yang dihabiskan program Anda di CPU untuk melakukan user level cycle.
@@ -1232,7 +1232,7 @@ Lalu ada user time, yaitu jumlah waktu yang dihabiskan program Anda di CPU untuk
 Jadi seperti yang saya sebutkan, di UNIX, Anda bisa menjalankan user level code atau kernel level code.
 
 0:30:06.920,0:30:12.940
-System semacam kebalikannya, yaitu jumlah CPU, semacam jumlah waktu yang dihabiskan program Anda di CPU
+System kurang lebih kebalikannya, yaitu jumlah CPU, atau jumlah waktu yang dihabiskan program Anda di CPU
 
 0:30:13.500,0:30:18.480
 untuk mengeksekusi instruksi kernel mode. Jadi mari kita tunjukkan dengan contoh.
@@ -1277,10 +1277,10 @@ Oke, jadi
 timing bisa
 
 0:31:23.580,0:31:29.480
-bisa menjadi rumit, ini juga semacam solusi kotak hitam. Atau jika Anda mulai menambahkan statement print,
+bisa menjadi rumit, ini juga semacam solusi black box. Atau jika Anda mulai menambahkan statement print,
 
 0:31:29.660,0:31:35.860
-agak sulit menambahkan statement print dengan time di mana-mana. Jadi programmer telah menemukan alat yang lebih baik.
+agak sulit menambahkan statement print dengan time di mana-mana. Jadi programmer telah menemukan tool yang lebih baik.
 
 0:31:36.140,0:31:38.700
 Ini biasanya disebut "profiler".
@@ -1298,7 +1298,7 @@ menyebut profiler mereka biasanya berbicara tentang
 CPU profiler karena itu yang paling umum, dalam mengidentifikasi di mana waktu dihabiskan di CPU.
 
 0:31:56.790,0:31:59.180
-Profiler biasanya hadir dalam semacam dua jenis:
+Profiler biasanya ada dua jenis:
 
 0:31:59.180,0:32:02.140
 ada tracing profiler dan sampling profiler.
@@ -1307,13 +1307,13 @@ ada tracing profiler dan sampling profiler.
 dan cukup baik untuk mengetahui perbedaannya karena outputnya mungkin berbeda.
 
 0:32:07.640,0:32:10.300
-Tracing profiler semacam melakukan instrumentasi pada kode Anda.
+Tracing profiler melakukan instrumentasi pada kode Anda.
 
 0:32:10.680,0:32:15.799
-Jadi mereka semacam mengeksekusi bersama kode Anda dan setiap kali kode Anda memasuki pemanggilan fungsi,
+Jadi mereka berjalan bersama kode Anda dan setiap kali kode Anda memasuki pemanggilan fungsi,
 
 0:32:15.800,0:32:20.479
-mereka semacam mencatatnya. Seperti, oh kita memasuki pemanggilan fungsi ini pada saat ini dan
+mereka mencatatnya. Seperti, oh kita memasuki pemanggilan fungsi ini pada saat ini dan
 
 0:32:21.860,0:32:24.860
 mereka terus berjalan dan, setelah selesai, mereka bisa melaporkan
@@ -1325,7 +1325,7 @@ oh, Anda menghabiskan sekian waktu mengeksekusi di fungsi ini dan
 sekian waktu di fungsi lain ini. Dan seterusnya, yang merupakan contoh yang akan kita lihat sekarang.
 
 0:32:34.590,0:32:38.329
-Jenis alat lain adalah tracing, maaf, sampling profiler.
+Jenis tool lain adalah tracing, maaf, sampling profiler.
 
 0:32:38.430,0:32:44.840
 Masalah dengan tracing profiler adalah mereka menambahkan banyak overhead. Misalnya Anda mungkin menjalankan kode Anda dan memiliki semacam
@@ -1346,7 +1346,7 @@ Sampling profiler, yang akan dilakukannya adalah mengeksekusi program Anda dan s
 ia akan melihat stack trace dan berkata, oh, Anda sekarang berada di titik ini dalam hierarki, dan
 
 0:33:12.630,0:33:15.530
-mengidentifikasi fungsi mana yang akan dieksekusi pada saat itu.
+mengidentifikasi fungsi mana yang sedang dieksekusi pada saat itu.
 
 0:33:16.260,0:33:19.760
 Idenya adalah selama Anda mengeksekusinya cukup lama,
@@ -1358,7 +1358,7 @@ Anda akan mendapat cukup statistik untuk mengetahui di mana sebagian besar waktu
 Jadi, mari kita lihat contoh tracing profiling.
 
 0:33:28.800,0:33:32.340
-Jadi di sini kita punya potongan kode yang semacam
+Jadi di sini kita punya potongan kode yang seperti
 
 0:33:33.480,0:33:35.540
 reimplementasi grep yang sangat sederhana
@@ -1367,7 +1367,7 @@ reimplementasi grep yang sangat sederhana
 yang dibuat dalam Python.
 
 0:33:38.400,0:33:44.030
-Yang ingin kita periksa adalah apa bottleneck dari program ini? Misalnya kita hanya membuka banyak file,
+Yang ingin kita periksa adalah apa bottleneck dari program ini? Misalnya kita hanya membuka banyak berkas,
 
 0:33:44.900,0:33:49.620
 mencoba mencocokkan pola ini, dan kemudian mencetak setiap kali kita menemukan kecocokan.
@@ -1388,7 +1388,7 @@ Dan
 di sini saya hanya memanggil modul ini dan mengatakan saya ingin mengurutkan ini berdasarkan jumlah total waktu, yang
 
 0:34:06.780,0:34:13.429
-akan kita lihat sebentar. Saya memanggil program yang baru kita lihat di editor.
+akan kita lihat sebentar lagi. Saya memanggil program yang baru kita lihat di editor.
 
 0:34:13.429,0:34:18.679
 Saya akan mengeksekusi ini seribu kali dan kemudian saya ingin mencocokkan (argumen grep
@@ -1397,7 +1397,7 @@ Saya akan mengeksekusi ini seribu kali dan kemudian saya ingin mencocokkan (argu
 di sini) adalah saya ingin mencocokkan regex ini
 
 0:34:22.919,0:34:27.469
-ke semua file Python di sini. Dan ini akan mengeluarkan beberapa...
+ke semua berkas Python di sini. Dan ini akan mengeluarkan beberapa...
 
 0:34:30.780,0:34:34.369
 Ini akan menghasilkan beberapa output, lalu kita akan melihatnya. Pertama,
@@ -1484,7 +1484,7 @@ bagaimana kedua operasi itu dibandingkan satu sama lain. Jika kita hanya mencoba
 cProfiler di sini dan
 
 0:36:19.260,0:36:24.949
-kita melakukan hal yang sama, ini tidak akan mencetak apa pun. Saya menggunakan alat yang belum kita lihat sejauh ini,
+kita melakukan hal yang sama, ini tidak akan mencetak apa pun. Saya menggunakan tool yang belum kita lihat sejauh ini,
 
 0:36:24.950,0:36:25.700
 tetapi menurut saya cukup bagus.
@@ -1547,7 +1547,7 @@ Mungkin Anda peduli tentang memori atau semacam resource lain. Demikian pula, ad
 ada "memory_profiler", untuk C Anda punya "Valgrind". Jadi di sini ada contoh yang cukup sederhana,
 
 0:38:21.760,0:38:28.530
-kita hanya membuat list ini dengan satu juta elemen. Itu akan menghabiskan semacam megabyte ruang dan
+kita hanya membuat list ini dengan satu juta elemen. Itu akan menghabiskan beberapa megabyte ruang dan
 
 0:38:29.200,0:38:33.920
 kita melakukan hal yang sama, membuat list lain dengan 20 juta elemen.
@@ -1589,10 +1589,10 @@ objek padahal seharusnya melakukan operasi in place, maka
 menggunakan memory profiler bisa sangat berguna.
 
 0:39:33.320,0:39:37.780
-Dan faktanya ada latihan yang akan semacam memandu Anda melalui itu, membandingkan
+Dan faktanya ada latihan yang akan memandu Anda melalui itu, membandingkan
 
 0:39:37.980,0:39:39.980
-versi in-place dari quicksort dengan semacam
+versi in-place dari quicksort dengan
 
 0:39:40.059,0:39:44.008
 versi non-inplace, yang terus membuat salinan baru. Dan jika Anda menggunakan memory profiler
@@ -1631,7 +1631,7 @@ melihat lagi, "Oh sekarang saya punya 50, jadi saya telah menambahkan 43 di sana
 Sekali lagi, Anda bisa melakukan ini sendiri dengan menanyakan operasi-operasi itu di kode Anda, di setiap baris.
 
 0:40:34.920,0:40:39.899
-Tetapi bukan begitu cara Anda seharusnya melakukannya karena orang sudah menulis alat ini untuk Anda gunakan.
+Tetapi bukan begitu cara Anda seharusnya melakukannya karena orang sudah menulis tool ini untuk Anda gunakan.
 
 0:40:43.089,0:40:46.078
 Seperti halnya dengan...
@@ -1673,7 +1673,7 @@ Dan program stress ini hanya
 berjalan di CPU, dan ini hanyalah program untuk
 
 0:41:54.829,0:41:59.528
-menghabiskan satu CPU dan semacam menguji bahwa Anda bisa menghabiskan CPU. Dan sekarang jika kita Ctrl-C,
+menghabiskan satu CPU dan menguji bahwa Anda bisa menghabiskan CPU. Dan sekarang jika kita Ctrl-C,
 
 0:42:00.619,0:42:02.708
 kita bisa kembali dan
@@ -1724,10 +1724,10 @@ fungsi lain yang belum dipetakan, karena fungsi-fungsi itu
 milik programnya, tetapi jika Anda mengetahui program Anda
 
 0:43:01.448,0:43:05.140
-Anda bisa menampilkan informasi ini menggunakan lebih banyak flag, tentang perf.
+Anda bisa menampilkan informasi ini menggunakan lebih banyak flag di perf.
 
 0:43:05.140,0:43:10.220
-Ada tutorial yang sangat bagus online tentang cara menggunakan alat ini.
+Ada tutorial yang sangat bagus online tentang cara menggunakan tool ini.
 
 0:43:12.010,0:43:14.010
 Oh
@@ -1745,16 +1745,16 @@ mengagregasi semua informasi ini dan memberi Anda banyak angka ini sehingga Anda
 mengoptimalkan kode Anda atau Anda bisa menalar tentang apa yang terjadi, tetapi
 
 0:43:30.560,0:43:31.550
-masalahnya adalah
+soalnya,
 
 0:43:31.550,0:43:35.949
-manusia tidak benar-benar baik dalam memahami banyak angka dan karena
+manusia tidak terlalu pandai memahami banyak angka dan karena
 
 0:43:36.080,0:43:39.249
 manusia adalah makhluk yang lebih visual, jauh
 
 0:43:39.920,0:43:42.980
-lebih mudah untuk semacam memiliki semacam visualisasi.
+lebih mudah kalau ada semacam visualisasi.
 
 0:43:42.980,0:43:48.700
 Sekali lagi, programmer sudah memikirkan ini dan telah menemukan solusinya.
@@ -1778,7 +1778,7 @@ dan seterusnya. Dan pada sumbu x itu
 bukan waktu, bukan timestamp.
 
 0:44:17.500,0:44:23.290
-Misalnya bukan fungsi ini berjalan sebelumnya, tetapi hanya waktu yang dihabiskan. Karena, sekali lagi, ini sampling profiler:
+Jadi bukan berarti fungsi ini berjalan lebih dulu; itu hanya waktu yang dihabiskan. Karena, sekali lagi, ini sampling profiler:
 
 0:44:23.290,0:44:28.540
 kita hanya mendapat sekilas kecil tentang apa yang terjadi di program. Tetapi kita tahu bahwa, misalnya,
@@ -1796,7 +1796,7 @@ Ini interaktif dan bisa sangat berguna untuk mengidentifikasi hot spot di progra
 Cara lain untuk menampilkan informasi, dan ada juga latihan tentang cara melakukannya, adalah menggunakan call graph.
 
 0:44:50.720,0:44:58.320
-Jadi call graph akan menampilkan informasi, dan ia akan membuat grafik fungsi mana yang memanggil fungsi mana.
+Jadi call graph akan menampilkan informasi, dan ia akan membuat graf fungsi mana yang memanggil fungsi mana.
 
 0:44:58.620,0:45:00.940
 Dan kemudian Anda mendapat informasi tentang, misalnya,
@@ -1814,10 +1814,10 @@ program yang semakin besar, melihat salah satu call graph ini bisa berguna untuk
 bagian kode Anda mana yang memanggil operasi IO yang sangat mahal ini, misalnya.
 
 0:45:24.560,0:45:30.360
-Dengan itu saya akan membahas bagian terakhir lecture ini, yaitu bahwa
+Dengan itu saya akan membahas bagian terakhir kuliah ini, yaitu bahwa
 
 0:45:30.360,0:45:36.600
-kadang, Anda bahkan mungkin tidak tahu resource persis apa yang terbatas di program Anda.
+kadang, Anda bahkan mungkin tidak tahu persisnya resource mana yang menjadi kendala di program Anda.
 
 0:45:36.619,0:45:39.019
 Misalnya bagaimana saya tahu berapa banyak CPU
@@ -1826,7 +1826,7 @@ Misalnya bagaimana saya tahu berapa banyak CPU
 yang digunakan program saya, dan saya bisa dengan cepat melihatnya, atau berapa banyak memori.
 
 0:45:44.060,0:45:46.680
-Jadi ada banyak alat yang sangat
+Jadi ada banyak tool yang sangat
 
 0:45:46.700,0:45:49.760
 praktis untuk melakukan itu, salah satunya adalah
@@ -1835,7 +1835,7 @@ praktis untuk melakukan itu, salah satunya adalah
 HTOP. jadi HTOP adalah
 
 0:45:54.000,0:45:59.810
-alat command-line interaktif dan di sini ia menampilkan semua CPU yang dimiliki mesin ini,
+tool command-line interaktif dan di sini ia menampilkan semua CPU yang dimiliki mesin ini,
 
 0:46:00.160,0:46:07.740
 yaitu 12. Ia menampilkan jumlah memori, ia mengatakan saya mengonsumsi hampir satu gigabyte dari 32 gigabyte yang dimiliki mesin saya.
@@ -1883,10 +1883,10 @@ bisa jauh lebih cepat dan jauh lebih mudah dibaca.
 Di catatan, ada
 
 0:47:10.160,0:47:15.180
-daftar yang sangat panjang berisi alat berbeda untuk mengevaluasi bagian berbeda dari sistem Anda.
+daftar yang sangat panjang berisi tool berbeda untuk mengevaluasi bagian berbeda dari sistem Anda.
 
 0:47:15.180,0:47:17.180
-Jadi itu mungkin alat untuk menganalisis
+Jadi itu mungkin tool untuk menganalisis
 
 0:47:17.180,0:47:19.720
 performa jaringan, tentang melihat
@@ -1904,13 +1904,13 @@ Anda juga bisa melihat berapa penggunaan ruangnya.
 Yang, saya pikir, di sini...
 
 0:47:38.690,0:47:44.829
-Jadi NCDU... Ada alat bernama "du" yang merupakan singkatan dari "disk usage" dan
+Jadi NCDU... Ada tool bernama "du" yang merupakan singkatan dari "disk usage" dan
 
 0:47:45.440,0:47:49.480
 kita punya flag "-h" untuk "human readable output".
 
 0:47:51.740,0:47:58.959
-Kita bisa menjalankannya pada videos dan mendapat output tentang ukuran semua file di folder ini.
+Kita bisa menjalankannya pada videos dan mendapat output tentang ukuran semua berkas di folder ini.
 
 0:48:08.059,0:48:10.059
 Ya, ini dia.
@@ -1922,22 +1922,22 @@ Ada juga versi interaktif, seperti HTOP tadi versi interaktif.
 Jadi NCDU adalah versi interaktif yang memungkinkan saya bernavigasi melalui folder dan saya bisa dengan cepat melihat bahwa
 
 0:48:21.200,0:48:25.740
-oh, kita punya... Ini salah satu folder untuk video lecture,
+oh, kita punya... Ini salah satu folder untuk video kuliah,
 
 0:48:26.329,0:48:29.049
-dan kita bisa melihat ada empat file ini
+dan kita bisa melihat ada empat berkas ini
 
 0:48:29.690,0:48:36.579
 yang masing-masing hampir 9 GB dan saya bisa dengan cepat menghapusnya melalui antarmuka ini.
 
 0:48:37.760,0:48:43.839
-Alat keren lainnya adalah "LSOF" yang merupakan singkatan dari "LIST OF OPEN FILES".
+Tool keren lainnya adalah "LSOF" yang merupakan singkatan dari "LIST OF OPEN FILES".
 
 0:48:44.240,0:48:47.500
 Pola lain yang mungkin Anda temui adalah Anda tahu
 
 0:48:47.780,0:48:54.609
-ada proses yang menggunakan sebuah file, tetapi Anda tidak tahu persis proses mana yang menggunakan file itu. Atau, serupa, ada proses yang mendengarkan di
+ada proses yang menggunakan sebuah berkas, tetapi Anda tidak tahu persis proses mana yang menggunakan berkas itu. Atau, serupa, ada proses yang mendengarkan di
 
 0:48:55.400,0:48:59.020
 sebuah port, tetapi lagi-lagi, bagaimana Anda mengetahui yang mana?
@@ -1961,7 +1961,7 @@ menggunakan...
 kita bisa menggunakan LSOF.
 
 0:49:22.660,0:49:29.200
-Ya, kita bisa menggunakan LSOF, dan masalahnya LSOF akan mencetak banyak informasi.
+Ya, kita bisa menggunakan LSOF, hanya saja LSOF akan mencetak banyak informasi.
 
 0:49:30.440,0:49:32.740
 Anda perlu izin SUDO karena
@@ -1988,13 +1988,13 @@ membunuhnya,
 dan itu menghentikan proses tersebut.
 
 0:50:02.299,0:50:06.669
-Sekali lagi, ada banyak alat berbeda. Bahkan ada alat untuk
+Sekali lagi, ada banyak tool berbeda. Bahkan ada tool untuk
 
 0:50:08.450,0:50:10.569
 melakukan apa yang disebut benchmarking.
 
 0:50:11.660,0:50:18.789
-Jadi di lecture shell tools and scripting, saya mengatakan bahwa untuk beberapa tugas "fd" jauh lebih cepat daripada "find"
+Jadi di kuliah shell tools and scripting, saya mengatakan bahwa untuk beberapa tugas "fd" jauh lebih cepat daripada "find"
 
 0:50:18.950,0:50:21.519
 Tetapi bagaimana Anda memeriksanya?
@@ -2003,7 +2003,7 @@ Tetapi bagaimana Anda memeriksanya?
 Saya bisa mengujinya dengan "hyperfine" dan di sini saya punya dua perintah: satu dengan "fd" yang hanya
 
 0:50:30.500,0:50:34.029
-mencari file JPEG dan yang sama dengan "find".
+mencari berkas JPEG dan yang sama dengan "find".
 
 0:50:34.579,0:50:41.079
 Jika saya mengeksekusinya, ia akan melakukan benchmark skrip ini dan memberi saya output tentang
@@ -2015,10 +2015,10 @@ seberapa jauh lebih cepat "fd"
 dibandingkan "find".
 
 0:50:47.660,0:50:52.269
-Jadi saya pikir itu semacam menyimpulkan... ya, sekitar 23 kali untuk tugas ini.
+Jadi saya pikir itu penutup... ya, sekitar 23 kali untuk tugas ini.
 
 0:50:52.940,0:50:55.990
-Jadi itu semacam menyimpulkan seluruh gambaran.
+Jadi, selesai sudah seluruh gambaran umumnya.
 
 0:50:56.539,0:51:00.309
 Saya tahu ada banyak topik berbeda dan ada banyak
@@ -2027,19 +2027,19 @@ Saya tahu ada banyak topik berbeda dan ada banyak
 perspektif dalam melakukan hal-hal ini, tetapi sekali lagi saya ingin menegaskan gagasan
 
 0:51:04.539,0:51:08.499
-bahwa Anda tidak perlu menjadi master semua topik ini tetapi lebih...
+bahwa Anda tidak perlu menjadi master semua topik ini tetapi yang penting...
 
 0:51:08.750,0:51:11.229
-Untuk menyadari bahwa semua hal ini ada.
+Anda tahu bahwa semua hal ini ada.
 
 0:51:11.230,0:51:17.559
-Jadi jika Anda menemui masalah ini Anda tidak perlu menemukan ulang roda, dan Anda menggunakan kembali semua yang telah dilakukan programmer lain.
+Jadi jika Anda menemui masalah ini Anda tidak perlu membuatnya lagi dari nol, dan bisa memakai semua yang telah dilakukan programmer lain.
 
 0:51:18.280,0:51:23.700
-Dengan itu, saya senang menerima pertanyaan apa pun terkait bagian terakhir ini atau apa pun di lecture.
+Dengan itu, saya senang menerima pertanyaan apa pun terkait bagian terakhir ini atau apa pun di kuliah.
 
 0:51:25.900,0:51:30.060
-Apakah ada cara untuk semacam memikirkan berapa lama sebuah program seharusnya berjalan?
+Apakah ada cara untuk memperkirakan berapa lama sebuah program seharusnya berjalan?
 
 0:51:30.060,0:51:33.160
 Anda tahu, jika program memakan waktu cukup lama untuk berjalan
@@ -2054,7 +2054,7 @@ Oke, jadi...
 Tugas mengetahui berapa lama sebuah program
 
 0:51:49.090,0:51:53.920
-seharusnya berjalan cukup tidak mungkin untuk diketahui. Itu akan tergantung pada jenis programnya.
+seharusnya berjalan hampir mustahil diketahui. Itu akan tergantung pada jenis programnya.
 
 0:51:54.290,0:52:01.899
 Itu tergantung apakah Anda membuat HTTP request atau Anda membaca data... satu hal yang bisa Anda lakukan adalah jika Anda punya
@@ -2072,7 +2072,7 @@ perhitungan kasar. Jadi itu seharusnya tidak memakan waktu lebih lama dari sekit
 cara pengaturannya. Atau jika Anda
 
 0:52:20.840,0:52:27.460
-membaca beberapa file dari jaringan dan Anda tahu semacam apa jaringan link-nya dan itu memakan, katakanlah, lima kali lebih lama dari
+membaca beberapa berkas dari jaringan dan Anda kurang lebih tahu seperti apa koneksi jaringannya dan itu memakan, katakanlah, lima kali lebih lama dari
 
 0:52:27.460,0:52:29.460
 yang Anda perkirakan maka Anda bisa
@@ -2084,7 +2084,7 @@ mencoba melakukan itu.
 Jika tidak, jika Anda tidak benar-benar tahu. Katakanlah Anda mencoba melakukan beberapa operasi matematika di kode Anda dan Anda tidak benar-benar yakin
 
 0:52:37.840,0:52:44.050
-berapa lama itu akan memakan waktu Anda bisa menggunakan sesuatu seperti logging dan mencoba semacam mencetak tahap
+berapa lama itu akan memakan waktu Anda bisa menggunakan sesuatu seperti logging dan mencoba mencetak tahap
 
 0:52:44.570,0:52:50.469
 antara untuk mendapat gambaran seperti, oh saya perlu melakukan seribu operasi ini dan
@@ -2093,13 +2093,13 @@ antara untuk mendapat gambaran seperti, oh saya perlu melakukan seribu operasi i
 tiga iterasi
 
 0:52:53.600,0:53:00.700
-memakan sepuluh detik. Maka ini akan memakan waktu jauh lebih lama daripada yang bisa saya tangani dalam kasus saya.
+memakan sepuluh detik. Maka ini akan memakan waktu jauh lebih lama daripada yang sanggup saya tunggu.
 
 0:53:00.920,0:53:04.599
 Jadi saya pikir ada caranya, itu lagi-lagi akan tergantung pada tugasnya,
 
 0:53:04.600,0:53:08.800
-tetapi jelas, dengan semua alat yang telah kita lihat, kita mungkin punya semacam
+tetapi jelas, dengan semua tool yang telah kita lihat, kita mungkin punya semacam
 
 0:53:09.620,0:53:13.150
 beberapa cara yang sangat baik untuk mulai menangani itu.
@@ -2129,10 +2129,10 @@ jadi silakan kerjakan yang lebih menarik.
 Kami akan mengadakan office hours lagi hari ini.
 
 0:53:45.059,0:53:48.979
-Sekadar pengingat, office hours. Anda bisa datang dan bertanya tentang lecture apa pun.
+Sekadar pengingat, office hours. Anda bisa datang dan bertanya tentang kuliah apa pun.
 
 0:53:48.980,0:53:53.510
-Misalnya kami tidak akan mengharapkan Anda semacam mengerjakan latihan dalam beberapa menit.
+Misalnya kami tidak akan mengharapkan Anda menyelesaikan latihan dalam beberapa menit.
 
 0:53:53.510,0:53:57.979
 Latihan itu memakan waktu cukup lama untuk diselesaikan, tetapi kami akan ada di sana
@@ -2141,5 +2141,5 @@ Latihan itu memakan waktu cukup lama untuk diselesaikan, tetapi kami akan ada di
 untuk menjawab pertanyaan apa pun dari kelas sebelumnya, atau bahkan yang tidak terkait latihan. Misalnya jika Anda ingin tahu lebih banyak tentang bagaimana Anda
 
 0:54:04.619,0:54:09.889
-akan menggunakan TMUX dengan cara untuk semacam berpindah cepat antar pane, apa pun yang terlintas di pikiran Anda.
+akan menggunakan TMUX supaya bisa berpindah cepat antar pane, apa pun yang terlintas di pikiran Anda.
 
